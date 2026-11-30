@@ -37,10 +37,12 @@ function ulozNeodoslane(zoznam) {
   } catch (chyba) {}
 }
 
-// Pošle jeden výsledok na server. Vráti true, ak sa podarilo.
+// Pošle jeden výsledok na server. Vráti "ok", "chyba" (napr. bez internetu,
+// skúsime neskôr znova) alebo "zamietnuty" (databáza ho neprijala, posielať
+// ho znova nemá zmysel – pozri faza16.sql).
 async function odosliNaServer(polozka) {
   const v = polozka.vysledok;
-  const { error } = await db.rpc("uloz_vysledok", {
+  const { data, error } = await db.rpc("uloz_vysledok", {
     p_kod: polozka.kod,
     p_text_zaciatok: v.text,
     p_rychlost: v.rychlost,
@@ -54,7 +56,8 @@ async function odosliNaServer(polozka) {
     p_cvicenie: v.cvicenie || null,
     p_test_id: v.test_id || null,       // pri teste rýchlosti
   });
-  return !error;
+  if (error) return "chyba";
+  return data === false ? "zamietnuty" : "ok";
 }
 
 // Skúsi znova poslať všetko, čo sa predtým nepodarilo
@@ -62,7 +65,7 @@ async function odosliNeodoslane() {
   const zoznam = nacitajNeodoslane();
   const zostava = [];
   for (const polozka of zoznam) {
-    if (!(await odosliNaServer(polozka))) zostava.push(polozka);
+    if ((await odosliNaServer(polozka)) === "chyba") zostava.push(polozka); // zamietnutý zahodíme
   }
   ulozNeodoslane(zostava);
 }
@@ -77,10 +80,17 @@ async function ulozVysledok(vysledok, klavesy) {
   stav.className = "stav-ulozenia";
 
   const polozka = { kod: kodZiaka, vysledok, klavesy }; // kodZiaka je v ziak.js
-  if (await odosliNaServer(polozka)) {
+  const odpoved = await odosliNaServer(polozka);
+  if (odpoved === "ok") {
     stav.textContent = "✓ Výsledok je uložený.";
     stav.classList.add("ok");
     await odosliNeodoslane(); // keď internet znova ide, pošleme aj staršie
+  } else if (odpoved === "zamietnuty") {
+    // Výsledok sa neuložil a ani sa neodloží na neskôr
+    vysledkyZiaka = vysledkyZiaka.filter((v) => v !== vysledok);
+    vykresliVysledky();
+    stav.textContent = "Niečo sa pokazilo, skús to ešte raz.";
+    stav.classList.add("chyba");
   } else {
     ulozNeodoslane([...nacitajNeodoslane(), polozka]);
     stav.textContent = "Výsledok sa nepodarilo uložiť (skontroluj internet). Pošle sa neskôr sám.";

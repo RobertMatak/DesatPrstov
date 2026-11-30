@@ -4,7 +4,9 @@
 // rovnaké ako v aplikácii žiakov, len im podstrčíme dáta vybraného žiaka
 // alebo celej triedy.
 
-let vysledkyTriedy = [];  // všetky výsledky žiakov triedy, najstarší prvý (aj s druhom: nahodne / kniha)
+let vysledkyTriedy = [];  // výsledky žiakov triedy bez odmietnutých, najstarší prvý (aj s druhom: nahodne / kniha)
+let vsetkyVysledkyTriedy = []; // aj s odmietnutými (len do zoznamu výsledkov žiaka, faza16.sql)
+let cakajucePodlaTriedy = {};  // id triedy → počet podozrivých výsledkov, ktoré čakajú na potvrdenie
 let klavesyTriedy = [];   // riadky štatistiky klávesov: { ziak_id, znak, spolu, chyby }
 let knihyTriedy = [];     // knihy, ktoré trieda vidí: { id, nazov, kapitoly: [{ id, nazov, slov }] }
 let postupTriedy = [];    // postup žiakov v kapitolách: { ziak_id, kapitola_id, pozicia }
@@ -41,18 +43,29 @@ async function nacitajVysledkyTriedy() {
 
   if (idZiakov.length === 0) {
     vysledkyTriedy = [];
+    vsetkyVysledkyTriedy = [];
     klavesyTriedy = [];
     postupTriedy = [];
   } else {
     try {
-      const riadky = await nacitajVsetko(() => db
+      const STLPCE = "id, ziak_id, datum, text_zaciatok, rychlost, presnost, chyby, sekundy, druh, kapitola_id, lekcia, cvicenie";
+      const dotaz = (stlpce) => () => db
         .from("vysledky")
-        .select("id, ziak_id, datum, text_zaciatok, rychlost, presnost, chyby, sekundy, druh, kapitola_id, lekcia, cvicenie")
+        .select(stlpce)
         .in("ziak_id", idZiakov)
         .order("datum")
-        .order("id"));
+        .order("id");
+      let riadky;
+      try {
+        riadky = await nacitajVsetko(dotaz(STLPCE + ", stav, dovod, na_potvrdenie"));
+      } catch (chyba) {
+        // Databáza ešte bez faza16.sql: všetky výsledky sú v poriadku
+        if (chyba.code !== "42703") throw chyba;
+        riadky = await nacitajVsetko(dotaz(STLPCE));
+      }
       // Názov "text" používajú spoločné funkcie (vysledky.js, graf.js)
-      vysledkyTriedy = riadky.map((r) => ({ ...r, text: r.text_zaciatok }));
+      vsetkyVysledkyTriedy = riadky.map((r) => ({ stav: "ok", na_potvrdenie: false, ...r, text: r.text_zaciatok }));
+      vysledkyTriedy = vsetkyVysledkyTriedy.filter((r) => r.stav !== "odmietnuty");
 
       klavesyTriedy = await nacitajVsetko(() => db
         .from("statistika_klavesov")
@@ -91,6 +104,44 @@ async function nacitajVysledkyTriedy() {
 
   vykresliPrehlad();
   vykresliAnalyzu();
+  aktualizujCakajuceTriedy();
+}
+
+
+// ===== Podozrivé výsledky, ktoré čakajú na potvrdenie (faza16.sql) =====
+// Počty pre všetky triedy naraz: odznak pri záložke Triedy a pri každej triede
+async function nacitajCakajuce() {
+  const { data, error } = await db
+    .from("vysledky")
+    .select("id, ziaci!inner(trieda_id)")
+    .eq("na_potvrdenie", true);
+  cakajucePodlaTriedy = {};
+  if (!error) {
+    for (const r of data) cakajucePodlaTriedy[r.ziaci.trieda_id] = (cakajucePodlaTriedy[r.ziaci.trieda_id] || 0) + 1;
+  }
+  const spolu = Object.values(cakajucePodlaTriedy).reduce((s, n) => s + n, 0);
+  nastavOdznak($("cakajuceSpolu"), spolu);
+  vykresliTriedy(); // admin.js: odznak pri triede
+}
+
+// Odznak pri záložke Výsledky vybranej triedy (z práve načítaných výsledkov)
+function aktualizujCakajuceTriedy() {
+  nastavOdznak($("cakajuceTriedy"), vsetkyVysledkyTriedy.filter((r) => r.na_potvrdenie).length);
+}
+
+function nastavOdznak(prvok, pocet) {
+  prvok.textContent = ` ⚠️ ${pocet}`;
+  prvok.classList.toggle("skryty", pocet === 0);
+}
+
+async function potvrdVysledok(v) {
+  if (!confirm(`Potvrdiť výsledok z ${formatujDatum(v.datum)} (${v.rychlost} slov/min)?\n` +
+               "Výsledok sa odteraz bude rátať do rebríčkov aj siene slávy.")) return;
+  const { data, error } = await db.rpc("potvrd_vysledok", { p_id: v.id });
+  if (error) return ukazHlasku(popisChyby(error), true);
+  ukazHlasku(data ? "Výsledok je potvrdený." : "Výsledok sa nepodarilo potvrdiť (možno už je potvrdený alebo zmazaný).", !data);
+  await nacitajVysledkyTriedy();
+  await nacitajCakajuce();
 }
 
 
@@ -151,6 +202,7 @@ function popisKapitoly(idKapitoly) {
 // ===== Prehľad triedy (tabuľka žiakov) =====
 function prehladZiaka(ziak) {
   const v = vysledkyTriedy.filter((r) => r.ziak_id === ziak.id);
+  const vsetky = vsetkyVysledkyTriedy.filter((r) => r.ziak_id === ziak.id);
   const z = zhrnutie(v); // vysledky.js; null, ak žiak ešte necvičil
   const lekcie = prehladLekciiZiaka(ziak.id); // lekcie-admin.js
   return {
@@ -166,6 +218,8 @@ function prehladZiaka(ziak) {
     zaseknutyLekcie: lekcie.zaseknuty,
     rekord: z ? z.rekord : null,
     naposledy: v.length > 0 ? v[v.length - 1].datum : null,
+    cakajucich: vsetky.filter((r) => r.na_potvrdenie).length,   // podozrivé na potvrdenie
+    odmietnutych: vsetky.filter((r) => r.stav === "odmietnuty").length,
   };
 }
 
@@ -204,6 +258,22 @@ function vykresliPrehlad() {
       const td = document.createElement("td");
       td.textContent = obsah;
       tr.appendChild(td);
+    }
+    // Pri mene: ⚠️ podozrivé na potvrdenie, červené číslo = odmietnuté (nemožné) výsledky
+    const bunkaMena = tr.firstChild;
+    if (r.cakajucich > 0) {
+      const o = document.createElement("span");
+      o.className = "odznak-stav podozrivy";
+      o.textContent = `⚠️ ${r.cakajucich}`;
+      o.title = "Podozrivé výsledky čakajú na potvrdenie";
+      bunkaMena.append(" ", o);
+    }
+    if (r.odmietnutych > 0) {
+      const o = document.createElement("span");
+      o.className = "odznak-stav odmietnuty";
+      o.textContent = `✖ ${r.odmietnutych}`;
+      o.title = "Odmietnuté výsledky (nemožné čísla)";
+      bunkaMena.append(" ", o);
     }
     tr.addEventListener("click", () => {
       vybranyZiak = r.ziak;
@@ -278,7 +348,7 @@ function vykresliAnalyzu() {
   const ziadneData = jeZiak ? vysledky.length === 0 : vysledkyTriedy.length === 0;
   $("ziadneData").classList.toggle("skryty", !ziadneData);
 
-  if (jeZiak) vykresliVysledkyZiaka(vysledky);
+  if (jeZiak) vykresliVysledkyZiaka(vsetkyVysledkyTriedy.filter((r) => r.ziak_id === vybranyZiak.id));
 }
 
 // Súhrn pre žiaka: náhodné texty, knihy a lekcie zvlášť
@@ -391,6 +461,8 @@ function vykresliVysledkyZiaka(vysledky) {
 
   for (const v of [...vysledky].reverse()) { // najnovší hore
     const tr = document.createElement("tr");
+    if (v.stav === "odmietnuty") tr.className = "vysledok-odmietnuty";
+    if (v.stav === "podozrivy") tr.className = "vysledok-podozrivy";
     const druh = v.druh === "kniha" ? "📚 " + popisKapitoly(v.kapitola_id)
       : v.druh === "lekcia" ? `⌨️ Lekcia ${v.lekcia}, cv. ${v.cvicenie}`
       : v.druh === "test" ? "⏱️ Test rýchlosti" : "náhodný";
@@ -404,8 +476,19 @@ function vykresliVysledkyZiaka(vysledky) {
       td.textContent = obsah;
       tr.appendChild(td);
     }
+    // Dôvod podozrenia alebo odmietnutia (faza16.sql) pod textom
+    if (v.dovod) {
+      const dovod = document.createElement("div");
+      dovod.className = "dovod-kontroly";
+      dovod.textContent = v.stav === "odmietnuty" ? `Odmietnutý: ${v.dovod}`
+        : v.stav === "podozrivy"
+        ? `⚠️ Podozrivý: ${v.dovod}` + (v.na_potvrdenie ? " · čaká na potvrdenie" : " · nič neovplyvňuje, netreba potvrdiť")
+        : `✓ Potvrdený (bol podozrivý: ${v.dovod})`;
+      tr.children[2].appendChild(dovod);
+    }
     const akcie = document.createElement("td");
     akcie.className = "akcie";
+    if (v.na_potvrdenie) akcie.appendChild(tlacidlo("Potvrdiť", "", () => potvrdVysledok(v)));
     akcie.appendChild(tlacidlo("Zmazať", "nebezpecne", () => zmazVysledok(v))); // tlacidlo je z admin.js
     tr.appendChild(akcie);
     telo.appendChild(tr);
@@ -421,6 +504,7 @@ async function zmazVysledok(v) {
   if (error) return ukazHlasku(popisChyby(error), true);
   ukazHlasku("Výsledok bol zmazaný.");
   await nacitajVysledkyTriedy();
+  if (v.na_potvrdenie) await nacitajCakajuce();
 }
 
 $("zmazatVsetkyVysledky").addEventListener("click", () => {
@@ -434,5 +518,6 @@ $("zmazatVsetkyVysledky").addEventListener("click", () => {
     if (chyba1 || chyba2) return ukazHlasku(popisChyby(chyba1 || chyba2), true);
     ukazHlasku(`Výsledky žiaka ${ziak.meno} boli zmazané.`);
     await nacitajVysledkyTriedy();
+    await nacitajCakajuce();
   });
 });

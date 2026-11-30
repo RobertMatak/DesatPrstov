@@ -135,6 +135,7 @@ async function nacitajTriedy() {
   const idTriedy = vybranaTrieda ? vybranaTrieda.id : spomen("trieda");
   vybranaTrieda = triedy.find((t) => t.id === idTriedy) || null;
   vykresliTriedy();
+  nacitajCakajuce(); // vysledky-admin.js: odznaky ⚠️ pri triedach (prekreslí zoznam tried)
   await vykresliDetail();
 }
 
@@ -159,6 +160,15 @@ function vykresliTriedy() {
     const pocet = document.createElement("span");
     pocet.className = "sivy";
     pocet.textContent = trieda.ziaci[0].count + " ž.";
+    // Podozrivé výsledky na potvrdenie (vysledky-admin.js)
+    const cakajucich = cakajucePodlaTriedy[trieda.id] || 0;
+    if (cakajucich > 0) {
+      const o = document.createElement("span");
+      o.className = "odznak-stav podozrivy";
+      o.textContent = `⚠️ ${cakajucich}`;
+      o.title = "Podozrivé výsledky čakajú na potvrdenie";
+      pocet.prepend(o, " ");
+    }
 
     li.append(nazov, pocet);
     li.addEventListener("click", async () => {

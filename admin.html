@@ -40,7 +40,7 @@
     <!-- ===== Hlavné časti stránky ===== -->
     <nav class="hlavne-zalozky">
       <div class="prepinac">
-        <button data-sekcia="triedy" class="aktivny">Triedy</button>
+        <button data-sekcia="triedy" class="aktivny">Triedy<span id="cakajuceSpolu" class="odznak-cakajuce skryty" title="Podozrivé výsledky čakajú na tvoje potvrdenie"></span></button>
         <button data-sekcia="texty">Náhodné texty</button>
         <button data-sekcia="knihy">Knihy</button>
         <button data-sekcia="rebricky">🏆 Rebríčky</button>
@@ -93,7 +93,7 @@
 
           <!-- Záložky triedy: Výsledky / Žiaci a kódy -->
           <div class="prepinac zalozky">
-            <button data-zalozka="vysledky" class="aktivny">Výsledky</button>
+            <button data-zalozka="vysledky" class="aktivny">Výsledky<span id="cakajuceTriedy" class="odznak-cakajuce skryty" title="Podozrivé výsledky čakajú na tvoje potvrdenie"></span></button>
             <button data-zalozka="spravaZiakov">Žiaci a kódy</button>
           </div>
 
@@ -172,6 +172,10 @@
                   <h4>Všetky výsledky</h4>
                   <button id="zmazatVsetkyVysledky" class="nebezpecne male">Zmazať všetky výsledky žiaka</button>
                 </div>
+                <p class="sivy legenda-kontroly">
+                  <span class="odznak-stav podozrivy">⚠️ podozrivý</span> nezapočíta sa do rebríčkov, kým ho nepotvrdíš ·
+                  <span class="odznak-stav odmietnuty">odmietnutý</span> nemožné čísla, žiak ho nevidí a nikam sa neráta
+                </p>
                 <table>
                   <thead>
                     <tr><th>Kedy</th><th>Druh</th><th>Text</th><th>Slov/min</th><th>Presnosť</th><th>Chyby</th><th>Čas</th><th></th></tr>

@@ -756,3 +756,34 @@ select {
 .zoznam-prelepiek { display: flex; flex-wrap: wrap; gap: 5mm 6mm; }
 .prelepka { break-inside: avoid; }
 .prelepka .kam { font-size: 2.6mm; color: #555; margin-bottom: 1mm; }
+
+/* ===== Kontrola výsledkov (faza16.sql) ===== */
+/* Odznak ⚠️ s počtom podozrivých výsledkov na potvrdenie (záložky, triedy) */
+.odznak-cakajuce {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #fff1c2;
+  color: #7a5a00;
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+/* Malé značky pri mene žiaka a v legende */
+.odznak-stav {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 0.85em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.odznak-stav.podozrivy { background: #fff1c2; color: #7a5a00; }
+.odznak-stav.odmietnuty { background: #fde2e0; color: #c0261b; }
+
+/* Riadky v zozname výsledkov žiaka */
+tr.vysledok-podozrivy td { background: #fff7d6; }
+tr.vysledok-odmietnuty td { color: #c0261b; font-weight: bold; }
+.dovod-kontroly { font-size: 0.85em; margin-top: 2px; }
+tr.vysledok-podozrivy .dovod-kontroly { color: #7a5a00; }
+.legenda-kontroly { font-size: 0.85em; margin: 4px 0 8px; }
