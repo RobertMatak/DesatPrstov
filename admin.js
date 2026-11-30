@@ -81,6 +81,7 @@ async function zobrazPodlaPrihlasenia() {
     $("kto").textContent = data.session.user.email;
     prepniSekciu(spomen("sekcia") || "triedy");     // časť stránky pred obnovením (F5)
     prepniZalozku(spomen("zalozka") || "vysledky"); // záložka triedy pred obnovením
+    prepniNastavenie(spomen("nastavenie") || "rocniky"); // časť nastavení pred obnovením
     await nacitajDlzky();  // dlzky-admin.js
     await nacitajTesty();  // testy-admin.js
     await nacitajUrovne(); // urovne-admin.js (pred triedami: stĺpec Úroveň v prehľade)
@@ -114,7 +115,7 @@ $("odhlasit").addEventListener("click", async () => {
   triedy = [];
   ziaci = [];
   vybranaTrieda = null;
-  for (const kluc of ["sekcia", "trieda", "zalozka", "ziak", "kniha", "filterTextov", "lekciaRebricka", "rozsahRebricka", "rezimRebricka", "druhRebricka", "testRebricka"]) {
+  for (const kluc of ["sekcia", "trieda", "zalozka", "ziak", "kniha", "filterTextov", "lekciaRebricka", "rozsahRebricka", "rezimRebricka", "druhRebricka", "testRebricka", "nastavenie"]) {
     zapamataj(kluc, null);
   }
   await zobrazPodlaPrihlasenia();
@@ -291,6 +292,24 @@ for (const t of document.querySelectorAll(".hlavne-zalozky button")) {
     if (t.dataset.sekcia === "triedy" && vybranaTrieda) nacitajVysledkyTriedy(); // vysledky-admin.js
     if (t.dataset.sekcia === "rebricky") nacitajRebricek(); // rebricky-admin.js: vždy čerstvé body
   });
+}
+
+// ===== Nastavenia: menu vľavo, vpravo vždy jedna časť =====
+const NASTAVENIA = ["rocniky", "test", "urovne"];
+
+function prepniNastavenie(nazov) {
+  if (!NASTAVENIA.includes(nazov)) nazov = "rocniky";
+  for (const li of document.querySelectorAll(".menu-nastaveni li")) {
+    li.classList.toggle("vybrana", li.dataset.nastavenie === nazov);
+  }
+  for (const n of NASTAVENIA) {
+    $("nastavenie-" + n).classList.toggle("skryty", nazov !== n);
+  }
+  zapamataj("nastavenie", nazov);
+}
+
+for (const li of document.querySelectorAll(".menu-nastaveni li")) {
+  li.addEventListener("click", () => prepniNastavenie(li.dataset.nastavenie));
 }
 
 // ===== Záložky triedy: Výsledky / Žiaci a kódy =====

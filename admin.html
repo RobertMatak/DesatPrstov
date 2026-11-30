@@ -319,8 +319,19 @@
     </main>
 
     <!-- ===== Časť Nastavenia (riadi dlzky-admin.js) ===== -->
-    <main id="sekcia-nastavenia" class="jeden-stlpec skryty">
-      <section class="karta">
+    <main id="sekcia-nastavenia" class="rozlozenie rozlozenie-nastaveni skryty">
+      <!-- Ľavé menu nastavení (riadi admin.js) -->
+      <nav class="karta menu-nastaveni">
+        <h2>⚙️ Nastavenia</h2>
+        <ul class="zoznam-tried">
+          <li data-nastavenie="rocniky"><span>📏 Ročníky</span><span class="sivy">dĺžky, presnosť, lekcie</span></li>
+          <li data-nastavenie="test"><span>⏱️ Test rýchlosti</span><span class="sivy">text a obdobie</span></li>
+          <li data-nastavenie="urovne"><span>🐾 Úrovne a zvieratká</span><span class="sivy">hranice a vety</span></li>
+        </ul>
+      </nav>
+
+      <div class="obsah-nastaveni">
+      <section id="nastavenie-rocniky" class="karta">
         <h2>Nastavenia ročníkov</h2>
         <p class="sivy">Platia pre všetky tvoje triedy daného ročníka. Žiaci ich dostanú pri ďalšom prihlásení alebo obnovení stránky.</p>
         <div id="dlzkyRocnikov" class="dlzky-mriezka"></div>
@@ -328,7 +339,7 @@
       </section>
 
       <!-- Test rýchlosti (riadi testy-admin.js) -->
-      <section class="karta">
+      <section id="nastavenie-test" class="karta skryty">
         <div class="nadpis-triedy">
           <h2>Test rýchlosti</h2>
           <button id="novyTestTlacidlo">+ Nový test</button>
@@ -352,7 +363,7 @@
       </section>
 
       <!-- Úrovne a zvieratká (riadi urovne-admin.js, výpočet je v urovne.js) -->
-      <section class="karta">
+      <section id="nastavenie-urovne" class="karta skryty">
         <h2>Úrovne a zvieratká</h2>
         <p class="sivy">Úroveň žiaka je priemer jeho najlepších náhodných textov, kníh a testov s dostatočnou presnosťou
           (lekcie sa nerátajú, podozrivé ⚠️ až po potvrdení). Chýbajúce výsledky sa rátajú ako 0. Platí pre všetky tvoje triedy.
@@ -373,6 +384,7 @@
         <button id="ulozitUrovne">Uložiť úrovne</button>
         <button id="predvoleneUrovne" class="druhotne">Vrátiť predvolené</button>
       </section>
+      </div>
     </main>
 
     <!-- ===== Časť Knihy (riadi knihy-admin.js) ===== -->
