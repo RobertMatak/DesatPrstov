@@ -218,6 +218,8 @@ function prehladZiaka(ziak) {
     zaseknutyLekcie: lekcie.zaseknuty,
     rekord: z ? z.rekord : null,
     naposledy: v.length > 0 ? v[v.length - 1].datum : null,
+    uroven: urovenZiaka(v, nastavenieUrovniUcitela).rychlost,     // urovne.js, urovne-admin.js (na radenie)
+    urovenText: (() => { const u = urovenZiaka(v, nastavenieUrovniUcitela).uroven; return `${u.emoji} ${u.nazov}`; })(),
     cakajucich: vsetky.filter((r) => r.na_potvrdenie).length,   // podozrivé na potvrdenie
     odmietnutych: vsetky.filter((r) => r.stav === "odmietnuty").length,
   };
@@ -252,6 +254,7 @@ function vykresliPrehlad() {
       (r.lekcie === null ? "–" : `${r.lekcie} z ${r.lekciiSpolu}`) + (r.zaseknutyLekcie ? " ⚠" : ""),
       r.knihy === null ? "–" : r.knihy + " %" + (r.zaseknuty ? " ⚠" : ""),
       r.rekord ?? "–",
+      r.urovenText,
       r.naposledy ? formatujDatum(r.naposledy) : "nikdy",
     ];
     for (const obsah of bunky) {

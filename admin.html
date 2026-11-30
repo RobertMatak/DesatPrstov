@@ -110,6 +110,7 @@
                   <th data-stlpec="lekcie" title="Koľko lekcií na tento rok má žiak splnených; ⚠ = niekde sa zasekol">Lekcie</th>
                   <th data-stlpec="knihy" title="Koľko % kníh má žiak dopísaných; ⚠ = niekde sa zasekol">Knihy</th>
                   <th data-stlpec="rekord">Rekord</th>
+                  <th data-stlpec="uroven" title="Úroveň žiaka (priemer najlepších textov a testov, nastavíš v ⚙️ Nastaveniach)">Úroveň</th>
                   <th data-stlpec="naposledy">Naposledy</th>
                 </tr>
               </thead>
@@ -349,6 +350,29 @@
           <button id="zrusitTest" class="druhotne">Zrušiť</button>
         </div>
       </section>
+
+      <!-- Úrovne a zvieratká (riadi urovne-admin.js, výpočet je v urovne.js) -->
+      <section class="karta">
+        <h2>Úrovne a zvieratká</h2>
+        <p class="sivy">Úroveň žiaka je priemer jeho najlepších náhodných textov, kníh a testov s dostatočnou presnosťou
+          (lekcie sa nerátajú, podozrivé ⚠️ až po potvrdení). Chýbajúce výsledky sa rátajú ako 0. Platí pre všetky tvoje triedy.
+          Hranice je najlepšie nastaviť na začiatku roka: keď ich zvýšiš, niektorým žiakom úroveň klesne.</p>
+        <p id="chybaTabulkyUrovni" class="sivy skryty">Najprv spusti v Supabase súbor <b>faza17.sql</b>, potom sa tu dajú úrovne meniť.</p>
+        <div class="volby-testu">
+          <label>Presnosť aspoň <input id="presnostUrovni" type="number" min="0" max="100" step="1"> %</label>
+          <label>Priemer z <input id="pocetUrovni" type="number" min="1" max="20" step="1"> najlepších výsledkov</label>
+        </div>
+        <div class="posuvne">
+          <table class="tabulka-urovni">
+            <thead>
+              <tr><th></th><th>Názov</th><th>Od slov/min</th><th>Povzbudivá veta (Domov, gratulácia)</th><th>Vtipné vety po teste (jedna na riadok)</th></tr>
+            </thead>
+            <tbody id="tabulkaUrovni"></tbody>
+          </table>
+        </div>
+        <button id="ulozitUrovne">Uložiť úrovne</button>
+        <button id="predvoleneUrovne" class="druhotne">Vrátiť predvolené</button>
+      </section>
     </main>
 
     <!-- ===== Časť Knihy (riadi knihy-admin.js) ===== -->
@@ -413,11 +437,13 @@
   <script src="chyby.js"></script>       <!-- mapa chýb -->
   <script src="admin.js"></script>
   <script src="lekcie-obsah.js"></script>   <!-- lekcie: počet cvičení a hviezdy (rovnaké ako u žiakov) -->
+  <script src="urovne.js"></script>         <!-- úrovne a zvieratká: výpočet (rovnaký ako u žiakov) -->
   <script src="vysledky-admin.js"></script>
   <script src="lekcie-admin.js"></script>   <!-- lekcie v prehľade triedy -->
   <script src="rebricky-admin.js"></script> <!-- rebríčky lekcií a testu, sieň slávy, tlač -->
   <script src="testy-admin.js"></script>    <!-- test rýchlosti v Nastaveniach -->
   <script src="nastenka-admin.js"></script> <!-- nástenka siene slávy: tlač a prelepky -->
+  <script src="urovne-admin.js"></script>   <!-- úrovne a zvieratká v Nastaveniach -->
   <script src="texty-admin.js"></script>
   <script src="dlzky-admin.js"></script>
   <script src="knihy-admin.js"></script>

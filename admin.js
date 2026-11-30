@@ -83,6 +83,7 @@ async function zobrazPodlaPrihlasenia() {
     prepniZalozku(spomen("zalozka") || "vysledky"); // záložka triedy pred obnovením
     await nacitajDlzky();  // dlzky-admin.js
     await nacitajTesty();  // testy-admin.js
+    await nacitajUrovne(); // urovne-admin.js (pred triedami: stĺpec Úroveň v prehľade)
     await nacitajTexty();  // texty-admin.js
     await nacitajKnihy();  // knihy-admin.js
     await nacitajTriedy();

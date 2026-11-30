@@ -154,6 +154,7 @@ function koniec() {
     vykresliVysledky();
   }
   poDopisaniUryvku(staty.presnost); // kniznica.js: postup v kapitole alebo hviezdy v lekcii
+  if (typeof staty.rychlost === "number") skontrolujNovuUroven(); // uroven-ziak.js: gratulácia (po okne testu)
 
   vysledokEl.classList.remove("skryty");
 }
@@ -239,7 +240,7 @@ document.addEventListener("click", (udalost) => {
   if (udalost.target.closest("input, textarea, button, label, select")) return;
   if (document.getElementById("aplikacia").classList.contains("skryty")) return;
   if (document.getElementById("obrazovka-pisanie").classList.contains("skryty")) return; // knižnica, výsledky
-  if (!document.getElementById("koniecTestu").classList.contains("skryty")) return;      // okno Čas vypršal (test.js)
+  if (!document.getElementById("okno").classList.contains("skryty")) return;            // okno so zvieratkom (uroven-ziak.js)
   vstup.focus();
 });
 vstup.addEventListener("blur", () => {
@@ -256,6 +257,7 @@ document.getElementById("zopakovat").addEventListener("click", zacniCvicenie);
 // Aplikácia sa spustí až po prihlásení žiaka (volá ju ziak.js)
 function spustiAplikaciu() {
   vykresliKlavesnicu(klavesnicaEl);
+  pripravUroven();              // uroven-ziak.js: zvieratko v menu
   if (obnovObrazovku()) return; // kniznica.js: po F5 tam, kde žiak bol
   ukazDomov();                  // domov.js: po prihlásení vždy Domov
 }

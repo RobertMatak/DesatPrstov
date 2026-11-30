@@ -75,6 +75,7 @@ async function nacitajUdajeZiaka(ajPostup) {
     textyOdUcitela = data.texty;
     slovNaUryvok = data.slov;
     if (data.presnost) potrebnaPresnost = data.presnost;
+    if ("urovne" in data) nastavenieUrovni = zlucUrovne(data.urovne); // uroven-ziak.js, urovne.js
     nastavKnihy(data.knihy || [], ajPostup ? data.postup : null); // kniznica.js
     if (data.lekcie_do !== undefined) {
       nastavLekcie(data.lekcie_od, data.lekcie_do, ajPostup ? data.postup_lekcii : null); // lekcie.js

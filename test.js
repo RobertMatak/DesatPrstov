@@ -210,28 +210,18 @@ function poDopisaniTestu(presnost) {
   ukazKoniecTestu(rychlost, presnost, zapocitany);
 }
 
-// ===== Okno „Čas vypršal!“ =====
-// Zatvorí sa až tlačidlom OK. Prvú sekundu je OK vypnuté, aby ho žiak,
-// ktorý ešte píše (medzerník, Enter), omylom hneď nestlačil.
+// ===== Okno „Čas vypršal!“ so zvieratkom podľa rýchlosti v tomto teste =====
+// (okno je v uroven-ziak.js, zvieratká a vety v urovne.js)
 function ukazKoniecTestu(rychlost, presnost, zapocitany) {
-  podlaId("koniecTestuNadpis").textContent = casVyprsal ? "⏱️ Čas vypršal!" : "🏁 Celý text je dopísaný!";
-  podlaId("koniecTestuText").textContent = `Napísal si ${rychlost} slov za minútu s presnosťou ${presnost} %.` +
-    (zapocitany ? "" : ` Pokus sa nezapočíta, potrebuješ presnosť aspoň ${MIN_PRESNOST_TESTU} %.`);
-  const ok = podlaId("koniecTestuOk");
-  ok.disabled = true;
-  podlaId("vstup").blur(); // písanie ani Enter nesmú ísť do textu testu
-  podlaId("koniecTestu").classList.remove("skryty");
-  setTimeout(() => {
-    ok.disabled = false;
-    ok.focus();
-  }, 1000);
+  const uroven = nastavenieUrovni.urovne[indexUrovne(Number(rychlost) || 0, nastavenieUrovni)];
+  ukazOkno({
+    nadpis: casVyprsal ? "⏱️ Čas vypršal!" : "🏁 Celý text je dopísaný!",
+    zviera: uroven.zviera,
+    veta: nahodnaVeta(uroven),
+    text: `Napísal si ${rychlost} slov za minútu s presnosťou ${presnost} %.` +
+      (zapocitany ? "" : ` Pokus sa nezapočíta, potrebuješ presnosť aspoň ${MIN_PRESNOST_TESTU} %.`),
+  });
 }
-
-podlaId("koniecTestuOk").addEventListener("click", () => {
-  podlaId("koniecTestu").classList.add("skryty");
-  podlaId("vysledok").scrollIntoView({ block: "nearest" });
-  podlaId("vstup").focus(); // Enter = Skúsiť znova
-});
 
 podlaId("pozrietPoradie").addEventListener("click", () => ukazTest());
 

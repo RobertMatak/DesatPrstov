@@ -787,3 +787,13 @@ tr.vysledok-odmietnuty td { color: #c0261b; font-weight: bold; }
 .dovod-kontroly { font-size: 0.85em; margin-top: 2px; }
 tr.vysledok-podozrivy .dovod-kontroly { color: #7a5a00; }
 .legenda-kontroly { font-size: 0.85em; margin: 4px 0 8px; }
+
+/* ===== Úrovne a zvieratká v Nastaveniach (urovne-admin.js) ===== */
+.tabulka-urovni { width: 100%; margin: 10px 0 14px; }
+.tabulka-urovni td { vertical-align: top; padding: 6px 4px; }
+.tabulka-urovni .emoji-urovne { font-size: 28px; text-align: center; width: 40px; }
+.tabulka-urovni input, .tabulka-urovni textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; }
+.tabulka-urovni .nazov-urovne { min-width: 110px; }
+.tabulka-urovni .od-urovne { width: 70px; }
+.tabulka-urovni .veta-urovne { min-width: 200px; }
+.tabulka-urovni .vtipne-urovne { min-width: 260px; }

@@ -37,6 +37,7 @@
       <div class="menu-ziak">
         <strong id="menoZiaka"></strong>
         <span id="triedaZiaka"></span>
+        <span id="urovenZiaka" class="uroven-menu" title="Tvoja úroveň (podrobnosti na Domove)"></span>
         <button id="odhlasitZiaka" class="druhotne">Odhlásiť</button>
       </div>
     </aside>
@@ -46,6 +47,7 @@
       <!-- ===== Obrazovka: domov s dlaždicami (riadi domov.js) ===== -->
       <section id="obrazovka-domov" class="skryty">
         <h1 id="pozdrav">Ahoj!</h1>
+        <div id="urovenKarta" class="uroven-karta"></div>
         <p class="navod">Vyber si, čo chceš dnes písať. Všetko nájdeš aj v menu vľavo.</p>
         <div id="dlazdiceDomov" class="dlazdice-domov"></div>
       </section>
@@ -234,12 +236,14 @@
     </main>
   </div>
 
-  <!-- ===== Okno po skončení testu rýchlosti (riadi test.js) ===== -->
-  <div id="koniecTestu" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="koniecTestuNadpis">
+  <!-- ===== Okno so zvieratkom: koniec testu, nová úroveň (riadi uroven-ziak.js) ===== -->
+  <div id="okno" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="oknoNadpis">
     <div class="okno-koniec">
-      <h2 id="koniecTestuNadpis">⏱️ Čas vypršal!</h2>
-      <p id="koniecTestuText"></p>
-      <button id="koniecTestuOk">OK</button>
+      <h2 id="oknoNadpis"></h2>
+      <div id="oknoScena"></div>
+      <p id="oknoVeta" class="okno-veta"></p>
+      <p id="oknoText"></p>
+      <button id="oknoOk">OK</button>
     </div>
   </div>
 
@@ -259,6 +263,8 @@
   <script src="lekcie.js"></script>           <!-- mapa lekcií a cvičenia -->
   <script src="test.js"></script>             <!-- test rýchlosti -->
   <script src="rekordy.js"></script>          <!-- moje rekordy a sieň slávy -->
+  <script src="urovne.js"></script>           <!-- úrovne a zvieratká: výpočet (aj pre učiteľa) -->
+  <script src="uroven-ziak.js"></script>      <!-- úroveň na Domove, gratulácia, okno so zvieratkom -->
   <script src="domov.js"></script>            <!-- domov s dlaždicami -->
   <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
 </body>
