@@ -118,15 +118,18 @@ function zapamatajObrazovku(nazov) {
   } catch (chyba) {}
 }
 
-// Po prihlásení (volá script.js): otvorí zapamätanú obrazovku. Vráti false, ak nič nie je.
+// Po prihlásení (volá script.js): otvorí zapamätanú obrazovku. Vráti false, ak nič nie je
+// (nové prihlásenie alebo nová karta prehliadača) – vtedy žiak začína na Domove.
 function obnovObrazovku() {
   let miesto = null;
   try {
     miesto = JSON.parse(sessionStorage.getItem(KLUC_OBRAZOVKA));
   } catch (chyba) {}
-  if (!miesto || miesto.kod !== kodZiaka || miesto.nazov === "nahodne" || miesto.nazov === "pisanie") return false;
+  if (!miesto || miesto.kod !== kodZiaka || miesto.nazov === "pisanie") return false;
 
-  if (miesto.nazov === "lekcie") ukazLekcie();
+  if (miesto.nazov === "domov") ukazDomov(); // domov.js
+  else if (miesto.nazov === "nahodne") otvorCast("nahodne");
+  else if (miesto.nazov === "lekcie") ukazLekcie();
   else if (miesto.nazov === "lekcia") {
     // lekcia mohla medzitým zmiznúť z rozsahu (učiteľ zmenil nastavenia)
     if (miesto.lekcia >= 1 && miesto.lekcia <= POCET_LEKCII && stavLekcie(miesto.lekcia) !== "zamknuta") ukazLekciu(miesto.lekcia);
@@ -146,12 +149,12 @@ function obnovObrazovku() {
 // ===== Obrazovky a menu =====
 function ukazObrazovku(nazov) {
   zapamatajObrazovku(nazov);
-  for (const o of ["pisanie", "kniznica", "kniha", "lekcie", "lekcia", "test", "rekordy", "vysledky"]) {
+  for (const o of ["domov", "pisanie", "kniznica", "kniha", "lekcie", "lekcia", "test", "rekordy", "vysledky"]) {
     podlaId("obrazovka-" + o).classList.toggle("skryty", o !== nazov);
   }
   // Ktorá položka menu svieti: písanie kapitoly a kniha patria k Príbehom,
   // písanie cvičenia a lekcia k Lekciám (aktualneCvicenie je v lekcie.js)
-  const menu = nazov === "vysledky" || nazov === "rekordy" ? nazov
+  const menu = nazov === "vysledky" || nazov === "rekordy" || nazov === "domov" ? nazov
     : nazov === "test" || (nazov === "pisanie" && aktualnyTest) ? "test" // test.js
     : nazov === "lekcie" || nazov === "lekcia" || (nazov === "pisanie" && aktualneCvicenie) ? "lekcie"
     : nazov === "pisanie" && !aktualnaKapitola ? "nahodne" : "pribehy";
@@ -167,31 +170,36 @@ function ukazObrazovku(nazov) {
   window.scrollTo(0, 0);
 }
 
+// Otvorí časť aplikácie podľa položky menu (volá aj domov.js z dlaždíc)
+function otvorCast(cast) {
+  if (cast === "nahodne") {
+    aktualnaKapitola = null;
+    aktualneCvicenie = null; // lekcie.js
+    aktualnyTest = null;     // test.js
+    ukazObrazovku("pisanie");
+    dalsiText(); // pribehy.js
+  } else if (cast === "domov") {
+    ukazDomov();   // domov.js
+  } else if (cast === "pribehy") {
+    ukazKniznicu();
+  } else if (cast === "lekcie") {
+    ukazLekcie();  // lekcie.js
+  } else if (cast === "test") {
+    ukazTest();    // test.js
+  } else if (cast === "rekordy") {
+    ukazRekordy(); // rekordy.js
+  } else {
+    ukazObrazovku("vysledky");
+  }
+}
+
 for (const b of document.querySelectorAll(".menu-polozky button")) {
-  b.addEventListener("click", () => {
-    if (b.dataset.menu === "nahodne") {
-      aktualnaKapitola = null;
-      aktualneCvicenie = null; // lekcie.js
-      aktualnyTest = null;     // test.js
-      ukazObrazovku("pisanie");
-      dalsiText(); // pribehy.js
-    } else if (b.dataset.menu === "pribehy") {
-      ukazKniznicu();
-    } else if (b.dataset.menu === "lekcie") {
-      ukazLekcie(); // lekcie.js
-    } else if (b.dataset.menu === "test") {
-      ukazTest();   // test.js
-    } else if (b.dataset.menu === "rekordy") {
-      ukazRekordy(); // rekordy.js
-    } else {
-      ukazObrazovku("vysledky");
-    }
-  });
+  b.addEventListener("click", () => otvorCast(b.dataset.menu));
 }
 
 // Nadpis nad textom pri písaní (volá aj pribehy.js a lekcie.js)
 // sipkaSpat = či ukázať tlačidlo späť, textSipky = jeho nápis
-function nastavHlavickuPisania(nadpis, podnadpis, sipkaSpat, textSipky = "← Kapitoly") {
+function nastavHlavickuPisania(nadpis, podnadpis, sipkaSpat, textSipky = "← Späť na knihu") {
   podlaId("nadpisPisania").textContent = nadpis;
   podlaId("podnadpisPisania").textContent = podnadpis;
   podlaId("spatNaKapitoly").classList.toggle("skryty", !sipkaSpat);
@@ -313,6 +321,7 @@ async function otvorKapitolu(kniha, index) {
 
   aktualnaKniha = kniha;
   aktualnaKapitola = { ...kap, index };
+  zapamatajPoslednuKnihu(kniha); // domov.js: na Domove ponúkneme pokračovať v nej
   aktualneCvicenie = null; // lekcie.js
   aktualnyTest = null;     // test.js
   ukazObrazovku("pisanie");
@@ -363,6 +372,8 @@ function poDopisaniUryvku(presnost) {
   sprava.textContent = "";
   dalsi.textContent = "Ďalší text (Enter)";
   cisloPresnosti.classList.remove("presnost-ok", "presnost-malo");
+  podlaId("zopakovat").classList.remove("skryty");    // po teste ich test.js prehodí
+  podlaId("pozrietPoradie").classList.add("skryty");
 
   if (aktualnyTest) return poDopisaniTestu(presnost);         // test.js
   if (aktualneCvicenie) return poDopisaniCvicenia(presnost); // lekcie.js

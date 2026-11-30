@@ -26,9 +26,10 @@
     <aside class="menu">
       <div class="menu-logo">Desať Prstov</div>
       <nav class="menu-polozky">
+        <button data-menu="domov" class="aktivny">🏠 Domov</button>
         <button data-menu="lekcie">⌨️ Lekcie</button>
         <button data-menu="test">⏱️ Test rýchlosti</button>
-        <button data-menu="nahodne" class="aktivny">✏️ Náhodné texty</button>
+        <button data-menu="nahodne">✏️ Náhodné texty</button>
         <button data-menu="pribehy">📚 Príbehy</button>
         <button data-menu="rekordy">🏆 Rekordy</button>
         <button data-menu="vysledky">📈 Moje výsledky</button>
@@ -42,10 +43,17 @@
 
     <main class="obsah">
 
+      <!-- ===== Obrazovka: domov s dlaždicami (riadi domov.js) ===== -->
+      <section id="obrazovka-domov" class="skryty">
+        <h1 id="pozdrav">Ahoj!</h1>
+        <p class="navod">Vyber si, čo chceš dnes písať. Všetko nájdeš aj v menu vľavo.</p>
+        <div id="dlazdiceDomov" class="dlazdice-domov"></div>
+      </section>
+
       <!-- ===== Obrazovka: písanie (náhodné texty aj kapitoly kníh) ===== -->
       <section id="obrazovka-pisanie">
         <div class="hlavicka-pisania">
-          <button id="spatNaKapitoly" class="druhotne skryty">← Kapitoly</button>
+          <button id="spatNaKapitoly" class="druhotne skryty">← Späť na knihu</button>
           <div>
             <h1 id="nadpisPisania">Náhodné texty</h1>
             <p id="podnadpisPisania" class="navod"></p>
@@ -81,6 +89,7 @@
           <p id="spravaKapitoly" class="sprava-pribehu"></p>
           <button id="dalsi">Ďalší text (Enter)</button>
           <button id="zopakovat" class="druhotne">Zopakovať tento text</button>
+          <button id="pozrietPoradie" class="druhotne skryty">Pozrieť poradie</button>
           <p id="stavUlozenia" class="stav-ulozenia"></p>
         </div>
 
@@ -102,7 +111,8 @@
       <!-- ===== Obrazovka: knižnica (riadi kniznica.js) ===== -->
       <section id="obrazovka-kniznica" class="skryty">
         <h1>Príbehy</h1>
-        <p class="navod">Vyber si knihu a píš ju kapitolu po kapitole.</p>
+        <p class="navod">Vyber si knihu a píš ju kapitolu po kapitole. Každý dopísaný úryvok sa hneď uloží,
+          takže keď knihu nabudúce otvoríš, pokračuješ presne tam, kde si skončil.</p>
         <div id="policaKnih" class="polica-knih"></div>
         <p id="ziadneKnihy" class="navod skryty">Zatiaľ tu nie sú žiadne knihy. Keď ich učiteľ pridá, objavia sa tu.</p>
       </section>
@@ -155,7 +165,10 @@
       <section id="obrazovka-test" class="skryty">
         <h1 id="nadpisTestu">Test rýchlosti</h1>
         <p id="popisTestu" class="navod"></p>
-        <button id="zacatTest" class="skryty">Začať test</button>
+        <div class="ovladanie-testu">
+          <button id="zacatTest" class="skryty">Začať test</button>
+          <button id="zvukTestu" class="druhotne" title="Zvuk na konci testu (gong po uplynutí minúty)">🔕 Zvuk na konci: vypnutý</button>
+        </div>
         <section class="rebricek-lekcie">
           <div id="rekordTestu" class="rebricek-rekord"></div>
           <div class="rebricek-tabulky">
@@ -221,6 +234,15 @@
     </main>
   </div>
 
+  <!-- ===== Okno po skončení testu rýchlosti (riadi test.js) ===== -->
+  <div id="koniecTestu" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="koniecTestuNadpis">
+    <div class="okno-koniec">
+      <h2 id="koniecTestuNadpis">⏱️ Čas vypršal!</h2>
+      <p id="koniecTestuText"></p>
+      <button id="koniecTestuOk">OK</button>
+    </div>
+  </div>
+
   <!-- Poradie je dôležité: script.js používa veci z ostatných súborov -->
   <script src="chart.umd.min.js"></script> <!-- knižnica na grafy (Chart.js) -->
   <script src="supabase.js"></script>        <!-- knižnica na databázu (Supabase) -->
@@ -237,6 +259,7 @@
   <script src="lekcie.js"></script>           <!-- mapa lekcií a cvičenia -->
   <script src="test.js"></script>             <!-- test rýchlosti -->
   <script src="rekordy.js"></script>          <!-- moje rekordy a sieň slávy -->
+  <script src="domov.js"></script>            <!-- domov s dlaždicami -->
   <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
 </body>
 </html>

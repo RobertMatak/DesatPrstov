@@ -108,7 +108,7 @@ function vykresliTentoRok(d) {
   }
   obal.className = "posuvne";
   obal.appendChild(vytvorTabulku("tabulka-rekordov",
-    ["", "Môj výsledok", "V triede " + d.trieda, "V škole", "Rekord školy", "Do rekordu chýba"], riadky));
+    ["Lekcia / test", "Môj výsledok", "V triede " + d.trieda, "V škole", "Rekord školy", "Do rekordu chýba"], riadky));
 }
 
 // ===== 2. Sieň slávy =====
@@ -128,7 +128,7 @@ function vykresliSienSlavy(d) {
       t ? `${t.rychlost} slov/min` : null],
     trieda: (t && t.moj ? "moj " : t ? "" : "prazdny ") + "test",
   });
-  podlaId("sienSlavy").appendChild(vytvorTabulku("tabulka-rekordov", ["", "Rekordér", "Trieda", "Školský rok", "Rekord"], riadky));
+  podlaId("sienSlavy").appendChild(vytvorTabulku("tabulka-rekordov", ["Lekcia / test", "Rekordér", "Trieda", "Školský rok", "Rekord"], riadky));
 }
 
 // ===== 3. Moje osobné rekordy =====

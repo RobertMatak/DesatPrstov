@@ -361,7 +361,7 @@ function dalsiTextLekcie() {
     `Lekcia ${lekcia}: ${LEKCIE[lekcia - 1].nazov}`,
     `Cvičenie ${cvicenie} z ${cvicenia.length}: ${cv.nazov} · potrebná presnosť ${potrebnaPresnost} %`,
     true,
-    "← Lekcia"
+    "← Späť na lekciu"
   ); // kniznica.js
   podlaId("zdrojTextu").textContent = "";
   zvyrazniNoveKlavesy(lekcia);

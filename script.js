@@ -239,6 +239,7 @@ document.addEventListener("click", (udalost) => {
   if (udalost.target.closest("input, textarea, button, label, select")) return;
   if (document.getElementById("aplikacia").classList.contains("skryty")) return;
   if (document.getElementById("obrazovka-pisanie").classList.contains("skryty")) return; // knižnica, výsledky
+  if (!document.getElementById("koniecTestu").classList.contains("skryty")) return;      // okno Čas vypršal (test.js)
   vstup.focus();
 });
 vstup.addEventListener("blur", () => {
@@ -256,6 +257,5 @@ document.getElementById("zopakovat").addEventListener("click", zacniCvicenie);
 function spustiAplikaciu() {
   vykresliKlavesnicu(klavesnicaEl);
   if (obnovObrazovku()) return; // kniznica.js: po F5 tam, kde žiak bol
-  ukazObrazovku("pisanie");     // inak začíname náhodnými textami
-  dalsiText();                  // pribehy.js
+  ukazDomov();                  // domov.js: po prihlásení vždy Domov
 }

@@ -815,3 +815,88 @@ tr.rekord-riadok td {
 .tabulka-rekordov tr.test td { border-top: 2px solid #eee; }
 
 .osobne-rekordy { flex-wrap: wrap; gap: 14px 32px; }
+
+/* ===== Domov: dlaždice so všetkými časťami (domov.js) ===== */
+.dlazdice-domov {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.dlazdica-domov {
+  background: white;
+  color: #222;
+  margin: 0;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.dlazdica-domov:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.dlazdica-domov .ikona { font-size: 34px; line-height: 1; }
+.dlazdica-domov .nazov { font-size: 20px; font-weight: 800; }
+.dlazdica-domov .popis { font-size: 14px; color: #666; line-height: 1.4; flex: 1; }
+
+/* Stav žiaka v spodnej časti dlaždice */
+.dlazdica-domov .stav {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f6f4ef;
+  font-size: 14px;
+  color: #444;
+  line-height: 1.4;
+}
+.dlazdica-domov .stav .hlavny { font-weight: bold; color: #222; }
+
+/* Test beží a žiak ho ešte neskúsil */
+.dlazdica-domov.upozornenie { border-color: #f2c14e; }
+.dlazdica-domov.upozornenie .stav { background: #fff4d1; }
+
+/* ===== Test: zvuk a okno „Čas vypršal!“ (test.js) ===== */
+.ovladanie-testu { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.ovladanie-testu button { margin: 0; }
+
+.prekryv {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(34, 34, 34, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prekryv.skryty { display: none; }
+
+.okno-koniec {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 40px 28px;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  animation: okno-dnu 0.25s ease-out;
+}
+.okno-koniec h2 { font-size: 30px; margin: 0 0 12px; }
+.okno-koniec p { font-size: 17px; color: #444; margin: 0 0 22px; line-height: 1.5; }
+.okno-koniec button { min-width: 120px; margin: 0; font-size: 18px; }
+.okno-koniec button:disabled { opacity: 0.4; cursor: default; }
+
+@keyframes okno-dnu {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
