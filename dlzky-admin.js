@@ -21,6 +21,8 @@ let dlzky = [...PREDVOLENE_DLZKY];          // dlzky[0] = 1. ročník … dlzky[
 let presnosti = [...PREDVOLENE_PRESNOSTI];
 let lekcieOd = [...PREDVOLENE_LEKCIE_OD];
 let lekcieDo = [...PREDVOLENE_LEKCIE_DO];
+let priemeryRocnikov = []; // { skolsky_rok, rocnik, ziakov, rychlost, presnost, najslabsi, najlepsi } (faza20.sql)
+const MIN_ZIAKOV_PRIEMERU = 3; // menej žiakov s výsledkami = „zatiaľ málo výsledkov“
 
 async function nacitajDlzky() {
   let { data, error } = await db.from("dlzky_rocnikov").select("rocnik, slov, presnost, lekcie_od, lekcie_do");
@@ -42,7 +44,57 @@ async function nacitajDlzky() {
     if (riadok.lekcie_od !== null && riadok.lekcie_od !== undefined) lekcieOd[i] = riadok.lekcie_od;
     if (riadok.lekcie_do !== null && riadok.lekcie_do !== undefined) lekcieDo[i] = riadok.lekcie_do;
   }
+  await nacitajPriemery();
   vykresliDlzky();
+}
+
+// Priemery ročníkov po školských rokoch (bez faza20.sql ostanú prázdne)
+async function nacitajPriemery() {
+  const { data, error } = await db.rpc("priemery_rocnikov");
+  priemeryRocnikov = error || !data ? [] : data;
+  const vyber = $("rokPriemerov");
+  const predtym = vyber.value;
+  const roky = [...new Set([terajsiSkolskyRok().nazov, ...priemeryRocnikov.map((p) => p.skolsky_rok)])] // testy-admin.js
+    .sort().reverse();
+  vyber.innerHTML = "";
+  for (const rok of roky) vyber.appendChild(new Option(rok, rok));
+  if (roky.includes(predtym)) vyber.value = predtym;
+}
+
+// Zmena roka: prekreslia sa len bunky priemerov (rozpísané zmeny v tabuľke ostanú)
+$("rokPriemerov").addEventListener("change", () => {
+  document.querySelectorAll(".nastavenia-rocnikov tbody tr").forEach((tr, i) => {
+    tr.querySelector(".priemer-rocnika").replaceWith(bunkaPriemeru(i + 1, tr.querySelector(".pole-slov")));
+  });
+});
+
+// Bunka s priemerom ročníka: priemer, rozsah, počet žiakov a návrh dĺžky úryvku
+function bunkaPriemeru(rocnik, poleSlov) {
+  const td = document.createElement("td");
+  td.className = "priemer-rocnika";
+  const p = priemeryRocnikov.find((x) => x.skolsky_rok === $("rokPriemerov").value && x.rocnik === rocnik);
+  if (!p || p.ziakov < MIN_ZIAKOV_PRIEMERU) {
+    td.innerHTML = `<span class="sivy">${p ? "zatiaľ málo výsledkov" : "–"}</span>`;
+    return td;
+  }
+  const hlavny = document.createElement("b");
+  hlavny.textContent = `${desatinne(p.rychlost)} slov/min · ${desatinne(p.presnost)} %`; // urovne.js
+  const rozsah = document.createElement("small");
+  rozsah.textContent = `${desatinne(p.najslabsi)}–${desatinne(p.najlepsi)} slov/min · ${p.ziakov} žiakov`;
+  // Návrh: úryvok na približne minútu písania = toľko slov, koľko ročník napíše za minútu
+  const navrh = Math.min(MAX_SLOV, Math.max(MIN_SLOV, Math.round(p.rychlost)));
+  const tlacidlo = document.createElement("button");
+  tlacidlo.className = "druhotne male";
+  tlacidlo.textContent = `Návrh: ${navrh} slov`;
+  tlacidlo.title = "Úryvok na približne minútu písania. Klikni a prevezmi do stĺpca Slov (potom ulož).";
+  tlacidlo.disabled = Number(poleSlov.value) === navrh;
+  tlacidlo.addEventListener("click", () => {
+    poleSlov.value = navrh;
+    poleSlov.classList.add("zmenene");
+    tlacidlo.disabled = true;
+  });
+  td.append(hlavny, rozsah, tlacidlo);
+  return td;
 }
 
 function vytvorPole(hodnota, min, max, trieda) {
@@ -68,6 +120,7 @@ function vykresliDlzky() {
     ["Slov", "koľko slov žiak napíše naraz"],
     ["Presnosť", "potrebná na postup v knihe a na splnenie cvičenia v lekcii"],
     ["Lekcie od–do", "lekcie na tento rok; nižšie sú na opakovanie, vyššie zamknuté; 0–0 = žiadne"],
+    ["Priemer žiakov", "náhodné texty, knihy a testy (bez lekcií); rozsah od najslabšieho po najlepšieho"],
   ]) {
     const th = document.createElement("th");
     const b = document.createElement("b");
@@ -90,12 +143,14 @@ function vykresliDlzky() {
 
   for (let i = 0; i < 9; i++) {
     const tr = document.createElement("tr");
+    const poleSlov = vytvorPole(dlzky[i], MIN_SLOV, MAX_SLOV, "pole-slov");
     tr.append(
       bunka(`${i + 1}.`),
-      bunka(vytvorPole(dlzky[i], MIN_SLOV, MAX_SLOV, "pole-slov")),
+      bunka(poleSlov),
       bunka(vytvorPole(presnosti[i], MIN_PRESNOST, MAX_PRESNOST, "pole-presnost"), " %"),
       bunka(vytvorPole(lekcieOd[i], 0, MAX_LEKCIA, "pole-lekcie-od"), " – ",
             vytvorPole(lekcieDo[i], 0, MAX_LEKCIA, "pole-lekcie-do")),
+      bunkaPriemeru(i + 1, poleSlov),
     );
     tbody.appendChild(tr);
   }

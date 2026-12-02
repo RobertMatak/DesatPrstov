@@ -108,6 +108,39 @@ async function nacitajVysledkyTriedy() {
 }
 
 
+// ===== Výsledky naživo (Supabase Realtime, faza20.sql) =====
+// Keď žiak uloží výsledok, databáza ho pošle sem. Počkáme chvíľu, keby ich prišlo
+// viac naraz (celá trieda dopíše test), a potom výsledky triedy načítame znova.
+// Nové riadky žlto bliknú. Učiteľ dostane len výsledky svojich žiakov.
+let kanalVysledkov = null;
+let casovacNazivo = null;
+const noveVysledky = new Set(); // id výsledkov, ktoré prišli naživo (na bliknutie)
+const noviZiaci = new Set();    // id žiakov, ktorým prišiel výsledok
+
+function spustiNazivo() {
+  if (kanalVysledkov || typeof db.channel !== "function") return;
+  kanalVysledkov = db
+    .channel("vysledky-ucitela")
+    .on("postgres_changes", { event: "*", schema: "public", table: "vysledky" }, (zmena) => {
+      if (zmena.eventType === "INSERT" && zmena.new) {
+        noveVysledky.add(zmena.new.id);
+        noviZiaci.add(zmena.new.ziak_id);
+      }
+      clearTimeout(casovacNazivo);
+      casovacNazivo = setTimeout(obnovNazivo, 1500);
+    })
+    .subscribe((stav) => $("nazivo").classList.toggle("skryty", stav !== "SUBSCRIBED"));
+}
+
+async function obnovNazivo() {
+  const tykaSaTriedy = vybranaTrieda && ziaci.some((z) => noviZiaci.has(z.id) || noviZiaci.size === 0);
+  if (tykaSaTriedy) await nacitajVysledkyTriedy();
+  await nacitajCakajuce();
+  noveVysledky.clear();
+  noviZiaci.clear();
+}
+
+
 // ===== Podozrivé výsledky, ktoré čakajú na potvrdenie (faza16.sql) =====
 // Počty pre všetky triedy naraz: odznak pri záložke Triedy a pri každej triede
 async function nacitajCakajuce() {
@@ -243,6 +276,7 @@ function vykresliPrehlad() {
   for (const r of riadky) {
     const tr = document.createElement("tr");
     tr.className = "klikatelny";
+    if (noviZiaci.has(r.ziak.id)) tr.classList.add("blik"); // práve prišiel výsledok (naživo)
     if (vybranyZiak && vybranyZiak.id === r.ziak.id) tr.classList.add("vybrany");
     if (!r.ziak.aktivny) tr.classList.add("vypnuty");
 
@@ -467,6 +501,7 @@ function vykresliVysledkyZiaka(vysledky) {
     const tr = document.createElement("tr");
     if (v.stav === "odmietnuty") tr.className = "vysledok-odmietnuty";
     if (v.stav === "podozrivy") tr.className = "vysledok-podozrivy";
+    if (noveVysledky.has(v.id)) tr.classList.add("blik"); // práve prišiel (naživo)
     const druh = v.druh === "kniha" ? "📚 " + popisKapitoly(v.kapitola_id)
       : v.druh === "lekcia" ? `⌨️ Lekcia ${v.lekcia}, cv. ${v.cvicenie}`
       : v.druh === "test" ? "⏱️ Test rýchlosti" : "náhodný";

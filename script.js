@@ -56,9 +56,11 @@ function ukazDalsiKlaves() {
     return;
   }
   if (pozicia >= ZNAKY.length) {
-    // Text je dopísaný, ale v knihe ostali chyby (pozri spracujZnak)
+    // Text je dopísaný, ale ostali chyby, ktoré treba opraviť (pozri spracujZnak)
     zrusZvyraznenie();
-    napovedaEl.textContent = "Oprav červené písmená: vráť sa k nim klávesom Backspace a napíš ich znova. Úryvok sa ukončí, až keď bude bez chýb.";
+    napovedaEl.textContent = vyzadujeBezchybnyText()
+      ? "Oprav červené písmená: vráť sa k nim klávesom Backspace a napíš ich znova. Úryvok sa ukončí, až keď bude bez chýb."
+      : "Posledné písmeno je zle: vráť sa klávesom Backspace a napíš ho znova.";
     return;
   }
   const kroky = krokyPreZnak(ZNAKY[pozicia]);
@@ -93,6 +95,9 @@ function spracujZnak(znak) {
   if (pozicia === ZNAKY.length) {
     // V knihách musí byť úryvok na konci bez chýb (kniznica.js)
     if (vyzadujeBezchybnyText() && textEl.querySelector(".chybne")) return;
+    // V náhodných textoch a lekciách aspoň posledný znak (aby sa koniec nedoťukával naslepo).
+    // Test končí časom, tam sa nečaká.
+    if (!aktualnyTest && span.classList.contains("chybne")) return;
     koniec();
   } else {
     textEl.children[pozicia].classList.add("aktualny");

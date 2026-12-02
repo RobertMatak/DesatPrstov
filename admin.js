@@ -85,6 +85,7 @@ async function zobrazPodlaPrihlasenia() {
     await nacitajDlzky();  // dlzky-admin.js
     await nacitajTesty();  // testy-admin.js
     await nacitajUrovne(); // urovne-admin.js (pred triedami: stĺpec Úroveň v prehľade)
+    spustiNazivo();        // vysledky-admin.js: nové výsledky sa zobrazia samy
     await nacitajTexty();  // texty-admin.js
     await nacitajKnihy();  // knihy-admin.js
     await nacitajTriedy();

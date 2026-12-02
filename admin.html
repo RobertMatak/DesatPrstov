@@ -96,6 +96,7 @@
             <button data-zalozka="vysledky" class="aktivny">Výsledky<span id="cakajuceTriedy" class="odznak-cakajuce skryty" title="Podozrivé výsledky čakajú na tvoje potvrdenie"></span></button>
             <button data-zalozka="spravaZiakov">Žiaci a kódy</button>
           </div>
+          <span id="nazivo" class="nazivo skryty" title="Nové výsledky žiakov sa zobrazia samy, bez obnovenia stránky">🟢 naživo</span>
 
           <!-- ===== Záložka Výsledky (riadi vysledky-admin.js) ===== -->
           <div id="zalozka-vysledky">
@@ -334,6 +335,7 @@
       <section id="nastavenie-rocniky" class="karta">
         <h2>Nastavenia ročníkov</h2>
         <p class="sivy">Platia pre všetky tvoje triedy daného ročníka. Žiaci ich dostanú pri ďalšom prihlásení alebo obnovení stránky.</p>
+        <label class="sivy rok-priemerov">Priemery žiakov za školský rok <select id="rokPriemerov"></select></label>
         <div id="dlzkyRocnikov" class="dlzky-mriezka"></div>
         <button id="ulozitDlzky">Uložiť nastavenia</button>
       </section>

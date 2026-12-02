@@ -860,3 +860,16 @@ tr.vysledok-podozrivy .dovod-kontroly { color: #7a5a00; }
 .karta-avatara.zamknuty { cursor: default; }
 .karta-avatara.zamknuty .avatar-kruh { filter: grayscale(1) contrast(0.6) brightness(1.15); opacity: 0.45; }
 .nazov-avatara { font-weight: bold; }
+
+/* ===== Výsledky naživo a priemery ročníkov (faza20.sql) ===== */
+.nazivo { margin-left: 12px; font-size: 0.85em; color: #2e7d32; font-weight: bold; }
+tr.blik td { animation: blik 2.5s ease-out; }
+@keyframes blik { 0%, 30% { background: #fff1a8; } 100% { background: transparent; } }
+
+.rok-priemerov { display: inline-block; margin: 0 0 10px; }
+.rok-priemerov select { margin-left: 6px; }
+.priemer-rocnika { min-width: 190px; }
+.priemer-rocnika b, .priemer-rocnika small { display: block; }
+.priemer-rocnika small { color: #777; margin: 2px 0 4px; }
+.priemer-rocnika button { margin: 0; }
+input.zmenene { background: #fff7d6; border-color: #f2c14e; }
