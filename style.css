@@ -311,22 +311,81 @@ tr.rekord-riadok td {
   margin: 12px 0 24px;
 }
 
-/* ===== Prihlásenie žiaka ===== */
+/* ===== Úvodná stránka: prihlásenie žiaka ===== */
+.uvodna-stranka {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 16px 120px;
+  background: radial-gradient(circle at 50% 0%, #fffaf0 0%, #f4f1ea 60%);
+}
+.uvodna-stranka.skryty { display: none; }
+
+.uvod-hlavicka { text-align: center; }
+.uvod-hlavicka h1 { font-size: 54px; margin: 0; letter-spacing: -1px; }
+.uvod-hlavicka h1 span { color: #e9a400; }
+.uvod-hlavicka p { font-size: 19px; color: #555; margin: 8px 0 0; }
+
 .prihlasenie-ziaka {
-  max-width: 420px;
-  margin: 100px auto;
-  padding: 32px;
+  width: 420px;
+  max-width: 100%;
+  margin-top: 34px;
+  padding: 28px 32px 20px;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .prihlasenie-ziaka form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 20px;
+}
+.prihlasenie-ziaka label { font-weight: 700; }
+.prihlasenie-ziaka button { font-size: 18px; padding: 13px; margin: 0; }
+.uvod-napoveda { font-size: 13px; color: #888; margin: 0; }
+.prihlasenie-ziaka .chyba-text { margin: 6px 0; min-height: 1.3em; }
+.prihlasenie-ziaka button { font-weight: 700; }
+
+/* Zvieratká z úrovní prechádzajú po spodku stránky */
+.parada {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  height: 72px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.parada::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #d8d2c4 0 18px, transparent 18px 30px);
+}
+.parada span {
+  position: absolute;
+  bottom: 8px;
+  left: 100%;
+  font-size: 40px;
+  line-height: 1;
+  animation: parada linear infinite;
+}
+.parada span.letiaci { bottom: 26px; }
+@keyframes parada { from { left: 100%; } to { left: -8%; } }
+.uvod-paticka { position: fixed; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 13px; color: #999; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parada span { animation: none; position: static; display: inline-block; margin: 0 6px; }
+  .parada { display: flex; justify-content: center; align-items: flex-end; }
 }
 
 .pole-kod {
@@ -423,6 +482,7 @@ tr.rekord-riadok td {
   grid-template-columns: 230px 1fr;
   min-height: 100vh;
 }
+.aplikacia.skryty { display: none; } /* pred prihlásením nesmie byť aplikácia vidieť */
 
 .menu {
   background: white;

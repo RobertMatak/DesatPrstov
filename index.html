@@ -7,16 +7,38 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ===== Prihlásenie žiaka kódom (riadi ziak.js) ===== -->
-  <section id="prihlasenieZiaka" class="prihlasenie-ziaka skryty">
-    <h1>Desať Prstov</h1>
-    <p class="navod">Zadaj svoj kód z kartičky.</p>
-    <form id="prihlasenieForm">
-      <input id="kodZiaka" class="pole-kod" placeholder="ABCD-EFGH" maxlength="12"
-             autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-      <button type="submit">Prihlásiť sa</button>
-    </form>
-    <p id="prihlasenieChyba" class="chyba-text"></p>
+  <!-- ===== Úvodná stránka: prihlásenie žiaka kódom (riadi ziak.js) ===== -->
+  <section id="prihlasenieZiaka" class="uvodna-stranka skryty">
+    <header class="uvod-hlavicka">
+      <h1>⌨️ Desať <span>Prstov</span></h1>
+      <p>Nauč sa písať všetkými desiatimi prstami – rýchlo a bez pozerania na klávesnicu.</p>
+    </header>
+
+    <div class="prihlasenie-ziaka">
+      <form id="prihlasenieForm">
+        <label for="kodZiaka">Zadaj svoj kód z kartičky</label>
+        <input id="kodZiaka" class="pole-kod" placeholder="ABCD-EFGH" maxlength="12"
+               autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button type="submit">Prihlásiť sa</button>
+      </form>
+      <p id="prihlasenieChyba" class="chyba-text"></p>
+      <p class="uvod-napoveda">Kód nájdeš na kartičke od učiteľa. Na veľkých písmenách ani pomlčke nezáleží.</p>
+    </div>
+
+    <!-- Zvieratká z úrovní prechádzajú po spodku stránky, každé svojou rýchlosťou -->
+    <div class="parada" aria-hidden="true">
+      <span style="animation-duration: 34s; animation-delay: -3s">🐌</span>
+      <span style="animation-duration: 26s; animation-delay: -14s">🐢</span>
+      <span style="animation-duration: 18s; animation-delay: -6s">🦔</span>
+      <span style="animation-duration: 13s; animation-delay: -9s">🐰</span>
+      <span style="animation-duration: 11s; animation-delay: -2s">🐿️</span>
+      <span style="animation-duration: 9s; animation-delay: -5s">🦊</span>
+      <span style="animation-duration: 8s; animation-delay: -1s">🦌</span>
+      <span style="animation-duration: 6.5s; animation-delay: -4s">🐎</span>
+      <span style="animation-duration: 4.5s; animation-delay: -2.5s">🐆</span>
+      <span class="letiaci" style="animation-duration: 5.5s; animation-delay: -3.5s">🦅</span>
+    </div>
+    <footer class="uvod-paticka">© 2026 Róbert Maták</footer>
   </section>
 
   <!-- ===== Aplikácia po prihlásení: menu vľavo, obrazovky vpravo ===== -->
