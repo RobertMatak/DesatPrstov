@@ -873,3 +873,14 @@ tr.blik td { animation: blik 2.5s ease-out; }
 .priemer-rocnika small { color: #777; margin: 2px 0 4px; }
 .priemer-rocnika button { margin: 0; }
 input.zmenene { background: #fff7d6; border-color: #f2c14e; }
+
+/* ===== Import žiakov (fáza 20.1) ===== */
+.import-tlacidlo { width: 100%; margin-top: 10px; }
+#importText { width: 100%; box-sizing: border-box; margin: 8px 0; font: inherit; }
+.import-vstup { margin-top: 8px; }
+.import-trieda { gap: 14px; flex-wrap: wrap; align-items: center; }
+.import-trieda label { display: flex; gap: 6px; align-items: center; }
+.tabulka-importu { width: 100%; margin: 6px 0 12px; }
+.tabulka-importu td { padding: 3px 6px; }
+.tabulka-importu td:first-child { width: 28px; }
+.tabulka-importu input:not([type=checkbox]) { width: 100%; box-sizing: border-box; font: inherit; }

@@ -1,0 +1,4461 @@
+{
+ "aplikacia": "Desať Prstov",
+ "verzia": 1,
+ "vytvorene": "2026-12-02T19:44:43.767Z",
+ "ucitel": "robert.matak@gmail.com",
+ "tabulky": {
+  "triedy": [
+   {
+    "id": "296eba20-7e8c-4eb1-b359-fa5b401dd653",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "5.D",
+    "vytvorene": "2026-11-21T08:46:51.783718+00:00",
+    "rocnik": 5,
+    "pismeno": "D"
+   },
+   {
+    "id": "35a9ba2d-92ce-4564-b5a0-417400445aca",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "4.D",
+    "vytvorene": "2026-11-21T16:06:40.874425+00:00",
+    "rocnik": 4,
+    "pismeno": "D"
+   },
+   {
+    "id": "4251d147-4608-4445-b088-a975aa8811a7",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "7.D",
+    "vytvorene": "2026-11-21T16:06:45.203317+00:00",
+    "rocnik": 7,
+    "pismeno": "D"
+   },
+   {
+    "id": "54c9ee0f-8a0d-49aa-ac00-306bb33e0917",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "8.D",
+    "vytvorene": "2026-11-21T16:06:49.188363+00:00",
+    "rocnik": 8,
+    "pismeno": "D"
+   },
+   {
+    "id": "812472e8-86e3-4e40-a1e1-c141836d0a1c",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "3.D",
+    "vytvorene": "2026-11-21T16:06:34.621538+00:00",
+    "rocnik": 3,
+    "pismeno": "D"
+   },
+   {
+    "id": "be578a45-b4e6-4dde-83e1-64481985255c",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "6.D",
+    "vytvorene": "2026-11-21T09:24:19.288922+00:00",
+    "rocnik": 6,
+    "pismeno": "D"
+   },
+   {
+    "id": "c38849f4-0186-4868-8e53-5a9d7435aaba",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "9.A",
+    "vytvorene": "2026-11-24T19:24:02.801789+00:00",
+    "rocnik": 9,
+    "pismeno": "A"
+   },
+   {
+    "id": "e2f35822-517b-440e-b414-1d7de5036c3b",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "9.D",
+    "vytvorene": "2026-11-21T10:12:56.284507+00:00",
+    "rocnik": 9,
+    "pismeno": "D"
+   }
+  ],
+  "ziaci": [
+   {
+    "id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "trieda_id": "e2f35822-517b-440e-b414-1d7de5036c3b",
+    "meno": "Zuzka",
+    "kod": "BN4J-4RGH",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T10:13:07.352265+00:00",
+    "avatar": null
+   },
+   {
+    "id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "trieda_id": "e2f35822-517b-440e-b414-1d7de5036c3b",
+    "meno": "Miško",
+    "kod": "JK6T-X3GN",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T10:13:07.352265+00:00",
+    "avatar": "e:🐭"
+   },
+   {
+    "id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "trieda_id": "be578a45-b4e6-4dde-83e1-64481985255c",
+    "meno": "Janko H.",
+    "kod": "822M-2RNA",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T09:25:10.11631+00:00",
+    "avatar": null
+   },
+   {
+    "id": "49cd58a8-6ac3-4e9b-b6ae-4b90dd23e209",
+    "trieda_id": "35a9ba2d-92ce-4564-b5a0-417400445aca",
+    "meno": "Pipino",
+    "kod": "DZJN-ZHTA",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T16:19:06.290265+00:00",
+    "avatar": null
+   },
+   {
+    "id": "4b7bee25-3719-4c24-92fe-1ffa6fe3155d",
+    "trieda_id": "54c9ee0f-8a0d-49aa-ac00-306bb33e0917",
+    "meno": "Nina",
+    "kod": "WDRC-VHRG",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T16:19:17.95031+00:00",
+    "avatar": null
+   },
+   {
+    "id": "52e983cc-ca59-4610-a6bc-423ae5fdb01e",
+    "trieda_id": "be578a45-b4e6-4dde-83e1-64481985255c",
+    "meno": "Uršula v. d. L.",
+    "kod": "4N2K-UVKD",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T09:25:10.11631+00:00",
+    "avatar": null
+   },
+   {
+    "id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "trieda_id": "812472e8-86e3-4e40-a1e1-c141836d0a1c",
+    "meno": "Zachar",
+    "kod": "ZGZY-2JUP",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T16:08:44.43097+00:00",
+    "avatar": null
+   },
+   {
+    "id": "7b7f3a68-55dd-4620-a00c-f58424e032de",
+    "trieda_id": "296eba20-7e8c-4eb1-b359-fa5b401dd653",
+    "meno": "Ferdinand",
+    "kod": "8PSJ-2WQN",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T08:47:37.985097+00:00",
+    "avatar": null
+   },
+   {
+    "id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "trieda_id": "e2f35822-517b-440e-b414-1d7de5036c3b",
+    "meno": "Natálka",
+    "kod": "HPKW-X9VK",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T10:13:07.352265+00:00",
+    "avatar": null
+   },
+   {
+    "id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "trieda_id": "296eba20-7e8c-4eb1-b359-fa5b401dd653",
+    "meno": "Mária",
+    "kod": "GG9J-Z2MM",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T08:47:37.985097+00:00",
+    "avatar": null
+   },
+   {
+    "id": "85183428-facb-459a-8e03-3cbda0757838",
+    "trieda_id": "e2f35822-517b-440e-b414-1d7de5036c3b",
+    "meno": "Robko",
+    "kod": "7QX5-ER54",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T10:13:07.352265+00:00",
+    "avatar": "p:robot"
+   },
+   {
+    "id": "b55d3179-c1d7-47b5-ae95-6e8804b70284",
+    "trieda_id": "4251d147-4608-4445-b088-a975aa8811a7",
+    "meno": "Fifík",
+    "kod": "GRUF-F7YM",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T16:19:11.128781+00:00",
+    "avatar": null
+   },
+   {
+    "id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "trieda_id": "296eba20-7e8c-4eb1-b359-fa5b401dd653",
+    "meno": "Juanita",
+    "kod": "3YC2-5XTD",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-21T08:47:37.985097+00:00",
+    "avatar": null
+   },
+   {
+    "id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "trieda_id": "c38849f4-0186-4868-8e53-5a9d7435aaba",
+    "meno": "Juraj M.",
+    "kod": "HZSP-8MVH",
+    "email": null,
+    "aktivny": true,
+    "vytvorene": "2026-11-24T19:24:10.251605+00:00",
+    "avatar": null
+   }
+  ],
+  "vysledky": [
+   {
+    "id": 1,
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "datum": "2026-11-21T09:02:53.235904+00:00",
+    "text_zaciatok": "Ráno sme vyrazili…",
+    "rychlost": 34,
+    "presnost": 94,
+    "chyby": 9,
+    "sekundy": 51,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 28.2,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 5
+   },
+   {
+    "id": 2,
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "datum": "2026-11-21T09:12:29.877617+00:00",
+    "text_zaciatok": "Môj starý otec…",
+    "rychlost": 45,
+    "presnost": 95,
+    "chyby": 7,
+    "sekundy": 36,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 38.6,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 5
+   },
+   {
+    "id": 3,
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "datum": "2026-11-21T10:17:40.890973+00:00",
+    "text_zaciatok": "Čo by si…",
+    "rychlost": 45,
+    "presnost": 96,
+    "chyby": 6,
+    "sekundy": 37,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 39.8,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 6
+   },
+   {
+    "id": 4,
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "datum": "2026-11-21T10:18:24.405109+00:00",
+    "text_zaciatok": "Jeseň v horách…",
+    "rychlost": 35,
+    "presnost": 90,
+    "chyby": 13,
+    "sekundy": 40,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 25.5,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 6
+   },
+   {
+    "id": 5,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-21T11:59:45.332428+00:00",
+    "text_zaciatok": "Dunaj preteká Bratislavou…",
+    "rychlost": 49,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 33,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 49,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 6,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-21T12:01:44.765498+00:00",
+    "text_zaciatok": "Na stanici bolo…",
+    "rychlost": 44,
+    "presnost": 98,
+    "chyby": 2,
+    "sekundy": 35,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 41.4,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 7,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-21T16:45:48.247923+00:00",
+    "text_zaciatok": "Keď sa naučíš…",
+    "rychlost": 48,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 38,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 48,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 8,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-22T11:44:09.115518+00:00",
+    "text_zaciatok": "Pán a pani…",
+    "rychlost": 33,
+    "presnost": 88,
+    "chyby": 50,
+    "sekundy": 128,
+    "druh": "kniha",
+    "kapitola_id": "5a618b67-db2e-4f8b-9960-513254ab28d6",
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 22.5,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 9,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:33:03.274944+00:00",
+    "text_zaciatok": "Lekcia 1, cvičenie 1",
+    "rychlost": 16,
+    "presnost": 97,
+    "chyby": 4,
+    "sekundy": 90,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 1,
+    "cvicenie": 1,
+    "body": 14.6,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 10,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:34:02.297689+00:00",
+    "text_zaciatok": "Lekcia 1, cvičenie 2",
+    "rychlost": 38,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 49,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 1,
+    "cvicenie": 2,
+    "body": 38,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 11,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:34:56.89475+00:00",
+    "text_zaciatok": "Lekcia 1, cvičenie 3",
+    "rychlost": 42,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 42,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 1,
+    "cvicenie": 3,
+    "body": 42,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 12,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:36:13.580243+00:00",
+    "text_zaciatok": "Lekcia 2, cvičenie 1",
+    "rychlost": 31,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 47,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 2,
+    "cvicenie": 1,
+    "body": 31,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 13,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:41:03.209728+00:00",
+    "text_zaciatok": "Lekcia 2, cvičenie 2",
+    "rychlost": 13,
+    "presnost": 96,
+    "chyby": 7,
+    "sekundy": 135,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 2,
+    "cvicenie": 2,
+    "body": 11.5,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 14,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:41:53.179749+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 1",
+    "rychlost": 43,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 28,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 1,
+    "body": 43,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 15,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:42:43.227653+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 2",
+    "rychlost": 29,
+    "presnost": 99,
+    "chyby": 1,
+    "sekundy": 44,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 2,
+    "body": 28.1,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 16,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-23T17:44:12.300732+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 3",
+    "rychlost": 36,
+    "presnost": 99,
+    "chyby": 1,
+    "sekundy": 54,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 3,
+    "body": 34.9,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 17,
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "datum": "2026-11-23T17:46:34.667274+00:00",
+    "text_zaciatok": "Lekcia 1, cvičenie 1",
+    "rychlost": 41,
+    "presnost": 99,
+    "chyby": 1,
+    "sekundy": 33,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 1,
+    "cvicenie": 1,
+    "body": 39.8,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 18,
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "datum": "2026-11-23T17:48:09.477324+00:00",
+    "text_zaciatok": "Lekcia 1, cvičenie 1",
+    "rychlost": 6,
+    "presnost": 3,
+    "chyby": 37,
+    "sekundy": 2,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 1,
+    "cvicenie": 1,
+    "body": 0,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 3
+   },
+   {
+    "id": 19,
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "datum": "2026-11-23T17:48:49.837677+00:00",
+    "text_zaciatok": "Lekcia 1, cvičenie 1",
+    "rychlost": 31,
+    "presnost": 24,
+    "chyby": 26,
+    "sekundy": 3,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 1,
+    "cvicenie": 1,
+    "body": 0.4,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 3
+   },
+   {
+    "id": 20,
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "datum": "2026-11-23T19:17:22.862601+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 1",
+    "rychlost": 44,
+    "presnost": 98,
+    "chyby": 2,
+    "sekundy": 24,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 1,
+    "body": 41.4,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 21,
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "datum": "2026-11-23T19:18:19.624995+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 2",
+    "rychlost": 35,
+    "presnost": 98,
+    "chyby": 3,
+    "sekundy": 45,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 2,
+    "body": 32.9,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 22,
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "datum": "2026-11-23T19:19:16.495311+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 3",
+    "rychlost": 32,
+    "presnost": 99,
+    "chyby": 2,
+    "sekundy": 52,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 3,
+    "body": 31,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 23,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "datum": "2026-11-23T19:23:58.435976+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 1",
+    "rychlost": 61,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 17,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 1,
+    "body": 61,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 24,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "datum": "2026-11-23T19:24:35.399538+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 2",
+    "rychlost": 48,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 33,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 2,
+    "body": 48,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 25,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "datum": "2026-11-23T21:45:26.769425+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 3",
+    "rychlost": 44,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 37,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 3,
+    "body": 44,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 26,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "datum": "2026-11-23T22:30:41.805222+00:00",
+    "text_zaciatok": "Môj starý otec…",
+    "rychlost": 46,
+    "presnost": 98,
+    "chyby": 3,
+    "sekundy": 35,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 43.3,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 27,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "datum": "2026-11-23T22:34:38.178561+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 48,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 48,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 28,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "datum": "2026-11-23T22:36:06.6915+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 36,
+    "presnost": 34,
+    "chyby": 342,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 1.4,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 29,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-24T16:01:10.541953+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 51,
+    "presnost": 100,
+    "chyby": 1,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 51,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 30,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "datum": "2026-11-24T19:34:43.448916+00:00",
+    "text_zaciatok": "Môj starý otec…",
+    "rychlost": 22,
+    "presnost": 97,
+    "chyby": 4,
+    "sekundy": 73,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 20.1,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 31,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "datum": "2026-11-24T19:36:17.944323+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 42,
+    "presnost": 99,
+    "chyby": 3,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 40.8,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 32,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "datum": "2026-11-24T20:01:45.127873+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 46,
+    "presnost": 99,
+    "chyby": 3,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 44.6,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 33,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-24T20:03:48.892207+00:00",
+    "text_zaciatok": "Dunaj preteká Bratislavou…",
+    "rychlost": 56,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 29,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 56,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 34,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-24T20:04:42.346454+00:00",
+    "text_zaciatok": "Dunaj preteká Bratislavou…",
+    "rychlost": 62,
+    "presnost": 99,
+    "chyby": 1,
+    "sekundy": 26,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 60.2,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 35,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-24T20:07:30.043907+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 48,
+    "presnost": 99,
+    "chyby": 2,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 46.6,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 36,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "datum": "2026-11-24T20:10:15.326789+00:00",
+    "text_zaciatok": "Čo by si…",
+    "rychlost": 45,
+    "presnost": 99,
+    "chyby": 1,
+    "sekundy": 36,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 43.7,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 37,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "datum": "2026-11-24T20:11:27.204081+00:00",
+    "text_zaciatok": "Pavúk tká sieť…",
+    "rychlost": 43,
+    "presnost": 97,
+    "chyby": 4,
+    "sekundy": 41,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 39.2,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 38,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "datum": "2026-11-24T20:12:09.442559+00:00",
+    "text_zaciatok": "Babka každú nedeľu…",
+    "rychlost": 39,
+    "presnost": 96,
+    "chyby": 6,
+    "sekundy": 39,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 34.5,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 39,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-24T20:25:25.074751+00:00",
+    "text_zaciatok": "Pán a pani…",
+    "rychlost": 41,
+    "presnost": 99,
+    "chyby": 5,
+    "sekundy": 102,
+    "druh": "kniha",
+    "kapitola_id": "5a618b67-db2e-4f8b-9960-513254ab28d6",
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 39.8,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 40,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T16:36:05.07139+00:00",
+    "text_zaciatok": "Lekcia 2, cvičenie 3",
+    "rychlost": 20,
+    "presnost": 99,
+    "chyby": 2,
+    "sekundy": 92,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 2,
+    "cvicenie": 3,
+    "body": 19.4,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 41,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T16:55:41.518289+00:00",
+    "text_zaciatok": "Lekcia 17, cvičenie 1",
+    "rychlost": 13,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 136,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 17,
+    "cvicenie": 1,
+    "body": 13,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 42,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T16:57:03.854386+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 50,
+    "presnost": 99,
+    "chyby": 3,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 48.5,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 43,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T16:59:13.945937+00:00",
+    "text_zaciatok": "Bol to veľký,…",
+    "rychlost": 44,
+    "presnost": 99,
+    "chyby": 3,
+    "sekundy": 80,
+    "druh": "kniha",
+    "kapitola_id": "5a618b67-db2e-4f8b-9960-513254ab28d6",
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 42.7,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 44,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T17:43:00.487205+00:00",
+    "text_zaciatok": "Lekcia 17, cvičenie 2",
+    "rychlost": 31,
+    "presnost": 99,
+    "chyby": 3,
+    "sekundy": 76,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 17,
+    "cvicenie": 2,
+    "body": 30.1,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 45,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T19:04:01.12923+00:00",
+    "text_zaciatok": "Na stanici bolo…",
+    "rychlost": 12,
+    "presnost": 5,
+    "chyby": 124,
+    "sekundy": 6,
+    "druh": "nahodne",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 0,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 46,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T20:40:06.157078+00:00",
+    "text_zaciatok": "Lekcia 17, cvičenie 3",
+    "rychlost": 42,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 51,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 17,
+    "cvicenie": 3,
+    "body": 42,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 47,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T20:41:06.890349+00:00",
+    "text_zaciatok": "Lekcia 17, cvičenie 4",
+    "rychlost": 44,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 48,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 17,
+    "cvicenie": 4,
+    "body": 44,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 48,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-11-30T20:42:36.866437+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 50,
+    "presnost": 99,
+    "chyby": 2,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 48.5,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 49,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-12-02T16:36:57.581103+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 2",
+    "rychlost": 40,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 38,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 2,
+    "body": 40,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 50,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "datum": "2026-12-02T16:38:02.252677+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 3",
+    "rychlost": 33,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 54,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 3,
+    "body": 33,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 51,
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "datum": "2026-12-02T18:48:22.675529+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 50,
+    "presnost": 100,
+    "chyby": 0,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 50,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 52,
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "datum": "2026-12-02T18:49:24.094572+00:00",
+    "text_zaciatok": "Lekcia 18, cvičenie 1",
+    "rychlost": 30,
+    "presnost": 96,
+    "chyby": 4,
+    "sekundy": 36,
+    "druh": "lekcia",
+    "kapitola_id": null,
+    "lekcia": 18,
+    "cvicenie": 1,
+    "body": 26.5,
+    "test_id": null,
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   },
+   {
+    "id": 53,
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "datum": "2026-12-02T18:50:56.463616+00:00",
+    "text_zaciatok": "Test rýchlosti 2026/27",
+    "rychlost": 42,
+    "presnost": 99,
+    "chyby": 2,
+    "sekundy": 60,
+    "druh": "test",
+    "kapitola_id": null,
+    "lekcia": null,
+    "cvicenie": null,
+    "body": 40.8,
+    "test_id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "stav": "ok",
+    "dovod": null,
+    "na_potvrdenie": false,
+    "rocnik": 9
+   }
+  ],
+  "statistika_klavesov": [
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": " ",
+    "spolu": 118,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": ":",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": ".",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "0",
+    "spolu": 10,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "1",
+    "spolu": 17,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "2",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "3",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "4",
+    "spolu": 11,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "5",
+    "spolu": 13,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "6",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "7",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "8",
+    "spolu": 13,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "9",
+    "spolu": 15,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "a",
+    "spolu": 17,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "A",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "á",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ä",
+    "spolu": 3,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "b",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "c",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "č",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "d",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "D",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ď",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "e",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "f",
+    "spolu": 40,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "h",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "H",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "i",
+    "spolu": 10,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "í",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "j",
+    "spolu": 46,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "k",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "l",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ĺ",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "m",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "M",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "n",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "N",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ň",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "o",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ó",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "p",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "r",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "s",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "š",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "t",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ť",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "u",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ú",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "v",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "y",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ý",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "z",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "Z",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "znak": "ž",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": " ",
+    "spolu": 110,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": ",",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": ".",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "0",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "1",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "2",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "3",
+    "spolu": 10,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "4",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "5",
+    "spolu": 7,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "6",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "7",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "8",
+    "spolu": 10,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "9",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "a",
+    "spolu": 40,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "á",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "b",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "c",
+    "spolu": 10,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "d",
+    "spolu": 13,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "D",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "e",
+    "spolu": 25,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "é",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "f",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "g",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "h",
+    "spolu": 17,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "i",
+    "spolu": 23,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "í",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "j",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "J",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "k",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "l",
+    "spolu": 28,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "m",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "n",
+    "spolu": 21,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "N",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "ň",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "o",
+    "spolu": 36,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "p",
+    "spolu": 10,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "r",
+    "spolu": 14,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "R",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "s",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "š",
+    "spolu": 13,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "t",
+    "spolu": 18,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "u",
+    "spolu": 14,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "v",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "y",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "ý",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "z",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "znak": "ž",
+    "spolu": 2,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": " ",
+    "spolu": 50,
+    "chyby": 3
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": ",",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "?",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": ".",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "a",
+    "spolu": 16,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "á",
+    "spolu": 5,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "b",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "c",
+    "spolu": 4,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "č",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "Č",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "d",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "e",
+    "spolu": 16,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "f",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "h",
+    "spolu": 9,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "i",
+    "spolu": 13,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "í",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "j",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "J",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "k",
+    "spolu": 5,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "l",
+    "spolu": 11,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "L",
+    "spolu": 2,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "ľ",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "m",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "n",
+    "spolu": 12,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "N",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "ň",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "o",
+    "spolu": 16,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "ô",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "p",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "r",
+    "spolu": 12,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "s",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "t",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "u",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "ú",
+    "spolu": 5,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "v",
+    "spolu": 10,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "y",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "ý",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "z",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "znak": "ž",
+    "spolu": 5,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "znak": " ",
+    "spolu": 18,
+    "chyby": 16
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "znak": "f",
+    "spolu": 27,
+    "chyby": 24
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "znak": "j",
+    "spolu": 27,
+    "chyby": 23
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": " ",
+    "spolu": 239,
+    "chyby": 57
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": ",",
+    "spolu": 8,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": ".",
+    "spolu": 19,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "0",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "1",
+    "spolu": 13,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "2",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "3",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "4",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "5",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "6",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "7",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "8",
+    "spolu": 14,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "9",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "a",
+    "spolu": 88,
+    "chyby": 27
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "á",
+    "spolu": 25,
+    "chyby": 8
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "b",
+    "spolu": 21,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "B",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "c",
+    "spolu": 21,
+    "chyby": 10
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "č",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "d",
+    "spolu": 27,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "D",
+    "spolu": 4,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ď",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "e",
+    "spolu": 69,
+    "chyby": 20
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "é",
+    "spolu": 7,
+    "chyby": 4
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "f",
+    "spolu": 2,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "g",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "h",
+    "spolu": 23,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "H",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "i",
+    "spolu": 58,
+    "chyby": 25
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "í",
+    "spolu": 15,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "j",
+    "spolu": 10,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "J",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "k",
+    "spolu": 43,
+    "chyby": 13
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "l",
+    "spolu": 52,
+    "chyby": 17
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ľ",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "m",
+    "spolu": 34,
+    "chyby": 8
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "M",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "n",
+    "spolu": 41,
+    "chyby": 12
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "N",
+    "spolu": 4,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ň",
+    "spolu": 4,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "o",
+    "spolu": 75,
+    "chyby": 24
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ô",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "p",
+    "spolu": 20,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "r",
+    "spolu": 38,
+    "chyby": 13
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "R",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "s",
+    "spolu": 34,
+    "chyby": 11
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "š",
+    "spolu": 17,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "t",
+    "spolu": 39,
+    "chyby": 14
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ť",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "u",
+    "spolu": 23,
+    "chyby": 8
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ú",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "v",
+    "spolu": 27,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "V",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "y",
+    "spolu": 14,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ý",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "z",
+    "spolu": 9,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "znak": "ž",
+    "spolu": 7,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": " ",
+    "spolu": 25,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": ",",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": ".",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "a",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "á",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ä",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "b",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "c",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "C",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "d",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "e",
+    "spolu": 11,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "é",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "F",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "h",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "i",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "í",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "j",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "k",
+    "spolu": 5,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "l",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ľ",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "m",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "M",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "n",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ň",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "o",
+    "spolu": 15,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "p",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "r",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "R",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "s",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "t",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ť",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "u",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ú",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "v",
+    "spolu": 6,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "y",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ý",
+    "spolu": 2,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "z",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "znak": "ž",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": " ",
+    "spolu": 903,
+    "chyby": 22
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "-",
+    "spolu": 9,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": ",",
+    "spolu": 32,
+    "chyby": 4
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": ":",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "!",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "?",
+    "spolu": 10,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": ".",
+    "spolu": 60,
+    "chyby": 10
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "0",
+    "spolu": 14,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "1",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "2",
+    "spolu": 13,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "3",
+    "spolu": 14,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "4",
+    "spolu": 16,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "5",
+    "spolu": 25,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "6",
+    "spolu": 14,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "7",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "8",
+    "spolu": 19,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "9",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "a",
+    "spolu": 318,
+    "chyby": 9
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "A",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "á",
+    "spolu": 90,
+    "chyby": 4
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ä",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "b",
+    "spolu": 52,
+    "chyby": 3
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "B",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "c",
+    "spolu": 63,
+    "chyby": 6
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "C",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "č",
+    "spolu": 36,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "Č",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "d",
+    "spolu": 229,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "D",
+    "spolu": 17,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ď",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "e",
+    "spolu": 231,
+    "chyby": 12
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "é",
+    "spolu": 24,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "f",
+    "spolu": 239,
+    "chyby": 4
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "g",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "h",
+    "spolu": 87,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "H",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "i",
+    "spolu": 166,
+    "chyby": 9
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "í",
+    "spolu": 32,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "j",
+    "spolu": 261,
+    "chyby": 8
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "J",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "k",
+    "spolu": 237,
+    "chyby": 8
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "K",
+    "spolu": 7,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "l",
+    "spolu": 176,
+    "chyby": 10
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ĺ",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ľ",
+    "spolu": 17,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "m",
+    "spolu": 103,
+    "chyby": 8
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "M",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "n",
+    "spolu": 149,
+    "chyby": 9
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "N",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ň",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "o",
+    "spolu": 286,
+    "chyby": 18
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ó",
+    "spolu": 6,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ô",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "p",
+    "spolu": 84,
+    "chyby": 3
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "P",
+    "spolu": 12,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "q",
+    "spolu": 28,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "Q",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "r",
+    "spolu": 135,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "R",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ŕ",
+    "spolu": 5,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "s",
+    "spolu": 151,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "S",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "š",
+    "spolu": 58,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "t",
+    "spolu": 149,
+    "chyby": 6
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "T",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ť",
+    "spolu": 11,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "u",
+    "spolu": 97,
+    "chyby": 7
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ú",
+    "spolu": 31,
+    "chyby": 5
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "Ú",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "v",
+    "spolu": 84,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "V",
+    "spolu": 10,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "w",
+    "spolu": 22,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "W",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "x",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "y",
+    "spolu": 52,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ý",
+    "spolu": 26,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "z",
+    "spolu": 34,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "Z",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "ž",
+    "spolu": 34,
+    "chyby": 4
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "znak": "Ž",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": " ",
+    "spolu": 24,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": ",",
+    "spolu": 5,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": ".",
+    "spolu": 2,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "a",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "á",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "b",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "c",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "č",
+    "spolu": 4,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "d",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "e",
+    "spolu": 13,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "h",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "H",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "i",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "í",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "j",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "k",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "l",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "ľ",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "m",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "M",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "n",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "o",
+    "spolu": 8,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "ô",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "p",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "r",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "s",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "š",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "t",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "ť",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "u",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "ú",
+    "spolu": 3,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "v",
+    "spolu": 5,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "y",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "ý",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "z",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "znak": "ž",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": " ",
+    "spolu": 171,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": ",",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "?",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": ".",
+    "spolu": 16,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "a",
+    "spolu": 80,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "á",
+    "spolu": 22,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "b",
+    "spolu": 18,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "B",
+    "spolu": 2,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "c",
+    "spolu": 14,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "C",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "č",
+    "spolu": 9,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "Č",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "d",
+    "spolu": 30,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "D",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ď",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "e",
+    "spolu": 68,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "é",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "f",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "g",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "h",
+    "spolu": 23,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "H",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "i",
+    "spolu": 50,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "í",
+    "spolu": 6,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "j",
+    "spolu": 8,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "J",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "k",
+    "spolu": 34,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "K",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "l",
+    "spolu": 47,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ľ",
+    "spolu": 4,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "m",
+    "spolu": 26,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "M",
+    "spolu": 1,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "n",
+    "spolu": 42,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "N",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ň",
+    "spolu": 3,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "o",
+    "spolu": 67,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ô",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "p",
+    "spolu": 17,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "P",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "r",
+    "spolu": 30,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "R",
+    "spolu": 2,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "s",
+    "spolu": 34,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "š",
+    "spolu": 16,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "t",
+    "spolu": 35,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ť",
+    "spolu": 4,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "u",
+    "spolu": 28,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ú",
+    "spolu": 7,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "v",
+    "spolu": 28,
+    "chyby": 2
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "y",
+    "spolu": 12,
+    "chyby": 0
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ý",
+    "spolu": 11,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "z",
+    "spolu": 14,
+    "chyby": 1
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "znak": "ž",
+    "spolu": 7,
+    "chyby": 0
+   }
+  ],
+  "texty": [
+   {
+    "id": "9c4b7c12-d538-462c-90f2-29bbad7d7349",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Slivky ležia na polici. Raky žijú v plytkom potoku. Lovci chytajú líšku. Maličký zajačik chytro ušiel. Ticho lieči. Motýle lietajú na kvety. Dym sa valil a štípal do očí. Chyť ma!",
+    "vytvorene": "2026-11-21T17:19:33.222337+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "d0b14922-7fc1-4059-a23c-1d6284117b38",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Zmija zmizla. Mamička sa milo usmieva. Myslím často na Milku. Umyjem si ruky mydlom. Mysľou mi prebehla pekná myšlienka. Dravec chytajú myši. Hmyz mi poštípal ruku. Kukučka je hmyzožravec.",
+    "vytvorene": "2026-11-21T17:44:48.126667+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "d883c469-185e-4847-a0eb-54b40aa98cca",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Dážď prudko zalial nízky breh. Med je sladký. Srdce mu zľahka udieralo. Vladko vzal kosu a začal kosbu. Vládcu pochytil prudký hnev. Bolo počuť smutný spev. Dal som mamičke sľub.",
+    "vytvorene": "2026-11-21T17:27:19.914976+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "d8ebb76a-5d8b-4886-be13-54bafced8f61",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Bylinárka zbiera bylinky. Jožko je bystrejší ako Zuzka. Urobili si príbytok na hranie. Obaja bývajú v Banskej Bystrici. Majú priateľa Bystríka. Chce byť lekárom. Vie dobre násobilku. Možno by vedel určiť aj slabiky. Nebije sa.",
+    "vytvorene": "2026-11-21T17:40:57.970737+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "da888765-b518-4669-89c2-20e1deb57461",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Otec má lysú hlavu. Pletieme košíky z lyka. Raky žijú v plytkom potoku. V zošite máme linajky. Rosa sa ligoce. Mlynár melie múku. Po Marienke nebolo ani chýru, ani slychu.",
+    "vytvorene": "2026-11-21T17:20:01.449481+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "e5be7425-554f-46f2-ab5d-e8600512e395",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Janko ublížil Aničke. Z dosky trčali klince. Deti vzlykajú. Dostali sme nové lyže. Budeme sa lyžovať. Pri mlyne rastú pekné kvety. Lipa pekne vonia. Olinka dostala na meniny nové lyže.",
+    "vytvorene": "2026-11-21T17:23:25.122115+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "e905819b-11a0-4791-a221-a400eb584adf",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Muchy nás štípu. Vlci sa blížia ku dedine. Deti sa chytili za ruky. Pesnička letí medzi deti. Motyka slúži na kopanie. Nikto nás nechytí. Pestujeme burgyňu.",
+    "vytvorene": "2026-11-21T17:19:54.498141+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "f26617fe-b79c-4051-a55e-eddfb947e279",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "text": "Katka je bystré dievča. Číta knihu o bylinách. Jej brat sa volá Bystrík. Ráno sa bystro oblieka. Bylinárka pozná liečivé bylinky. Na poliach sa vlní obilie. Krava je bylinožravec.",
+    "vytvorene": "2026-11-21T17:27:44.662094+00:00",
+    "nazov": null,
+    "autor": null,
+    "zdroj": "zones.sk",
+    "rocniky": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "knihy": [
+   {
+    "id": "1ef1894e-6cb2-451f-9c00-56da04c424bc",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "trieda_id": null,
+    "nazov": "Harry Potter: Kameň mudrcov",
+    "autor": "J. K. Rowling",
+    "zdroj": "Slovak edition (c) 2000 by Ikar",
+    "vytvorene": "2026-11-21T12:09:03.006671+00:00"
+   }
+  ],
+  "kapitoly": [
+   {
+    "id": "5a618b67-db2e-4f8b-9960-513254ab28d6",
+    "kniha_id": "1ef1894e-6cb2-451f-9c00-56da04c424bc",
+    "poradie": 0,
+    "nazov": "Chlapec, ktorý prežil",
+    "text": "Pán a pani Dursleyovci z Privátnej cesty číslo štyri s potešením o sebe tvrdili, že sú úplne normálni, no ďakujem pekne. Boli tými poslednými, od ktorých by niekto očakával, že sa zapletú do voľačoho zvláštneho či tajuplného, pretože také čosi považovali jednoducho za vylúčené. Pán Dursley bol riaditeľom spoločnosti Vrtamex, ktorá vyrábala vŕtačky. Bol to veľký, tučný muž takmer bez krku, no s obrovskými fúzmi. Pani Dursleyová bola zase chudá blondína s dvakrát takým dlhým krkom, ako je bežné, čo bolo v jej prípade ohromne praktické - veľkú časť svojho voľného času totiž trávila tým, že ho naťahovala ponad záhradný plot a špehovala susedov. Dursleyovci mali malého syna, o ktorom boli presvedčení, že je to ten najúžasnejší chlapec na svete. Dursleyovci mali všetko, čo chceli, mali však aj jedno tajomstvo a hrozne sa báli, aby sa neprezradilo. Keby sa totiž niekto dozvedel o Potterovcoch, asi by to neprežili. Pani Potterová bola sestrou pani Dursleyovej, no obe sa už niekoľko rokov nevideli, vlastne pani Dursleyová sa tvárila, že nijakú sestru nemá, pretože tá sestra, aj s tým svojím nepodareným mužom, boli natoľko nedursleyovskí, že horšie to už ani byť nemohlo. Dursleyovcov striasalo už len pri pomyslení na to, čo by povedali susedia, keby sa Potterovci objavili v ich ulici. Dursleyovci vedeli, že aj Potterovci majú malého syna, nikdy ho však nevideli. Ten chalan bol ďalším dôvodom, prečo sa s Potterovcami netúžili stretnúť, nechceli, aby sa Dudley s tým ich deckom stýkal. Dursleyovci sa jedného dňa zobudili do pochmúrneho, sivého utorka, keď sa začína náš príbeh, no zamračená obloha ničím nenaznačovala, že po celej krajine sa budú diať čudné a tajuplné veci. Pán Dursley si práve uväzoval do práce svoju najvšednejšiu kravatu a pohmkával si, zatiaľ čo pani Dursleyová pchala brániaceho sa a jačiaceho Dudleyho do detskej stoličky a veselo pri tom štebotala. Ani jeden z nich si nevšimol veľkú, žltohnedú sovu, ktorá práve preletela popred ich okno. O pol deviatej schytil pán Dursley svoju aktovku, pobozkal na líce pani Dursleyovú, pokúsil sa o to isté aj u Dudleyho, no netrafil, pretože toho sa práve zmocnil záchvat zúrivosti a začal hádzať o stenu ovsené vločky. \"Náš malý nezbedník,\" smial sa pán Dursley na odchode. Nasadol do auta, a pomaly vycúval od domu číslo štyri. Na rohu ulice si po prvý raz všimol niečo podivné - mačku, ktorá čítala mapu. V prvom okamihu si neuvedomil, čo vlastne videl - prudko otočil hlavou, aby sa pozrel ešte raz. Na rohu Privátnej cesty stála síce mačka, no po mape ani stopy. Čo mu to vôbec zišlo na um? Musel to byť optický klam. Pán Dursley žmurkol a hľadel na mačku. Tá hľadela naňho. Keď odbočoval smerom na hlavnú, pozrel sa do spätného zrkadla. Mačka si práve čítala tabuľku s názvom ich ulice - nie, pozerala sa na ňu; mačky predsa nečítajú, ani mapy, ani nápisy. Pán Dursley pokrútil hlavou a na mačku zabudol. Ako sa blížil k mestu, nemyslel už na nič, iba na veľkú objednávku, ktorú by v ten deň rád dostal. No keď vchádzal do mesta, vŕtačky mu z hlavy vytlačilo opäť čosi iné. Ako tak stál vo zvyčajnej rannej dopravnej zápche, nemohol si nevšimnúť, že po ulici chodí množstvo čudne poobliekaných ľudí. Ľudí v plášťoch. Pán Dursley neznášal bláznivo poobliekaných ľudí - ach, v akých hrozných handrách to chodia dnešní mladí! Napadlo mu, či to opäť nie je dajaký strelený módny hit. Bubnoval prstami po volante a vtom mu zrak padol na skupinku dajakých čudákov blízko neho. Vzrušene si čosi šepkali. Pána Dursleyho nanajvýš pobúrilo, keď zistil, že niektorí z nich už nie sú najmladší; tamten muž, napríklad, je určite starší ako on a na sebe má smaragdovozelený plášť! Že sa nehanbí! Potom však pánu Dursleymu zišlo na um, že zrejme ide zase o nejakú šibnutú kampaň - títo ľudia určite vyberajú na niečo peniaze... áno, tak to bude. Kolóna sa pohla a o niekoľko minút vošiel pán Dursley na parkovisko spoločnosti Vrtamex a v hlave mal opäť už len samé vŕtačky. Pán Dursley sedával v kancelárii na deviatom poschodí vždy chrbtom k oknu. Keby sedel čelom k oknu, asi by sa v ten deň iba s dosť veľkými problémami sústreďoval len na vŕtačky. A tak nevidel sovy, ktoré za bieleho dňa lietali po meste, hoci ľudia na ulici ich videli; vznášali sa im nad hlavami jedna za druhou, oni na ne ukazovali prstom a pozorovali ich s otvorenými ústami. Pán Dursley teda prežil celkom normálne dopoludnie bez sov. Vynadal piatim ľuďom. Vybavil niekoľko dôležitých telefonátov a opäť niekomu vynadal. Mal dobrú náladu a napoludnie si povedal, že si trochu rozhýbe nohy, prejde sa do pekárne na druhej strane ulice a kúpi si niečo pod zub. Celkom zabudol na indivíduá v plášťoch, no odrazu kúsok pred pekárňou opäť minul skupinku veľmi podivných ľudí. Keď prechádzal popri nich, vrhol na nich zlostný pohľad. Nevedel prečo, ale zneisťovali ho. Keď sa popri nich vracal späť s veľkou šiškou v papierovom vrecúšku, začul útržok z ich rozhovoru. \"Potterovci, veru tak, počul som to...\" \"... áno, ich syn Harry...!\" Pán Dursley zdúpnel. Zmocnila sa ho hrôza. Obzrel sa smerom k tým ľuďom, akoby im chcel niečo povedať, no vzápätí si to rozmyslel. Prebehol cez cestu, vrútil sa do svojej kancelárie, zreval na sekretárku, aby ho nerušila, schmatol telefón. Len čo vyťukal domáce telefónne číslo, rozmyslel si to. Položil slúchadlo, hladkal si fúzy a premýšľal... nie, správa sa hlúpo. Potter predsa nie je nijaké nezvyčajné meno. Potterovcov je určite neúrekom, aj takých, čo majú syna Harryho. A vlastne ani nevedel, či sa jeho synovec volá Harry. V živote toho chalana nevidel. Možno sa volá Harvey. Alebo Harold. Niet dôvodu, aby znepokojoval pani Dursleyovú; pri akejkoľvek zmienke o svojej sestre sa vždy veľmi rozčúli. Ani sa jej nečuduje - keby mal on takú sestru... ale predsa len, tí ľudia v plášťoch... Popoludní sa už na vŕtačky nevedel tak dobre sústrediť, a keď o piatej hodine vychádzal z budovy, bol taký ustarostený, že vrazil do pána stojaceho rovno pred vchodom. \"Prepáčte,\" zahundral, keď sa starý, chudý muž zapotácal a takmer spadol. Vzápätí si pán Dursley všimol, že ten muž má na sebe fialový plášť. Vôbec sa nehneval, že ho niekto takmer zvalil na zem. Naopak, na jeho tvári sa zjavil širokánsky úsmev a piskľavým hlasom, pri ktorom sa okoloidúci začudovane obzerali, povedal: \"Nemusíte sa ospravedlňovať, môj milý, dnes ma nič nevyvedie z miery! Radujte sa, Veď-Viete-Kto sa konečne pominul! Dokonca i muklovia ako vy by sa mali tešiť v tento šťastný, prešťastný deň!\" Starý muž pána Dursleyho objal a odkráčal. Pán Dursley tam stál ako prikovaný. Objal ho celkom neznámy človek. A tuším ho nazval muklom! Nech to už znamená čokoľvek, bol z toho vydesený. Náhlivo vykročil k autu a cestou domov si nahováral, že to všetko bol pravdepodobne len výplod jeho fantázie, čo by si však doteraz nikdy nepripustil, lebo fantáziu ako takú zásadne neuznával. Keď zabočil na príjazdovú cestičku k domu číslo štyri, prvé, čo uvidel - a to mu veru náladu nezlepšilo - bola mačka, ktorú si všimol už ráno. Teraz sedela na záhradnom múriku. Bol si istý, že je to ona, mala presne také isté fliačiky okolo očí. \"Heš!\" zahnal sa po nej pán Dursley. Mačka sa ani nepohla. Iba naňho prísne pozrela. Je to normálne? čudoval sa pán Dursley. Chvíľu sa spamätával a potom vošiel do domu. Bol stále pevne rozhodnutý, že svojej žene sa o tom zmieňovať nebude. Pani Dursleyová prežila celkom pekný, bežný deň. Pri večeri rozprávala mužovi o problémoch, ktoré má pani od susedov s dcérou, i o tom, že sa Dudley naučil nové slovo (\"Nechcem!\"). Pán Dursley sa usiloval správať normálne. Keď pani Dursleyová ukladala Dudleyho spať, odišiel do obývačky a zachytil poslednú správu večerných televíznych novín: \"Pozorovatelia vtákov z celej krajiny nám hlásia, že sovy sa dnes správali nanajvýš nezvyčajne. Hoci bežne lovia v noci a cez deň ich takmer nevidieť, tieto vtáky sa dnes už od východu slnka objavovali na nespočetne mnohých miestach a lietali všetkými smermi. Vedci nedokážu vysvetliť, prečo sovy tak náhle zmenili svoj životný rytmus.\" Moderátor sa usmial. \"Ozajstná záhada. A teraz prenechávam slovo Jimovi McGuffinovi a jeho správam o počasí. Máme dnes v noci rátať s ďalšími sovími prehánkami, Jim?\" \"No,\" začal druhý moderátor, \"o tom síce nič neviem, ale nielen sovy sa dnes správali čudne. Diváci zo vzdialených grófstiev, ako sú Kent, Yorkshire či Dundee, nám telefonovali, že namiesto dažďa, ktorý som včera predpovedal, vraj zažili spŕšky padajúcich hviezd! Ľudia zrejme začali klásť vatry o niečo skôr - tridsiaty prvý október bude až o týždeň, milí diváci, musíte ešte chvíľu počkať! No dnes večer vám sľubujem naozaj mokrú noc.\" Pán Dursley sedel v kresle ako primrznutý. Padajúce hviezdy po celej Británii? Sovy lietajúce vo dne? Záhadní ľudia v plášťoch po celom meste? A šepkali si o Potterovcoch... Pani Dursleyová vošla do obývačky s dvoma šálkami čaju. Nič sa nedá robiť. Bude jej to musieť povedať. Nervózne si odkašľal. \"Hm - Petunia, zlatko - nepočula si v poslednom čase o svojej sestre?\" Stalo sa presne to, čo očakával, pani Dursleyová sa zhrozila a vrhla naňho pobúrený pohľad. Nečudo, veď zvyčajne sa tváril, že nijakú sestru nemá. \"Nie,\" odsekla. \"Prečo?\" \"Lebo v správach spomínali samé čudné veci,\" zamrmlal pán Dursley. \"Sovy... padajúce hviezdy... a v meste bolo dnes veľa smiešne poobliekaných ľudí...\" \"No a?!\" vybrechla pani Dursleyová. \"No, ja len že... možno... to nejako súvisí s... však vieš... s tými jej kumpánmi.\"",
+    "vytvorene": "2026-11-21T12:16:56.707766+00:00",
+    "koncept": false
+   }
+  ],
+  "postup_kapitol": [
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "kapitola_id": "5a618b67-db2e-4f8b-9960-513254ab28d6",
+    "pozicia": 104,
+    "zmenene": "2026-11-30T16:59:13.998423+00:00"
+   }
+  ],
+  "dlzky_rocnikov": [
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 1,
+    "slov": 6,
+    "presnost": 80,
+    "lekcie_od": 1,
+    "lekcie_do": 1
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 2,
+    "slov": 8,
+    "presnost": 80,
+    "lekcie_od": 1,
+    "lekcie_do": 2
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 3,
+    "slov": 10,
+    "presnost": 85,
+    "lekcie_od": 1,
+    "lekcie_do": 4
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 4,
+    "slov": 15,
+    "presnost": 85,
+    "lekcie_od": 4,
+    "lekcie_do": 8
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 5,
+    "slov": 20,
+    "presnost": 90,
+    "lekcie_od": 8,
+    "lekcie_do": 10
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 6,
+    "slov": 25,
+    "presnost": 90,
+    "lekcie_od": 10,
+    "lekcie_do": 12
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 7,
+    "slov": 30,
+    "presnost": 90,
+    "lekcie_od": 12,
+    "lekcie_do": 14
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 8,
+    "slov": 40,
+    "presnost": 90,
+    "lekcie_od": 14,
+    "lekcie_do": 16
+   },
+   {
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "rocnik": 9,
+    "slov": 50,
+    "presnost": 90,
+    "lekcie_od": 16,
+    "lekcie_do": 18
+   }
+  ],
+  "testy_rychlosti": [
+   {
+    "id": "593daaee-99ee-4d1a-94e2-5ce8b3918788",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "nazov": "2026/27",
+    "text": "Jeseň prišla do nášho mesta potichu. Ráno bola tráva pokrytá jemnou rosou a nad riekou sa vznášala biela hmla. Deti išli do školy v teplých bundách a pod nohami im šuchotalo farebné lístie. Na chodníku ležali gaštany, ktoré sa leskli ako malé hnedé gombíky. Niektorí žiaci si ich zbierali do vreciek, aby si z nich cez prestávku postavili zvieratká. V triede bolo teplo a voňalo tam čerstvo uvareným čajom, ktorý pani učiteľka priniesla v termoske. Na tabuli bol napísaný dátum a pod ním veľkými písmenami slovo jeseň. Úlohou žiakov bolo vymyslieť čo najviac slov, ktoré sa s týmto ročným obdobím spájajú. Peter napísal šarkan, pretože v nedeľu púšťal so starým otcom šarkana na kopci za dedinou. Zuzka pridala hríby, lebo s mamou našla v lese celý košík dubákov. Martin si spomenul na dážď a mláky, do ktorých rád skáče v gumených čižmách. Lucia napísala oberačky, pretože pomáhala babke trhať jablká a hrušky v sade. Pani učiteľka sa usmievala a všetky slová pochválila. Potom deťom povedala, že jeseň nie je smutná, aj keď dni sú kratšie a slnko svieti menej. Je to čas, keď príroda odpočíva a zbiera silu na zimu. Zvieratá si robia zásoby, ježko si hľadá teplé miesto pod lístím a vtáky odlietajú do teplých krajín. Aj ľudia by si mali v tomto čase oddýchnuť, čítať knihy, piecť koláče a tráviť večery spolu s rodinou. Keď zazvonilo na prestávku, deti sa rozbehli k oknu. Vonku začalo pršať a po skle stekali drobné kvapky. Nikomu to však nevadilo, lebo vedeli, že po daždi príde zase slnko.",
+    "od_dna": "2026-11-23",
+    "do_dna": "2027-06-30",
+    "vytvorene": "2026-11-23T22:32:56.105041+00:00"
+   }
+  ],
+  "rekordy_lekcii": [
+   {
+    "id": 1,
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "lekcia": 1,
+    "skolsky_rok": "2026/27",
+    "meno": "Zachar",
+    "trieda": "3.D",
+    "body": 0.1,
+    "rychlost": 31,
+    "presnost": 24,
+    "datum": "2026-11-23T21:38:15.869875+00:00"
+   },
+   {
+    "id": 2,
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "lekcia": 18,
+    "skolsky_rok": "2026/27",
+    "meno": "Zuzka",
+    "trieda": "9.D",
+    "body": 35.1,
+    "rychlost": 37,
+    "presnost": 98,
+    "datum": "2026-11-23T21:38:15.869875+00:00"
+   },
+   {
+    "id": 3,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "lekcia": 18,
+    "skolsky_rok": "2026/27",
+    "meno": "Natálka",
+    "trieda": "9.D",
+    "body": 51,
+    "rychlost": 51,
+    "presnost": 100,
+    "datum": "2026-11-23T21:45:26.769425+00:00"
+   },
+   {
+    "id": 4,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "lekcia": 18,
+    "skolsky_rok": "2026/27",
+    "meno": "Robko",
+    "trieda": "9.D",
+    "body": 39.3,
+    "rychlost": 40,
+    "presnost": 100,
+    "datum": "2026-12-02T16:36:57.581103+00:00"
+   },
+   {
+    "id": 10,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "lekcia": 17,
+    "skolsky_rok": "2026/27",
+    "meno": "Robko",
+    "trieda": "9.D",
+    "body": 32.3,
+    "rychlost": 33,
+    "presnost": 100,
+    "datum": "2026-11-30T20:41:06.890349+00:00"
+   },
+   {
+    "id": 16,
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "lekcia": 18,
+    "skolsky_rok": "2026/27",
+    "meno": "Miško",
+    "trieda": "9.D",
+    "body": 8.8,
+    "rychlost": 30,
+    "presnost": 96,
+    "datum": "2026-12-02T18:49:24.094572+00:00"
+   }
+  ],
+  "rekordy_testu": [
+   {
+    "id": 1,
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "skolsky_rok": "2026/27",
+    "meno": "Natálka",
+    "trieda": "9.D",
+    "rychlost": 48,
+    "presnost": 100,
+    "datum": "2026-11-23T22:34:38.178561+00:00"
+   },
+   {
+    "id": 2,
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "skolsky_rok": "2026/27",
+    "meno": "Robko",
+    "trieda": "9.D",
+    "rychlost": 51,
+    "presnost": 100,
+    "datum": "2026-11-24T16:01:10.541953+00:00"
+   },
+   {
+    "id": 3,
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "skolsky_rok": "2026/27",
+    "meno": "Juraj M.",
+    "trieda": "9.A",
+    "rychlost": 46,
+    "presnost": 99,
+    "datum": "2026-11-24T20:01:45.127873+00:00"
+   },
+   {
+    "id": 8,
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "ucitel_id": "8e714569-93a8-45ee-bf6e-aa0ca1689e65",
+    "skolsky_rok": "2026/27",
+    "meno": "Miško",
+    "trieda": "9.D",
+    "rychlost": 50,
+    "presnost": 100,
+    "datum": "2026-12-02T18:48:22.675529+00:00"
+   }
+  ],
+  "nastenka_ucitela": [],
+  "nastavenia_urovni": [],
+  "odomknute_avatary": [
+   {
+    "ziak_id": "160b6dbe-b58c-4654-bba4-5436e6f76cd8",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "p:bezkyna",
+    "datum": "2026-12-02T18:50:56.639888+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "p:skejtak",
+    "datum": "2026-12-02T18:50:56.639888+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "z:jezko",
+    "datum": "2026-12-02T18:48:22.825069+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T18:48:22.825069+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "z:liska",
+    "datum": "2026-12-02T18:50:56.639888+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "z:vevericka",
+    "datum": "2026-12-02T18:50:56.639888+00:00"
+   },
+   {
+    "ziak_id": "35a9c2bb-efe6-4a61-9bdb-90991b252727",
+    "avatar": "z:zajko",
+    "datum": "2026-12-02T18:50:56.639888+00:00"
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "avatar": "p:skejtak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "avatar": "z:jezko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "avatar": "z:vevericka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "4166bfe8-0149-41f3-9fa3-68ec244a636f",
+    "avatar": "z:zajko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "49cd58a8-6ac3-4e9b-b6ae-4b90dd23e209",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "4b7bee25-3719-4c24-92fe-1ffa6fe3155d",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "52e983cc-ca59-4610-a6bc-423ae5fdb01e",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "avatar": "o:koruna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "avatar": "o:zlato",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "avatar": "p:kral",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "avatar": "p:sampion",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "635ab079-0ca4-4802-8392-ba9534567a99",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7b7f3a68-55dd-4620-a00c-f58424e032de",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "o:koruna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "o:zlato",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "p:bezkyna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "p:kral",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "p:robot",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "p:sampion",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "p:skejtak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "z:jezko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "z:liska",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "z:vevericka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "7d7a99ec-668e-44b7-9e76-ce327d4c41e8",
+    "avatar": "z:zajko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "8254df50-29ab-4ed7-a562-7ac5688b0520",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "o:koruna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "o:zlato",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:bezkyna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:kral",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:kralovna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:pilot",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:pretekar",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:robot",
+    "datum": "2026-12-02T16:38:02.395741+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:sampion",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "p:skejtak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:gepard",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:jelen",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:jezko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:kon",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:liska",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:vevericka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "85183428-facb-459a-8e03-3cbda0757838",
+    "avatar": "z:zajko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "b55d3179-c1d7-47b5-ae95-6e8804b70284",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "avatar": "z:jezko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "cad7a323-69f9-43e2-8d4d-69350ba03534",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "o:zlato",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "p:bezkyna",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "p:pilot",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "p:sampion",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "p:skejtak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:jelen",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:jezko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:kon",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:korytnacka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:liska",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:slimak",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:vevericka",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   },
+   {
+    "ziak_id": "f55aeb8b-a7bb-4bc2-bedb-bda948d7f0a3",
+    "avatar": "z:zajko",
+    "datum": "2026-12-02T16:03:22.224906+00:00"
+   }
+  ]
+ },
+ "chyby": {}
+}

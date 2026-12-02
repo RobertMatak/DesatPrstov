@@ -74,6 +74,7 @@
             <input id="novePismeno" placeholder="A" title="Písmeno triedy" maxlength="3" required>
             <button type="submit">Pridať</button>
           </form>
+          <button id="importZiakov" class="druhotne import-tlacidlo">📥 Import žiakov z EduPage</button>
         </section>
       </div>
 
@@ -450,6 +451,48 @@
     </main>
   </div>
 
+  <!-- ===== Okno: import žiakov z EduPage (riadi import-admin.js) ===== -->
+  <div id="oknoImportu" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="nadpisImportu">
+    <div class="okno-avatara karta">
+      <div class="nadpis-triedy">
+        <h2 id="nadpisImportu">📥 Import žiakov</h2>
+        <button id="zavrietImport" class="druhotne male">Zavrieť</button>
+      </div>
+      <p class="sivy">Nahraj <b>PDF zoznamu skupiny z EduPage</b>, alebo do poľa vlož skopírovaný zoznam
+        (z PDF: Ctrl+A, Ctrl+C; z Excelu stĺpce Priezvisko a Meno). Zoznam sa spracuje len v tvojom prehliadači –
+        uloží sa iba <b>krstné meno a prvé písmeno priezviska</b>, napr. „Jana K.“.</p>
+      <div class="riadok import-vstup">
+        <input id="importSubor" type="file" accept=".pdf,.txt,.csv">
+      </div>
+      <textarea id="importText" rows="6" placeholder="…alebo sem vlož skopírovaný zoznam"></textarea>
+      <button id="spracovatImport">Spracovať zoznam</button>
+      <p id="importStav" class="sivy"></p>
+
+      <div id="importNahlad" class="skryty">
+        <h3>Náhľad</h3>
+        <div class="riadok import-trieda">
+          <label>Ročník
+            <select id="importRocnik">
+              <option value="">–</option>
+              <option value="1">1.</option><option value="2">2.</option><option value="3">3.</option>
+              <option value="4">4.</option><option value="5">5.</option><option value="6">6.</option>
+              <option value="7">7.</option><option value="8">8.</option><option value="9">9.</option>
+            </select>
+          </label>
+          <label>Písmeno <input id="importPismeno" maxlength="3" size="3"></label>
+        </div>
+        <p id="importCiel" class="sivy"></p>
+        <p class="sivy">Mená môžeš opraviť, odškrtnutí žiaci sa nepridajú. Pri dvoch rovnakých menách sa pridá ďalšie písmeno priezviska.
+          Zoznam ďalšej skupiny tej istej triedy sa jednoducho pridá k žiakom, ktorí už v triede sú.</p>
+        <table class="tabulka-importu">
+          <thead><tr><th></th><th>Meno v aplikácii</th><th></th></tr></thead>
+          <tbody id="importRiadky"></tbody>
+        </table>
+        <button id="potvrditImport">Importovať</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== Okno: avatar žiaka (riadi avatar-admin.js) ===== -->
   <div id="oknoAvatara" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="nadpisOknaAvatara">
     <div class="okno-avatara karta">
@@ -487,6 +530,7 @@
   <script src="urovne-admin.js"></script>   <!-- úrovne a zvieratká v Nastaveniach -->
   <script src="avatar-admin.js"></script>   <!-- zmena a zrušenie avatara žiaka -->
   <script src="zaloha-admin.js"></script>   <!-- záloha všetkých dát do súboru JSON -->
+  <script src="import-admin.js"></script>   <!-- import žiakov zo zoznamu z EduPage (pdf.js sa načíta až pri PDF) -->
   <script src="texty-admin.js"></script>
   <script src="dlzky-admin.js"></script>
   <script src="knihy-admin.js"></script>
