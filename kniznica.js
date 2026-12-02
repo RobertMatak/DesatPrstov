@@ -128,6 +128,7 @@ function obnovObrazovku() {
   if (!miesto || miesto.kod !== kodZiaka || miesto.nazov === "pisanie") return false;
 
   if (miesto.nazov === "domov") ukazDomov(); // domov.js
+  else if (miesto.nazov === "avatar") ukazVyberAvatara(); // avatar-ziak.js
   else if (miesto.nazov === "nahodne") otvorCast("nahodne");
   else if (miesto.nazov === "lekcie") ukazLekcie();
   else if (miesto.nazov === "lekcia") {
@@ -149,12 +150,13 @@ function obnovObrazovku() {
 // ===== Obrazovky a menu =====
 function ukazObrazovku(nazov) {
   zapamatajObrazovku(nazov);
-  for (const o of ["domov", "pisanie", "kniznica", "kniha", "lekcie", "lekcia", "test", "rekordy", "vysledky"]) {
+  for (const o of ["domov", "avatar", "pisanie", "kniznica", "kniha", "lekcie", "lekcia", "test", "rekordy", "vysledky"]) {
     podlaId("obrazovka-" + o).classList.toggle("skryty", o !== nazov);
   }
   // Ktorá položka menu svieti: písanie kapitoly a kniha patria k Príbehom,
   // písanie cvičenia a lekcia k Lekciám (aktualneCvicenie je v lekcie.js)
-  const menu = nazov === "vysledky" || nazov === "rekordy" || nazov === "domov" ? nazov
+  const menu = nazov === "avatar" ? "domov"
+    : nazov === "vysledky" || nazov === "rekordy" || nazov === "domov" ? nazov
     : nazov === "test" || (nazov === "pisanie" && aktualnyTest) ? "test" // test.js
     : nazov === "lekcie" || nazov === "lekcia" || (nazov === "pisanie" && aktualneCvicenie) ? "lekcie"
     : nazov === "pisanie" && !aktualnaKapitola ? "nahodne" : "pribehy";

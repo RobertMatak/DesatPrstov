@@ -35,6 +35,7 @@
         <button data-menu="vysledky">📈 Moje výsledky</button>
       </nav>
       <div class="menu-ziak">
+        <button id="avatarMenu" class="avatar-tlacidlo" title="Môj avatar"></button>
         <strong id="menoZiaka"></strong>
         <span id="triedaZiaka"></span>
         <span id="urovenZiaka" class="uroven-menu" title="Tvoja úroveň (podrobnosti na Domove)"></span>
@@ -46,7 +47,13 @@
 
       <!-- ===== Obrazovka: domov s dlaždicami (riadi domov.js) ===== -->
       <section id="obrazovka-domov" class="skryty">
-        <h1 id="pozdrav">Ahoj!</h1>
+        <div class="pozdrav-riadok">
+          <button id="avatarDomov" class="avatar-tlacidlo" title="Zmeniť avatar"></button>
+          <div>
+            <h1 id="pozdrav">Ahoj!</h1>
+            <button id="zmenitAvatar" class="druhotne male">🎭 Vyber si avatar</button>
+          </div>
+        </div>
         <div id="urovenKarta" class="uroven-karta"></div>
         <p class="navod">Vyber si, čo chceš dnes písať. Všetko nájdeš aj v menu vľavo.</p>
         <div id="dlazdiceDomov" class="dlazdice-domov"></div>
@@ -181,6 +188,14 @@
       </section>
 
       <!-- ===== Obrazovka: rekordy (riadi rekordy.js) ===== -->
+      <!-- ===== Obrazovka: výber avatara (riadi avatar-ziak.js) ===== -->
+      <section id="obrazovka-avatar" class="skryty">
+        <button id="spatZAvatara" class="druhotne">← Domov</button>
+        <h1>Môj avatar</h1>
+        <p id="popisAvatara" class="navod"></p>
+        <div id="vyberAvatara"></div>
+      </section>
+
       <section id="obrazovka-rekordy" class="skryty">
         <h1>Rekordy</h1>
         <p id="popisRekordov" class="navod"></p>
@@ -265,6 +280,8 @@
   <script src="rekordy.js"></script>          <!-- moje rekordy a sieň slávy -->
   <script src="urovne.js"></script>           <!-- úrovne a zvieratká: výpočet (aj pre učiteľa) -->
   <script src="uroven-ziak.js"></script>      <!-- úroveň na Domove, gratulácia, okno so zvieratkom -->
+  <script src="avatary.js"></script>          <!-- avatary: katalóg a kreslené postavičky (aj pre učiteľa) -->
+  <script src="avatar-ziak.js"></script>      <!-- avatar žiaka: menu, Domov, výber, nové avatary -->
   <script src="domov.js"></script>            <!-- domov s dlaždicami -->
   <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
 </body>

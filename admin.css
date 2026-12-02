@@ -810,3 +810,53 @@ tr.vysledok-podozrivy .dovod-kontroly { color: #7a5a00; }
   .rozlozenie-nastaveni { grid-template-columns: 1fr; }
   .menu-nastaveni { position: static; }
 }
+
+/* ===== Avatary (avatary.js, avatar-admin.js) ===== */
+.avatar-kruh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f1efe9;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: middle;
+}
+.avatar-kruh svg { width: 100%; height: 100%; display: block; }
+.avatar-kruh.pismeno { color: white; font-weight: 800; }
+.meno-s-avatarom { display: inline-flex; align-items: center; gap: 8px; }
+
+.prekryv {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(34, 34, 34, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 40px 12px;
+}
+.prekryv.skryty { display: none; }
+.okno-avatara { width: 760px; max-width: 100%; }
+.okno-avatara h3 { margin: 18px 0 8px; }
+.mriezka-avatarov { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.karta-avatara {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 6px;
+  background: #faf9f6;
+  color: #222;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.karta-avatara:hover:not(:disabled) { border-color: #ddd; }
+.karta-avatara.vybrany { border-color: #f2c14e; background: #fffbea; }
+.karta-avatara.zamknuty { cursor: default; }
+.karta-avatara.zamknuty .avatar-kruh { filter: grayscale(1) contrast(0.6) brightness(1.15); opacity: 0.45; }
+.nazov-avatara { font-weight: bold; }

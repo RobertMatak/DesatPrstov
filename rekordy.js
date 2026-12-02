@@ -116,7 +116,7 @@ function vykresliSienSlavy(d) {
   const riadky = d.slava_lekcii.map((r) => ({
     bunky: [
       `${r.lekcia}. ${LEKCIE[r.lekcia - 1].nazov}`,
-      r.meno ? r.meno + (r.moj ? " 👑" : "") : "zatiaľ nikto",
+      r.meno ? menoSAvatarom(r.meno + (r.moj ? " 👑" : ""), r.avatar, 24, r.meno) : "zatiaľ nikto", // avatary.js
       r.trieda, r.rok,
       r.meno ? formatujBody(r.body) : null,
     ],
@@ -124,7 +124,7 @@ function vykresliSienSlavy(d) {
   }));
   const t = d.rekord_testu;
   riadky.push({
-    bunky: ["⏱️ Test rýchlosti", t ? t.meno + (t.moj ? " 👑" : "") : "zatiaľ nikto", t?.trieda, t?.rok,
+    bunky: ["⏱️ Test rýchlosti", t ? menoSAvatarom(t.meno + (t.moj ? " 👑" : ""), t.avatar, 24, t.meno) : "zatiaľ nikto", t?.trieda, t?.rok,
       t ? `${t.rychlost} slov/min` : null],
     trieda: (t && t.moj ? "moj " : t ? "" : "prazdny ") + "test",
   });

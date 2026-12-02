@@ -84,6 +84,7 @@ async function ulozVysledok(vysledok, klavesy) {
   if (odpoved === "ok") {
     stav.textContent = "✓ Výsledok je uložený.";
     stav.classList.add("ok");
+    poUlozeniVysledku(); // avatar-ziak.js: odomkol žiak nový avatar?
     await odosliNeodoslane(); // keď internet znova ide, pošleme aj staršie
   } else if (odpoved === "zamietnuty") {
     // Výsledok sa neuložil a ani sa neodloží na neskôr

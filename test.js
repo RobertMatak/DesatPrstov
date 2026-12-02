@@ -92,15 +92,16 @@ function vykresliRebricekTestu(obal, nadpis, rebricek, ja) {
     if (trieda) tr.className = trieda;
     for (const obsah of bunky) {
       const td = document.createElement("td");
-      td.textContent = obsah;
+      if (obsah instanceof Node) td.appendChild(obsah); // meno s avatarom
+      else td.textContent = obsah;
       tr.appendChild(td);
     }
     telo.appendChild(tr);
   };
   if (rebricek.pred) {
-    riadok([rebricek.pred.miesto + ".", rebricek.pred.meno, rebricek.pred.rychlost, "-" + (rebricek.pred.rychlost - ja.rychlost)]);
+    riadok([rebricek.pred.miesto + ".", menoSAvatarom(rebricek.pred.meno, rebricek.pred.avatar), rebricek.pred.rychlost, "-" + (rebricek.pred.rychlost - ja.rychlost)]);
   }
-  riadok([rebricek.miesto + ".", "TY", ja.rychlost, "---"], "ty");
+  riadok([rebricek.miesto + ".", menoSAvatarom("TY", mojAvatar, 24, menoPrihlaseneho()), ja.rychlost, "---"], "ty");
   obal.appendChild(tabulka);
 
   if (rebricek.miesto === 1) {
@@ -118,10 +119,11 @@ function vykresliRekordTestu(rekord) {
   tabulka.innerHTML = `<thead><tr><th colspan="4">🏆 Sieň slávy · najrýchlejší všetkých čias</th></tr>
     <tr class="stlpce"><th>Meno</th><th>Trieda</th><th>Školský rok</th><th>Slov/min</th></tr></thead><tbody><tr></tr></tbody>`;
   const tr = tabulka.querySelector("tbody tr");
-  const bunky = rekord ? [rekord.meno, rekord.trieda, rekord.rok, rekord.rychlost] : ["Rekord zatiaľ nikto nemá. Môžeš byť prvý!"];
+  const bunky = rekord ? [menoSAvatarom(rekord.meno, rekord.avatar), rekord.trieda, rekord.rok, rekord.rychlost] : ["Rekord zatiaľ nikto nemá. Môžeš byť prvý!"];
   for (const obsah of bunky) {
     const td = document.createElement("td");
-    td.textContent = obsah;
+    if (obsah instanceof Node) td.appendChild(obsah);
+    else td.textContent = obsah;
     tr.appendChild(td);
   }
   if (!rekord) tr.firstChild.colSpan = 4;

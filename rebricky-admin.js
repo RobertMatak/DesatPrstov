@@ -111,6 +111,8 @@ function nastavPrepinace() {
 }
 
 // ----- Načítanie (pri otvorení časti Rebríčky a pri každej zmene) -----
+let avataryZiakov = {}; // id žiaka → avatar (do rebríčkov)
+
 async function nacitajRebricek() {
   vyplnLekcie();
   vyplnRozsah();
@@ -118,13 +120,17 @@ async function nacitajRebricek() {
   nastavPrepinace();
   if (rebricek.rezim === "nastenka") return nacitajNastenku(); // nastenka-admin.js
   const { druh, rezim } = rebricek;
+  // Avatary žiakov (faza18.sql); bez stĺpca avatar (nespustený SQL) budú krúžky s písmenom
+  const av = await db.from("ziaci").select("id, avatar");
+  avataryZiakov = {};
+  if (!av.error) for (const z of av.data) avataryZiakov[z.id] = z.avatar;
   let odpoved;
 
   if (druh === "lekcie" && rezim === "rok") {
     odpoved = await db.rpc("rating_lekcie", { p_lekcia: rebricek.lekcia });
   } else if (druh === "lekcie") {
     odpoved = await db.from("rekordy_lekcii")
-      .select("id, meno, trieda, skolsky_rok, body, rychlost, presnost, datum")
+      .select("id, ziak_id, meno, trieda, skolsky_rok, body, rychlost, presnost, datum")
       .eq("lekcia", rebricek.lekcia).order("body", { ascending: false }).order("datum");
   } else if (rezim === "rok") {
     odpoved = rebricek.testId
@@ -132,7 +138,7 @@ async function nacitajRebricek() {
       : { data: [], error: null };
   } else {
     odpoved = await db.from("rekordy_testu")
-      .select("id, meno, trieda, skolsky_rok, rychlost, presnost, datum")
+      .select("id, ziak_id, meno, trieda, skolsky_rok, rychlost, presnost, datum")
       .order("rychlost", { ascending: false }).order("presnost", { ascending: false }).order("datum");
   }
 
@@ -154,7 +160,8 @@ function stlpceRebricka() {
   const trieda = (r) => r.trieda ?? (triedy.find((t) => t.id === r.trieda_id)?.nazov || "");
   const presnost = (r) => (r.presnost === null || r.presnost === undefined ? "–" : Math.round(r.presnost) + " %");
   const miesto = ["Miesto", (r) => r.miesto + "."];
-  const meno = ["Meno", (r) => r.meno];
+  // Meno s avatarom (avatary.js); zmazaný žiak zo siene slávy má krúžok s písmenom
+  const meno = ["Meno", (r) => menoSAvatarom(r.meno, avataryZiakov[r.ziak_id] || null, 24)];
   const triedaS = ["Trieda", trieda];
   const rok = ["Školský rok", (r) => r.skolsky_rok];
   const slov = ["Slov/min", (r) => (r.rychlost === null ? "–" : Math.round(r.rychlost))];
@@ -216,7 +223,9 @@ function vykresliRebricek() {
     if (r.miesto <= 3) tr.classList.add("miesto-" + r.miesto);
     for (const [, text] of stlpce) {
       const td = document.createElement("td");
-      td.textContent = text(r);
+      const obsah = text(r);
+      if (obsah instanceof Node) td.appendChild(obsah);
+      else td.textContent = obsah;
       tr.appendChild(td);
     }
     if (slava) {
@@ -315,6 +324,7 @@ $("tlacitRebricek").addEventListener("click", () => {
   kopia.removeAttribute("id");
   kopia.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
   kopia.querySelectorAll(".netlacit").forEach((el) => el.remove()); // bez tlačidiel Zmazať
+  kopia.querySelectorAll(".avatar-kruh").forEach((el) => el.remove()); // tlačí sa bez avatarov
   tlac.append(nadpis, popis, kopia);
   window.print();
 });

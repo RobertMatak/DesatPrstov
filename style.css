@@ -1055,3 +1055,72 @@ tr.rekord-riadok td {
   .scena .pohyb { animation: none !important; left: 42%; }
   .scena .telo, .uroven-zviera { animation: none !important; }
 }
+
+/* ===== Avatary (avatary.js, avatar-ziak.js) ===== */
+.avatar-kruh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f1efe9;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: middle;
+}
+.avatar-kruh svg { width: 100%; height: 100%; display: block; }
+.avatar-kruh.pismeno { color: white; font-weight: 800; }
+.meno-s-avatarom { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Avatar ako tlačidlo (menu, Domov) */
+.avatar-tlacidlo {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 0;
+  transition: transform 0.1s;
+}
+.avatar-tlacidlo:hover { transform: scale(1.06); background: none; }
+.menu-ziak .avatar-tlacidlo { margin-bottom: 6px; }
+
+.pozdrav-riadok { display: flex; align-items: center; gap: 18px; margin-bottom: 4px; }
+.pozdrav-riadok h1 { margin: 0 0 6px; }
+.pozdrav-riadok .male { margin: 0; }
+
+/* Výber avatara */
+#spatZAvatara { margin: 0 0 8px; }
+#vyberAvatara h2 { margin: 24px 0 2px; }
+.mriezka-avatarov {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 12px;
+}
+.karta-avatara {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 8px;
+  background: white;
+  color: #222;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  font-weight: normal;
+}
+.karta-avatara:hover:not(:disabled) { transform: translateY(-2px); background: white; }
+.karta-avatara.vybrany { border-color: #f2c14e; background: #fffbea; }
+.karta-avatara.zamknuty { cursor: default; opacity: 0.85; }
+.karta-avatara.zamknuty .avatar-kruh { filter: grayscale(1) contrast(0.6) brightness(1.15); opacity: 0.5; }
+.nazov-avatara { font-weight: 800; font-size: 14px; }
+.za-avatara { font-size: 12px; color: #777; line-height: 1.3; }
+#vyberAvatara > .karta-avatara { width: 130px; }
+
+/* Okno s novými avatarmi */
+.nove-avatary { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 8px 0; }
+.novy-avatar { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 800; animation: okno-dnu 0.4s ease-out; }
+button.male { font-size: 14px; padding: 6px 12px; }

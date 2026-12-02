@@ -264,6 +264,7 @@ function vykresliPrehlad() {
     }
     // Pri mene: ⚠️ podozrivé na potvrdenie, červené číslo = odmietnuté (nemožné) výsledky
     const bunkaMena = tr.firstChild;
+    bunkaMena.prepend(prvokAvatara(r.ziak.avatar, r.ziak.meno, 24), " "); // avatary.js
     if (r.cakajucich > 0) {
       const o = document.createElement("span");
       o.className = "odznak-stav podozrivy";

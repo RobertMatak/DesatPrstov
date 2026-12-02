@@ -258,6 +258,8 @@ document.getElementById("zopakovat").addEventListener("click", zacniCvicenie);
 function spustiAplikaciu() {
   vykresliKlavesnicu(klavesnicaEl);
   pripravUroven();              // uroven-ziak.js: zvieratko v menu
+  aktualizujAvatarMenu();       // avatar-ziak.js
+  nacitajAvatary(false);        // avatar-ziak.js: odomknuté avatary (bez okna)
   if (obnovObrazovku()) return; // kniznica.js: po F5 tam, kde žiak bol
   ukazDomov();                  // domov.js: po prihlásení vždy Domov
 }

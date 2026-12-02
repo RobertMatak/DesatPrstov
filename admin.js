@@ -330,11 +330,20 @@ for (const t of document.querySelectorAll(".zalozky button")) {
   t.addEventListener("click", () => prepniZalozku(t.dataset.zalozka));
 }
 
+// Databáza ešte bez avatarov (faza18.sql): žiaci bez avatara
+async function nacitajZiakovBezAvatarov() {
+  const { data, error } = await db.from("ziaci").select("id, meno, kod, aktivny").eq("trieda_id", vybranaTrieda.id);
+  if (error) return ukazHlasku(popisChyby(error), true);
+  ziaci = data.map((z) => ({ ...z, avatar: null })).sort((a, b) => podlaAbecedy(a.meno, b.meno));
+  vykresliZiakov();
+}
+
 async function nacitajZiakov() {
   const { data, error } = await db
     .from("ziaci")
-    .select("id, meno, kod, aktivny")
+    .select("id, meno, kod, aktivny, avatar")
     .eq("trieda_id", vybranaTrieda.id);
+  if (error && error.code === "42703") return nacitajZiakovBezAvatarov(); // nespustený faza18.sql
   if (error) return ukazHlasku(popisChyby(error), true);
 
   ziaci = data.sort((a, b) => podlaAbecedy(a.meno, b.meno));
@@ -351,7 +360,7 @@ function vykresliZiakov() {
     if (!ziak.aktivny) tr.classList.add("vypnuty");
 
     const meno = document.createElement("td");
-    meno.textContent = ziak.meno;
+    meno.appendChild(menoSAvatarom(ziak.meno, ziak.avatar, 28)); // avatary.js
 
     const kod = document.createElement("td");
     kod.className = "kod";
@@ -363,6 +372,7 @@ function vykresliZiakov() {
     const akcie = document.createElement("td");
     akcie.className = "akcie";
     akcie.append(
+      tlacidlo("Avatar", "druhotne", () => otvorAvatarUcitel(ziak)), // avatar-admin.js
       tlacidlo("Nový kód", "druhotne", () => novyKod(ziak)),
       tlacidlo(ziak.aktivny ? "Vypnúť" : "Zapnúť", "druhotne", () => prepniAktivny(ziak)),
       tlacidlo("Zmazať", "nebezpecne", () => zmazZiaka(ziak)),

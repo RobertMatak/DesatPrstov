@@ -57,6 +57,7 @@ function ukazDomov() {
   const meno = podlaId("menoZiaka").textContent.trim().split(" ")[0];
   podlaId("pozdrav").textContent = meno ? `Ahoj, ${meno}! 👋` : "Ahoj! 👋";
   vykresliUrovenDomov(); // uroven-ziak.js
+  vykresliAvatarDomov(); // avatar-ziak.js
 
   const obal = podlaId("dlazdiceDomov");
   obal.innerHTML = "";

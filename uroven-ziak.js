@@ -115,11 +115,12 @@ function ukazOkno(okno) {
   if (frontOkien.length === 1) otvorOkno(okno);
 }
 
-function otvorOkno({ nadpis, zviera, veta, text }) {
+function otvorOkno({ nadpis, zviera, veta, text, prvky }) {
   podlaId("oknoNadpis").textContent = nadpis;
   const miesto = podlaId("oknoScena");
   miesto.innerHTML = "";
   if (zviera) miesto.appendChild(vytvorScenu(zviera));
+  if (prvky) miesto.appendChild(prvky); // napr. nové avatary (avatar-ziak.js)
   podlaId("oknoVeta").textContent = veta ? `„${veta}“` : "";
   podlaId("oknoText").textContent = text || "";
 

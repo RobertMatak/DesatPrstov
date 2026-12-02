@@ -258,11 +258,12 @@ function vykresliRekord(rekord) {
   const telo = document.createElement("tbody");
   const tr = document.createElement("tr");
   const bunky = rekord
-    ? [rekord.meno, rekord.trieda, rekord.rok, formatujBody(rekord.body)]
+    ? [menoSAvatarom(rekord.meno, rekord.avatar), rekord.trieda, rekord.rok, formatujBody(rekord.body)] // avatary.js
     : ["Rekord zatiaľ nikto nemá. Môžeš byť prvý!", "", "", ""];
   for (const obsah of bunky) {
     const td = document.createElement("td");
-    td.textContent = obsah;
+    if (obsah instanceof Node) td.appendChild(obsah);
+    else td.textContent = obsah;
     tr.appendChild(td);
   }
   if (!rekord) {
@@ -288,7 +289,8 @@ function vykresliRebricek(obal, nadpis, rebricek, ja) {
     if (trieda) tr.className = trieda;
     for (const obsah of bunky) {
       const td = document.createElement("td");
-      td.textContent = obsah;
+      if (obsah instanceof Node) td.appendChild(obsah); // meno s avatarom
+      else td.textContent = obsah;
       tr.appendChild(td);
     }
     return tr;
@@ -313,12 +315,12 @@ function vykresliRebricek(obal, nadpis, rebricek, ja) {
   if (rebricek.pred) {
     telo.appendChild(riadok([
       rebricek.pred.miesto + ".",
-      rebricek.pred.meno,
+      menoSAvatarom(rebricek.pred.meno, rebricek.pred.avatar), // avatary.js
       formatujBody(rebricek.pred.body),
       "-" + formatujBody(Math.round((rebricek.pred.body - ja.body) * 10) / 10), // zaokrúhlenie kvôli desatinným číslam v počítači
     ]));
   }
-  telo.appendChild(riadok([rebricek.miesto + ".", "TY", formatujBody(ja.body), "---"], "ty"));
+  telo.appendChild(riadok([rebricek.miesto + ".", menoSAvatarom("TY", mojAvatar, 24, menoPrihlaseneho()), formatujBody(ja.body), "---"], "ty"));
   tabulka.append(hlava, telo);
   obal.appendChild(tabulka);
 
