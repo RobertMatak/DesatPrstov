@@ -328,6 +328,7 @@
           <li data-nastavenie="rocniky"><span>📏 Ročníky</span><span class="sivy">dĺžky, presnosť, lekcie</span></li>
           <li data-nastavenie="test"><span>⏱️ Test rýchlosti</span><span class="sivy">text a obdobie</span></li>
           <li data-nastavenie="urovne"><span>🐾 Úrovne a zvieratká</span><span class="sivy">hranice a vety</span></li>
+          <li data-nastavenie="zaloha"><span>💾 Záloha</span><span id="menuZalohaPopis" class="sivy">všetky dáta do súboru</span></li>
         </ul>
       </nav>
 
@@ -385,6 +386,18 @@
         </div>
         <button id="ulozitUrovne">Uložiť úrovne</button>
         <button id="predvoleneUrovne" class="druhotne">Vrátiť predvolené</button>
+      </section>
+
+      <!-- Záloha (riadi zaloha-admin.js) -->
+      <section id="nastavenie-zaloha" class="karta skryty">
+        <h2>Záloha</h2>
+        <p class="sivy">Stiahne všetky tvoje triedy, žiakov, výsledky, texty, knihy, testy, rekordy a nastavenia
+          do jedného súboru v tvojom počítači (formát JSON). Bezplatný Supabase sám zálohy nerobí,
+          preto ju odporúčam stiahnuť <b>raz za mesiac</b> a vždy pred veľkými zmenami (napr. nový školský rok).</p>
+        <p class="sivy">⚠️ Súbor obsahuje aj <b>kódy žiakov</b>. Ulož ho na bezpečné miesto a nikomu ho neposielaj.</p>
+        <button id="stiahnutZalohu">💾 Stiahnuť zálohu</button>
+        <p id="stavZalohy" class="sivy"></p>
+        <p id="poslednaZaloha" class="sivy"></p>
       </section>
       </div>
     </main>
@@ -473,6 +486,7 @@
   <script src="nastenka-admin.js"></script> <!-- nástenka siene slávy: tlač a prelepky -->
   <script src="urovne-admin.js"></script>   <!-- úrovne a zvieratká v Nastaveniach -->
   <script src="avatar-admin.js"></script>   <!-- zmena a zrušenie avatara žiaka -->
+  <script src="zaloha-admin.js"></script>   <!-- záloha všetkých dát do súboru JSON -->
   <script src="texty-admin.js"></script>
   <script src="dlzky-admin.js"></script>
   <script src="knihy-admin.js"></script>

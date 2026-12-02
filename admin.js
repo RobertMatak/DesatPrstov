@@ -296,7 +296,7 @@ for (const t of document.querySelectorAll(".hlavne-zalozky button")) {
 }
 
 // ===== Nastavenia: menu vľavo, vpravo vždy jedna časť =====
-const NASTAVENIA = ["rocniky", "test", "urovne"];
+const NASTAVENIA = ["rocniky", "test", "urovne", "zaloha"];
 
 function prepniNastavenie(nazov) {
   if (!NASTAVENIA.includes(nazov)) nazov = "rocniky";
