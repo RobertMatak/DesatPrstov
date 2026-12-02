@@ -59,9 +59,30 @@ function stiahniSubor(nazov, text) {
   setTimeout(() => URL.revokeObjectURL(odkaz.href), 10000);
 }
 
+// Kam uložiť: v Chrome a Edge okno „Uložiť ako“ (vyberie sa priečinok aj názov).
+// Musí sa otvoriť hneď po kliknutí, preto ešte pred sťahovaním dát.
+// Vráti súbor, null = stiahnuť klasicky (iný prehliadač), "zrusene" = učiteľ okno zavrel.
+async function vyberKamUlozit(nazov) {
+  if (typeof window.showSaveFilePicker !== "function") return null;
+  try {
+    return await window.showSaveFilePicker({
+      suggestedName: nazov,
+      types: [{ description: "Záloha Desať Prstov", accept: { "application/json": [".json"] } }],
+    });
+  } catch (chyba) {
+    if (chyba.name === "AbortError") return "zrusene";
+    return null; // okno sa nedá otvoriť (napr. zakázané): stiahneme klasicky
+  }
+}
+
 async function vytvorZalohu() {
   const stav = $("stavZalohy");
   const teraz = new Date();
+  const subor = await vyberKamUlozit(nazovSuboruZalohy(teraz));
+  if (subor === "zrusene") {
+    stav.textContent = "Záloha zrušená.";
+    return;
+  }
   const { data: sedenie } = await db.auth.getSession();
   const zaloha = {
     aplikacia: "Desať Prstov",
@@ -81,12 +102,20 @@ async function vytvorZalohu() {
     }
   }
 
-  stiahniSubor(nazovSuboruZalohy(teraz), JSON.stringify(zaloha, null, 1));
+  const text = JSON.stringify(zaloha, null, 1);
+  if (subor) {
+    stav.textContent = "Ukladám…";
+    const zapis = await subor.createWritable();
+    await zapis.write(text);
+    await zapis.close();
+  } else {
+    stiahniSubor(nazovSuboruZalohy(teraz), text);
+  }
   try { localStorage.setItem(KLUC_POSLEDNA_ZALOHA, teraz.toISOString()); } catch (chyba) {}
 
   const pocet = (t) => (zaloha.tabulky[t] || []).length.toLocaleString("sk-SK");
   stav.textContent = `Hotovo: ${pocet("triedy")} tried, ${pocet("ziaci")} žiakov, ${pocet("vysledky")} výsledkov. ` +
-    "Súbor nájdeš v priečinku Stiahnuté súbory." +
+    (subor ? `Uložené do súboru ${subor.name}.` : "Súbor nájdeš v priečinku Stiahnuté súbory.") +
     (Object.keys(zaloha.chyby).length ? ` Nestiahli sa: ${Object.keys(zaloha.chyby).join(", ")}.` : "");
   ukazPoslednuZalohu();
 }
