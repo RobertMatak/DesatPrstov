@@ -41,9 +41,15 @@ function vytvorTabulku(trieda, hlavicka, riadky) {
   }
   thead.appendChild(trh);
   const tbody = document.createElement("tbody");
-  for (const { bunky, trieda: triedaRiadku } of riadky) {
+  for (const { bunky, trieda: triedaRiadku, klik } of riadky) {
     const tr = document.createElement("tr");
     if (triedaRiadku) tr.className = triedaRiadku;
+    if (klik) {
+      // Klik na riadok otvorí TOP 5 (top5.js)
+      tr.classList.add("klikatelny");
+      tr.title = "Klikni a uvidíš TOP 5 v triede";
+      tr.addEventListener("click", klik);
+    }
     for (const obsah of bunky) {
       const td = document.createElement("td");
       td.append(obsah ?? "–");
@@ -83,6 +89,7 @@ function vykresliTentoRok(d) {
         rekord.moj ? "👑 tvoj rekord" : rekord.meno && l.body !== null ? formatujBody(Math.round((rekord.body - l.body) * 10) / 10) : "–",
       ],
       trieda: rekord.moj ? "moj" : "",
+      klik: () => ukazTop5("lekcia", l.lekcia), // top5.js
     });
   }
 
@@ -98,6 +105,7 @@ function vykresliTentoRok(d) {
         rekord && rekord.moj ? "👑 tvoj rekord" : rekord && d.test.rychlost !== null ? `${rekord.rychlost - d.test.rychlost} slov/min` : "–",
       ],
       trieda: (rekord && rekord.moj ? "moj " : "") + "test",
+      klik: () => ukazTop5("test"), // top5.js
     });
   }
 

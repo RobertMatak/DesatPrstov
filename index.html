@@ -160,7 +160,10 @@
 
         <!-- Rebríček lekcie: miesto v triede a v škole (riadi lekcie.js) -->
         <section id="rebricekLekcie" class="rebricek-lekcie skryty">
-          <h2>Rebríček lekcie</h2>
+          <div class="nadpis-s-tlacidlom">
+            <h2>Rebríček lekcie</h2>
+            <button id="top5Lekcie" class="druhotne male">🏆 TOP 5 v triede</button>
+          </div>
           <p id="popisRebricka" class="navod"></p>
           <div id="rebricekRekord" class="rebricek-rekord"></div>
           <div class="rebricek-tabulky">
@@ -177,6 +180,7 @@
         <div class="ovladanie-testu">
           <button id="zacatTest" class="skryty">Začať test</button>
           <button id="zvukTestu" class="druhotne" title="Zvuk na konci testu (gong po uplynutí minúty)">🔕 Zvuk na konci: vypnutý</button>
+          <button id="top5Testu" class="druhotne" title="Najlepší v triede zo všetkých testov tohto roka">🏆 TOP 5 v triede</button>
         </div>
         <section class="rebricek-lekcie">
           <div id="rekordTestu" class="rebricek-rekord"></div>
@@ -200,6 +204,7 @@
         <h1>Rekordy</h1>
         <p id="popisRekordov" class="navod"></p>
         <h2>Tento rok</h2>
+        <p class="navod">Klikni na lekciu alebo test a uvidíš 🏆 TOP 5 svojej triedy.</p>
         <div id="rekordyTentoRok"></div>
         <h2>🏆 Sieň slávy</h2>
         <p class="navod">Najlepší výkon všetkých čias v celej škole. 👑 = rekord držíš ty.</p>
@@ -251,6 +256,22 @@
     </main>
   </div>
 
+  <!-- ===== Okno TOP 5 v triede (riadi top5.js) ===== -->
+  <div id="oknoTop5" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="top5Nadpis">
+    <div class="okno-top5">
+      <div class="hlava-top5">
+        <div>
+          <h2 id="top5Nadpis">🏆 TOP 5</h2>
+          <div id="top5Podnadpis" class="podnadpis-top5"></div>
+        </div>
+        <button id="top5Zavriet" class="druhotne male">Zavrieť ✕</button>
+      </div>
+      <div id="top5Prepinac" class="prepinac-top5"></div>
+      <div id="top5Stupen" class="stupen-vitazov"></div>
+      <div id="top5Riadky" class="riadky-top5"></div>
+    </div>
+  </div>
+
   <!-- ===== Okno so zvieratkom: koniec testu, nová úroveň (riadi uroven-ziak.js) ===== -->
   <div id="okno" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="oknoNadpis">
     <div class="okno-koniec">
@@ -282,6 +303,7 @@
   <script src="uroven-ziak.js"></script>      <!-- úroveň na Domove, gratulácia, okno so zvieratkom -->
   <script src="avatary.js"></script>          <!-- avatary: katalóg a kreslené postavičky (aj pre učiteľa) -->
   <script src="avatar-ziak.js"></script>      <!-- avatar žiaka: menu, Domov, výber, nové avatary -->
+  <script src="top5.js"></script>             <!-- TOP 5 v triede: stupeň víťazov -->
   <script src="domov.js"></script>            <!-- domov s dlaždicami -->
   <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
 </body>
