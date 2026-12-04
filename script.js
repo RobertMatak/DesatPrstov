@@ -15,6 +15,7 @@ let zaciatok = null;   // čas prvého úhozu (null = ešte nezačal)
 let koniecCas = null;  // čas dopísania
 let hotovo = false;
 let mrtvyKlavesStlaceny = false; // stlačil už ´ alebo ˇ a čaká sa na písmeno?
+let chybaNaPozicii = false; // fáza 21: na aktuálnom písmene už bola chyba (ráta sa len prvá)
 
 
 // Začne písať aktuálny text od začiatku
@@ -27,6 +28,7 @@ function zacniCvicenie() {
   koniecCas = null;
   hotovo = false;
   mrtvyKlavesStlaceny = false;
+  chybaNaPozicii = false;
   zacniStatistikuKlavesov(); // chyby.js
 
   vysledokEl.classList.add("skryty");
@@ -67,10 +69,13 @@ function ukazDalsiKlaves() {
   // Pri znakoch ako ó či ď: po stlačení ´ alebo ˇ ukážeme už písmeno
   const krok = mrtvyKlavesStlaceny && kroky.length > 1 ? 1 : 0;
   zvyrazniKrok(kroky[krok]);
-  napovedaEl.textContent = popisKrokov(kroky);
+  napovedaEl.textContent = (chybaNaPozicii ? "✋ To nebolo správne. " : "") + popisKrokov(kroky);
 }
 
 // Spracuje jeden napísaný znak
+// Fáza 21: mimo testu sa písanie pri chybe zastaví – kurzor počká na správne
+// písmeno, takže sa text po vynechanom písmene neposunie. Ráta sa len prvá
+// chyba na písmene. V teste rýchlosti ide kurzor ďalej ako doteraz.
 function spracujZnak(znak) {
   if (hotovo) return;
   if (pozicia >= ZNAKY.length) return; // na konci textu sa čaká na opravu chýb
@@ -80,16 +85,34 @@ function spracujZnak(znak) {
   }
 
   const span = textEl.children[pozicia];
-  span.classList.remove("aktualny");
-  pocetUhozov++;
-  zapisUhoz(ZNAKY[pozicia], znak === ZNAKY[pozicia]); // chyby.js
+  const dobre = znak === ZNAKY[pozicia];
 
-  if (znak === ZNAKY[pozicia]) {
+  if (!dobre && !aktualnyTest) {
+    if (!chybaNaPozicii) {
+      chybaNaPozicii = true;
+      pocetUhozov++;
+      pocetChyb++;
+      zapisUhoz(ZNAKY[pozicia], false); // chyby.js
+    }
+    // Písmeno zablikne načerveno, kurzor ostáva na mieste
+    span.classList.remove("chyba-tu");
+    void span.offsetWidth; // reštart animácie aj pri ďalšej chybe
+    span.classList.add("chyba-tu");
+    return;
+  }
+
+  span.classList.remove("aktualny", "chyba-tu");
+  pocetUhozov++;
+  zapisUhoz(ZNAKY[pozicia], dobre); // chyby.js
+
+  if (dobre) {
     span.classList.add("spravne");
+    if (chybaNaPozicii) span.classList.add("opravene"); // tu bola chyba
   } else {
     span.classList.add("chybne");
     pocetChyb++;
   }
+  chybaNaPozicii = false;
 
   pozicia++;
   if (pozicia === ZNAKY.length) {
@@ -107,10 +130,11 @@ function spracujZnak(znak) {
 // Backspace: vráti sa o jeden znak späť
 function vratSpat() {
   if (hotovo || pozicia === 0) return;
-  if (pozicia < ZNAKY.length) textEl.children[pozicia].classList.remove("aktualny");
+  if (pozicia < ZNAKY.length) textEl.children[pozicia].classList.remove("aktualny", "chyba-tu");
   pozicia--;
+  chybaNaPozicii = false;
   const span = textEl.children[pozicia];
-  span.classList.remove("spravne", "chybne");
+  span.classList.remove("spravne", "chybne", "opravene");
   span.classList.add("aktualny");
   ukazDalsiKlaves();
   if (aktualnyTest) posunTextTestu(); // test.js
@@ -133,7 +157,12 @@ function koniec() {
   const rekordEl = document.getElementById("novyRekord");
   rekordEl.classList.add("skryty");
   document.getElementById("stavUlozenia").textContent = "";
-  if (typeof staty.rychlost === "number") {
+  // Fáza 21: test, v ktorom žiak nenapísal ani jedno slovo, sa neukladá
+  const prazdnyTest = aktualnyTest && staty.rychlost === 0;
+  if (prazdnyTest) {
+    document.getElementById("stavUlozenia").textContent = "Pokus sa neuložil – nenapísal si ani jedno slovo.";
+  }
+  if (typeof staty.rychlost === "number" && !prazdnyTest) {
     const predtym = zhrnutie(nacitajVysledky());
     if (predtym !== null && staty.rychlost > predtym.rekord) {
       rekordEl.classList.remove("skryty");
@@ -159,7 +188,7 @@ function koniec() {
     vykresliVysledky();
   }
   poDopisaniUryvku(staty.presnost); // kniznica.js: postup v kapitole alebo hviezdy v lekcii
-  if (typeof staty.rychlost === "number") skontrolujNovuUroven(); // uroven-ziak.js: gratulácia (po okne testu)
+  if (typeof staty.rychlost === "number" && !prazdnyTest) skontrolujNovuUroven(); // uroven-ziak.js: gratulácia (po okne testu)
 
   vysledokEl.classList.remove("skryty");
 }
@@ -174,8 +203,9 @@ function vypocitajStaty() {
   // (vrátane medzier), aby sa dali porovnať texty s krátkymi aj dlhými slovami.
   // Prvé 2 sekundy je rýchlosť nespoľahlivá, preto ju ešte neukazujeme.
   const rychlost = sekundy < 2 ? "–" : Math.round(spravne / 5 / (sekundy / 60));
+  // Fáza 21: bez jediného úderu nemôže byť presnosť 100 %
   const presnost = pocetUhozov === 0
-    ? 100
+    ? 0
     : Math.round(((pocetUhozov - pocetChyb) / pocetUhozov) * 100);
   return { sekundy, rychlost, presnost };
 }
@@ -189,7 +219,7 @@ function formatujCas(sekundy) {
 function aktualizujStaty() {
   const staty = vypocitajStaty();
   document.getElementById("zivaRychlost").textContent = staty.rychlost;
-  document.getElementById("zivaPresnost").textContent = staty.presnost;
+  document.getElementById("zivaPresnost").textContent = pocetUhozov === 0 ? "–" : staty.presnost;
   document.getElementById("zivaChyby").textContent = pocetChyb;
   // V teste ukazujeme, koľko času ostáva (test.js), inak koľko uplynulo
   document.getElementById("zivyCas").textContent = aktualnyTest

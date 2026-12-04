@@ -4,7 +4,7 @@
 // Návod a príklady: https://www.chartjs.org/docs/latest/
 
 const POCET_V_GRAFE = 30;   // koľko posledných pokusov ukázať
-const VYHLADENIE = 5;       // z koľkých pokusov počítať priemernú čiaru
+const VYHLADENIE = 10;      // z koľkých pokusov počítať priemernú čiaru (fáza 21: rovnako ako čísla nad grafom)
 const CIEL_PRESNOSTI = 95;  // čiara cieľa v grafe presnosti (%)
 
 let graf = null;              // tu si pamätáme vytvorený graf
@@ -46,7 +46,7 @@ const DRUHY_GRAFU = {
   },
 };
 
-// Kĺzavý priemer: pre každý bod priemer z neho a 4 predchádzajúcich
+// Kĺzavý priemer: pre každý bod priemer z neho a (okno − 1) predchádzajúcich
 function klzavyPriemer(cisla, okno) {
   return cisla.map((_, i) => {
     const kusok = cisla.slice(Math.max(0, i - okno + 1), i + 1);
@@ -70,7 +70,9 @@ function vykresliGraf(vsetky) {
   // Dáta pre graf
   const popisky = vysledky.map((_, i) => posun + i + 1);   // číslo pokusu
   const hodnoty = vysledky.map((v) => v[zobrazenie]);      // v["rychlost"] alebo v["presnost"]
-  const priemer = klzavyPriemer(hodnoty, VYHLADENIE);
+  // Priemer rátame zo všetkých pokusov (aj starších, ako sú v grafe), aby aj
+  // prvé body grafu mali celých 10 pokusov a posledný bod sedel s číslom nad grafom
+  const priemer = klzavyPriemer(vsetky.map((v) => v[zobrazenie]), VYHLADENIE).slice(posun);
   const ciara = druh.vodorovnaCiara(vsetky);
 
   // Starý graf zrušíme a nakreslíme nový (najjednoduchšie)

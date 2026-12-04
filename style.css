@@ -67,6 +67,24 @@ body.neaktivny .text {
   background: #d9443b;
 }
 
+/* Fáza 21: zlé písmeno mimo testu – kurzor čaká, písmeno zablikne a zatrasie sa */
+.znak.aktualny.chyba-tu {
+  position: relative;
+  color: white;
+  background: #d9443b;
+  animation: zatrasenie 0.3s ease-in-out;
+}
+@keyframes zatrasenie {
+  25% { left: -3px; }
+  75% { left: 3px; }
+}
+/* Písmeno, pri ktorom bola chyba (už opravené): oranžové podčiarknutie */
+.znak.spravne.opravene {
+  text-decoration: underline wavy #e08a1e;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 /* Políčko je na stránke, ale nie je vidieť */
 .skryty-vstup {
   position: absolute;
@@ -723,10 +741,28 @@ tr.rekord-riadok td {
 .dlazdica-lekcie .klavesy { font-size: 14px; font-weight: bold; color: #444; text-align: center; }
 .dlazdica-lekcie .stitok { font-size: 12px; color: #888; }
 
-/* Lekcie na tento rok sú výraznejšie, zamknuté vyblednuté */
-.dlazdica-lekcie.tento-rok { border-color: #c3e6b8; }
-.dlazdica-lekcie.tento-rok .stitok { color: #2a8a3e; font-weight: bold; }
-.dlazdica-lekcie.hotova { background: #f3faf1; }
+/* Fáza 21: lekcie na tento rok výrazne zelené, opakovanie bledšie, zamknuté vyblednuté */
+.dlazdica-lekcie.tento-rok {
+  background: #e6f5df;
+  border: 3px solid #4caf50;
+}
+.dlazdica-lekcie.tento-rok .stitok {
+  color: white;
+  background: #2a8a3e;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+.dlazdica-lekcie.tento-rok.hotova { background: #d4eec8; }
+.dlazdica-lekcie.opakovanie {
+  background: #f4f4f4;
+  border: 2px solid #e0e0e0;
+  box-shadow: none;
+}
+.dlazdica-lekcie.opakovanie .cislo,
+.dlazdica-lekcie.opakovanie .klavesy { color: #888; }
+.dlazdica-lekcie.opakovanie .stitok { color: #999; }
+.dlazdica-lekcie.opakovanie.hotova { background: #eef3ec; }
 .dlazdica-lekcie.zamknuta { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
 /* Päť hviezd: sivé v pozadí, zlaté navrchu orezané podľa počtu (aj polovička) */
@@ -1026,7 +1062,7 @@ tr.rekord-riadok td {
 }
 
 /* Slimák: pomaly sa plazí a nechá za sebou slizkú stopu */
-.pohyb-slimak { animation-duration: 10s !important; }
+.pohyb-slimak { animation-duration: 10s !important; animation-delay: -5s !important; } /* fáza 21: hneď v strede scény */
 .pohyb-slimak::after {
   content: "";
   position: absolute;
@@ -1041,7 +1077,7 @@ tr.rekord-riadok td {
 @keyframes natiahnutie { 50% { transform: scaleX(1.12); } }
 
 /* Korytnačka: pomaly sa kolíše */
-.pohyb-korytnacka { animation-duration: 8s !important; }
+.pohyb-korytnacka { animation-duration: 8s !important; animation-delay: -4s !important; }
 .telo-korytnacka { animation: kolisanie 0.9s ease-in-out infinite; }
 @keyframes kolisanie { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 

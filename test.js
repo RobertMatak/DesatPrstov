@@ -193,8 +193,12 @@ function poDopisaniTestu(presnost) {
   const cisloPresnosti = podlaId("vysledokPresnost");
   const rychlost = podlaId("vysledokRychlost").textContent;
 
-  const zapocitany = presnost >= MIN_PRESNOST_TESTU;
-  if (!zapocitany) {
+  const prazdny = Number(rychlost) === 0; // fáza 21: ani jedno slovo – pokus sa neukladá (script.js)
+  const zapocitany = !prazdny && presnost >= MIN_PRESNOST_TESTU;
+  if (prazdny) {
+    cisloPresnosti.classList.add("presnost-malo");
+    sprava.textContent = "Nenapísal si ani jedno slovo, tento pokus sa neuloží. Skús to znova!";
+  } else if (!zapocitany) {
     cisloPresnosti.classList.add("presnost-malo");
     sprava.textContent = `Presnosť ${presnost} % je pod ${MIN_PRESNOST_TESTU} %, tento pokus sa do rebríčka nezapočíta. ` +
       "Skús to znova, trochu pomalšie a presnejšie!";
@@ -209,19 +213,21 @@ function poDopisaniTestu(presnost) {
   podlaId("pozrietPoradie").classList.remove("skryty");
 
   if (casVyprsal) zahrajGong();
-  ukazKoniecTestu(rychlost, presnost, zapocitany);
+  ukazKoniecTestu(rychlost, presnost, zapocitany, prazdny);
 }
 
 // ===== Okno „Čas vypršal!“ so zvieratkom podľa rýchlosti v tomto teste =====
 // (okno je v uroven-ziak.js, zvieratká a vety v urovne.js)
-function ukazKoniecTestu(rychlost, presnost, zapocitany) {
+function ukazKoniecTestu(rychlost, presnost, zapocitany, prazdny) {
   const uroven = nastavenieUrovni.urovne[indexUrovne(Number(rychlost) || 0, nastavenieUrovni)];
   ukazOkno({
     nadpis: casVyprsal ? "⏱️ Čas vypršal!" : "🏁 Celý text je dopísaný!",
     zviera: uroven.zviera,
     veta: nahodnaVeta(uroven),
-    text: `Napísal si ${rychlost} slov za minútu s presnosťou ${presnost} %.` +
-      (zapocitany ? "" : ` Pokus sa nezapočíta, potrebuješ presnosť aspoň ${MIN_PRESNOST_TESTU} %.`),
+    text: prazdny
+      ? "Nenapísal si ani jedno slovo, tento pokus sa neuloží. Skús to znova!"
+      : `Napísal si ${rychlost} slov za minútu s presnosťou ${presnost} %.` +
+        (zapocitany ? "" : ` Pokus sa nezapočíta, potrebuješ presnosť aspoň ${MIN_PRESNOST_TESTU} %.`),
   });
 }
 

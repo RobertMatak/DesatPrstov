@@ -131,7 +131,7 @@ function dalsiText() {
 
   nastavHlavickuPisania(
     "Náhodné texty",
-    `Úryvky po približne ${slovNaUryvok} slovách. Klikni na text a začni písať, chybu opravíš klávesom Backspace.`,
+    `Úryvky po približne ${slovNaUryvok} slovách. Klikni na text a začni písať. Pri chybe písanie počká, kým nestlačíš správne písmeno.`,
     false
   ); // kniznica.js
   document.getElementById("zdrojTextu").textContent = zdrojovyText ? popisZdroja(zdrojovyText) : "";
