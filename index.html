@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desať Prstov – písanie všetkými desiatimi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Úvodná stránka: prihlásenie žiaka kódom (riadi ziak.js) ===== -->
+  <section id="prihlasenieZiaka" class="uvodna-stranka skryty">
+    <header class="uvod-hlavicka">
+      <h1>⌨️ Desať <span>Prstov</span></h1>
+      <p>Nauč sa písať všetkými desiatimi prstami – rýchlo a bez pozerania na klávesnicu.</p>
+    </header>
+
+    <div class="prihlasenie-ziaka">
+      <form id="prihlasenieForm">
+        <label for="kodZiaka">Zadaj svoj kód z kartičky</label>
+        <input id="kodZiaka" class="pole-kod" placeholder="ABCD-EFGH" maxlength="12"
+               autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button type="submit">Prihlásiť sa</button>
+      </form>
+      <p id="prihlasenieChyba" class="chyba-text"></p>
+      <p class="uvod-napoveda">Kód nájdeš na kartičke od učiteľa. Na veľkých písmenách ani pomlčke nezáleží.</p>
+    </div>
+
+    <!-- Zvieratká z úrovní prechádzajú po spodku stránky, každé svojou rýchlosťou -->
+    <div class="parada" aria-hidden="true">
+      <span style="animation-duration: 34s; animation-delay: -3s">🐌</span>
+      <span style="animation-duration: 26s; animation-delay: -14s">🐢</span>
+      <span style="animation-duration: 18s; animation-delay: -6s">🦔</span>
+      <span style="animation-duration: 13s; animation-delay: -9s">🐰</span>
+      <span style="animation-duration: 11s; animation-delay: -2s">🐿️</span>
+      <span style="animation-duration: 9s; animation-delay: -5s">🦊</span>
+      <span style="animation-duration: 8s; animation-delay: -1s">🦌</span>
+      <span style="animation-duration: 6.5s; animation-delay: -4s">🐎</span>
+      <span style="animation-duration: 4.5s; animation-delay: -2.5s">🐆</span>
+      <span class="letiaci" style="animation-duration: 5.5s; animation-delay: -3.5s">🦅</span>
+    </div>
+    <footer class="uvod-paticka">© 2026 Róbert Maták</footer>
+  </section>
+
+  <!-- ===== Aplikácia po prihlásení: menu vľavo, obrazovky vpravo ===== -->
+  <div id="aplikacia" class="aplikacia skryty">
+
+    <!-- Ľavé menu (riadi kniznica.js) -->
+    <aside class="menu">
+      <div class="menu-logo">Desať Prstov</div>
+      <nav class="menu-polozky">
+        <button data-menu="domov" class="aktivny">🏠 Domov</button>
+        <button data-menu="lekcie">⌨️ Lekcie</button>
+        <button data-menu="test">⏱️ Test rýchlosti</button>
+        <button data-menu="nahodne">✏️ Náhodné texty</button>
+        <button data-menu="pribehy">📚 Príbehy</button>
+        <button data-menu="rekordy">🏆 Rekordy</button>
+        <button data-menu="vysledky">📈 Moje výsledky</button>
+      </nav>
+      <div class="menu-ziak">
+        <button id="avatarMenu" class="avatar-tlacidlo" title="Môj avatar"></button>
+        <strong id="menoZiaka"></strong>
+        <span id="triedaZiaka"></span>
+        <span id="urovenZiaka" class="uroven-menu" title="Tvoja úroveň (podrobnosti na Domove)"></span>
+        <button id="odhlasitZiaka" class="druhotne">Odhlásiť</button>
+      </div>
+    </aside>
+
+    <main class="obsah">
+
+      <!-- ===== Obrazovka: domov s dlaždicami (riadi domov.js) ===== -->
+      <section id="obrazovka-domov" class="skryty">
+        <div class="pozdrav-riadok">
+          <button id="avatarDomov" class="avatar-tlacidlo" title="Zmeniť avatar"></button>
+          <div>
+            <h1 id="pozdrav">Ahoj!</h1>
+            <button id="zmenitAvatar" class="druhotne male">🎭 Vyber si avatar</button>
+          </div>
+        </div>
+        <div id="urovenKarta" class="uroven-karta"></div>
+        <p class="navod">Vyber si, čo chceš dnes písať. Všetko nájdeš aj v menu vľavo.</p>
+        <div id="dlazdiceDomov" class="dlazdice-domov"></div>
+      </section>
+
+      <!-- ===== Obrazovka: písanie (náhodné texty aj kapitoly kníh) ===== -->
+      <section id="obrazovka-pisanie">
+        <div class="hlavicka-pisania">
+          <button id="spatNaKapitoly" class="druhotne skryty">← Späť na knihu</button>
+          <div>
+            <h1 id="nadpisPisania">Náhodné texty</h1>
+            <p id="podnadpisPisania" class="navod"></p>
+          </div>
+        </div>
+
+        <!-- Živé štatistiky počas písania -->
+        <div class="staty">
+          <span class="stat-rychlost">Rýchlosť: <strong id="zivaRychlost">–</strong> slov/min</span>
+          <span class="stat-presnost">Presnosť: <strong id="zivaPresnost">100</strong> %<span id="cielPresnosti"></span></span>
+          <span>Chyby: <strong id="zivaChyby">0</strong></span>
+          <span>Čas: <strong id="zivyCas">0:00</strong></span>
+        </div>
+
+        <!-- Sem JavaScript vloží text na prepisovanie, každé písmeno zvlášť -->
+        <div id="text" class="text"></div>
+        <!-- Autor a zdroj textu (vypĺňa pribehy.js / kniznica.js) -->
+        <p id="zdrojTextu" class="zdroj-textu"></p>
+
+        <!-- Skryté políčko, ktoré v skutočnosti prijíma písanie z klávesnice -->
+        <input id="vstup" class="skryty-vstup" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false">
+
+        <!-- Výsledok, zobrazí sa až po dopísaní textu -->
+        <div id="vysledok" class="vysledok skryty">
+          <h2>Hotovo! <span id="novyRekord" class="odznak skryty">Nový osobný rekord!</span></h2>
+          <div class="vysledok-cisla">
+            <div><strong id="vysledokRychlost"></strong><span>slov za minútu</span></div>
+            <div><strong id="vysledokPresnost"></strong><span>% presnosť</span></div>
+            <div><strong id="vysledokChyby"></strong><span>chýb</span></div>
+            <div><strong id="vysledokCas"></strong><span>čas</span></div>
+          </div>
+          <p id="spravaKapitoly" class="sprava-pribehu"></p>
+          <button id="dalsi">Ďalší text (Enter)</button>
+          <button id="zopakovat" class="druhotne">Zopakovať tento text</button>
+          <button id="pozrietPoradie" class="druhotne skryty">Pozrieť poradie</button>
+          <p id="stavUlozenia" class="stav-ulozenia"></p>
+        </div>
+
+        <!-- Nápoveda: ktorý kláves stlačiť a ktorým prstom -->
+        <p id="napoveda" class="napoveda"></p>
+
+        <!-- Klávesnica na obrazovke, vykreslí ju klavesnica.js -->
+        <div id="klavesnica" class="klavesnica"></div>
+
+        <div class="legenda">
+          <span class="prst-m">malíček</span>
+          <span class="prst-p">prstenník</span>
+          <span class="prst-s">prostredník</span>
+          <span class="prst-u">ukazovák</span>
+          <span class="prst-a">palec</span>
+        </div>
+      </section>
+
+      <!-- ===== Obrazovka: knižnica (riadi kniznica.js) ===== -->
+      <section id="obrazovka-kniznica" class="skryty">
+        <h1>Príbehy</h1>
+        <p class="navod">Vyber si knihu a píš ju kapitolu po kapitole. Každý dopísaný úryvok sa hneď uloží,
+          takže keď knihu nabudúce otvoríš, pokračuješ presne tam, kde si skončil.</p>
+        <div id="policaKnih" class="polica-knih"></div>
+        <p id="ziadneKnihy" class="navod skryty">Zatiaľ tu nie sú žiadne knihy. Keď ich učiteľ pridá, objavia sa tu.</p>
+      </section>
+
+      <!-- ===== Obrazovka: jedna kniha a jej kapitoly ===== -->
+      <section id="obrazovka-kniha" class="skryty">
+        <button id="spatNaKnihy" class="druhotne">← Všetky knihy</button>
+        <div class="hlavicka-knihy">
+          <div id="obalkaKnihy" class="obalka velka"></div>
+          <div>
+            <h1 id="nazovKnihy"></h1>
+            <p id="autorKnihy" class="navod"></p>
+            <div class="pruh velky"><div id="pruhKnihy"></div></div>
+            <p id="postupKnihy" class="navod"></p>
+          </div>
+        </div>
+        <p id="chybaKapitoly" class="chyba-text"></p>
+        <ol id="zoznamKapitol" class="zoznam-kapitol"></ol>
+      </section>
+
+      <!-- ===== Obrazovka: mapa lekcií (riadi lekcie.js) ===== -->
+      <section id="obrazovka-lekcie" class="skryty">
+        <h1>Lekcie</h1>
+        <p id="popisLekcii" class="navod"></p>
+        <div id="mapaLekcii" class="mapa-lekcii"></div>
+      </section>
+
+      <!-- ===== Obrazovka: jedna lekcia a jej cvičenia ===== -->
+      <section id="obrazovka-lekcia" class="skryty">
+        <button id="spatNaLekcie" class="druhotne">← Všetky lekcie</button>
+        <h1 id="nadpisLekcie"></h1>
+        <div id="hviezdyLekcie" class="hviezdy-lekcie"></div>
+        <p id="tipLekcie" class="tip-lekcie"></p>
+        <div id="klavesnicaLekcie" class="klavesnica mala"></div>
+        <ol id="zoznamCviceni" class="zoznam-kapitol"></ol>
+
+        <!-- Rebríček lekcie: miesto v triede a v škole (riadi lekcie.js) -->
+        <section id="rebricekLekcie" class="rebricek-lekcie skryty">
+          <div class="nadpis-s-tlacidlom">
+            <h2>Rebríček lekcie</h2>
+            <button id="top5Lekcie" class="druhotne male">🏆 TOP 5 v triede</button>
+          </div>
+          <p id="popisRebricka" class="navod"></p>
+          <div id="rebricekRekord" class="rebricek-rekord"></div>
+          <div class="rebricek-tabulky">
+            <div id="rebricekTrieda"></div>
+            <div id="rebricekSkola"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== Obrazovka: test rýchlosti (riadi test.js) ===== -->
+      <section id="obrazovka-test" class="skryty">
+        <h1 id="nadpisTestu">Test rýchlosti</h1>
+        <p id="popisTestu" class="navod"></p>
+        <div class="ovladanie-testu">
+          <button id="zacatTest" class="skryty">Začať test</button>
+          <button id="zvukTestu" class="druhotne" title="Zvuk na konci testu (gong po uplynutí minúty)">🔕 Zvuk na konci: vypnutý</button>
+          <button id="top5Testu" class="druhotne" title="Najlepší v triede zo všetkých testov tohto roka">🏆 TOP 5 v triede</button>
+        </div>
+        <section class="rebricek-lekcie">
+          <div id="rekordTestu" class="rebricek-rekord"></div>
+          <div class="rebricek-tabulky">
+            <div id="rebricekTestuTrieda" class="navod"></div>
+            <div id="rebricekTestuSkola"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== Obrazovka: rekordy (riadi rekordy.js) ===== -->
+      <!-- ===== Obrazovka: výber avatara (riadi avatar-ziak.js) ===== -->
+      <section id="obrazovka-avatar" class="skryty">
+        <button id="spatZAvatara" class="druhotne">← Domov</button>
+        <h1>Môj avatar</h1>
+        <p id="popisAvatara" class="navod"></p>
+        <div id="vyberAvatara"></div>
+      </section>
+
+      <section id="obrazovka-rekordy" class="skryty">
+        <h1>Rekordy</h1>
+        <p id="popisRekordov" class="navod"></p>
+        <h2>Tento rok</h2>
+        <p class="navod">Klikni na lekciu alebo test a uvidíš 🏆 TOP 5 svojej triedy.</p>
+        <div id="rekordyTentoRok"></div>
+        <h2>🏆 Sieň slávy</h2>
+        <p class="navod">Najlepší výkon všetkých čias v celej škole. 👑 = rekord držíš ty.</p>
+        <div id="sienSlavy" class="posuvne"></div>
+        <h2>Moje osobné rekordy</h2>
+        <div id="osobneRekordy" class="vysledok-cisla osobne-rekordy"></div>
+      </section>
+
+      <!-- ===== Obrazovka: moje výsledky (vykreslí ich vysledky.js) ===== -->
+      <section id="obrazovka-vysledky" class="skryty">
+        <section class="moje-vysledky">
+          <h2>Moje výsledky</h2>
+          <p id="ziadneVysledky" class="navod">Zatiaľ tu nič nie je. Dopíš prvý text a výsledok sa uloží sem.</p>
+
+          <div id="prehlad" class="vysledok-cisla skryty">
+            <div><strong id="rekord"></strong><span>osobný rekord (slov/min)</span></div>
+            <div><strong id="priemer"></strong><span>priemerná rýchlosť (posledných 10)</span></div>
+            <div><strong id="priemernaPresnost"></strong><span>% priemerná presnosť (posledných 10)</span></div>
+            <div><strong id="pocet"></strong><span>dopísaných textov spolu</span></div>
+          </div>
+
+          <!-- Graf rýchlosti alebo presnosti, nakreslí ho graf.js -->
+          <div id="grafKontajner" class="skryty">
+            <div class="prepinac">
+              <button data-zobrazenie="rychlost" class="aktivny">Rýchlosť</button>
+              <button data-zobrazenie="presnost">Presnosť</button>
+            </div>
+            <div class="graf">
+              <canvas id="graf"></canvas>
+            </div>
+          </div>
+
+          <!-- Mapa chýb na klávesnici, vykreslí ju chyby.js -->
+          <div id="chybyKontajner" class="skryty">
+            <h3>Problémové klávesy</h3>
+            <p class="navod">Čím červenejší kláves, tým častejšie sa na ňom mýliš. Prejdi myšou nad kláves pre podrobnosti.</p>
+            <div id="mapaChyb" class="klavesnica mala"></div>
+            <p id="problemoveZnaky" class="problemove"></p>
+          </div>
+
+          <table id="tabulka" class="skryty">
+            <thead>
+              <tr><th>Kedy</th><th>Text</th><th>Slov/min</th><th>Presnosť</th><th>Chyby</th><th>Čas</th></tr>
+            </thead>
+            <tbody id="riadky"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Okno TOP 5 v triede (riadi top5.js) ===== -->
+  <div id="oknoTop5" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="top5Nadpis">
+    <div class="okno-top5">
+      <div class="hlava-top5">
+        <div>
+          <h2 id="top5Nadpis">🏆 TOP 5</h2>
+          <div id="top5Podnadpis" class="podnadpis-top5"></div>
+        </div>
+        <button id="top5Zavriet" class="druhotne male">Zavrieť ✕</button>
+      </div>
+      <div id="top5Prepinac" class="prepinac-top5"></div>
+      <div id="top5Stupen" class="stupen-vitazov"></div>
+      <div id="top5Riadky" class="riadky-top5"></div>
+    </div>
+  </div>
+
+  <!-- ===== Okno so zvieratkom: koniec testu, nová úroveň (riadi uroven-ziak.js) ===== -->
+  <div id="okno" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="oknoNadpis">
+    <div class="okno-koniec">
+      <h2 id="oknoNadpis"></h2>
+      <div id="oknoScena"></div>
+      <p id="oknoVeta" class="okno-veta"></p>
+      <p id="oknoText"></p>
+      <button id="oknoOk">OK</button>
+    </div>
+  </div>
+
+  <!-- Poradie je dôležité: script.js používa veci z ostatných súborov -->
+  <script src="chart.umd.min.js"></script> <!-- knižnica na grafy (Chart.js) -->
+  <script src="supabase.js"></script>        <!-- knižnica na databázu (Supabase) -->
+  <script src="supabase-nastavenia.js"></script>
+  <script src="texty.js"></script>
+  <script src="klavesnica.js"></script>
+  <script src="vysledky.js"></script>
+  <script src="graf.js"></script>
+  <script src="chyby.js"></script>
+  <script src="script.js"></script>
+  <script src="pribehy.js"></script>          <!-- úryvky a náhodné texty -->
+  <script src="kniznica.js"></script>         <!-- menu, knižnica, kapitoly -->
+  <script src="lekcie-obsah.js"></script>     <!-- 18 lekcií: klávesy, slová, vety, hviezdy -->
+  <script src="lekcie.js"></script>           <!-- mapa lekcií a cvičenia -->
+  <script src="test.js"></script>             <!-- test rýchlosti -->
+  <script src="rekordy.js"></script>          <!-- moje rekordy a sieň slávy -->
+  <script src="urovne.js"></script>           <!-- úrovne a zvieratká: výpočet (aj pre učiteľa) -->
+  <script src="uroven-ziak.js"></script>      <!-- úroveň na Domove, gratulácia, okno so zvieratkom -->
+  <script src="avatary.js"></script>          <!-- avatary: katalóg a kreslené postavičky (aj pre učiteľa) -->
+  <script src="avatar-ziak.js"></script>      <!-- avatar žiaka: menu, Domov, výber, nové avatary -->
+  <script src="top5.js"></script>             <!-- TOP 5 v triede: stupeň víťazov -->
+  <script src="domov.js"></script>            <!-- domov s dlaždicami -->
+  <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
+</body>
+</html>

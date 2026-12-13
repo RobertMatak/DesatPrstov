@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex"> <!-- vyhľadávače túto stránku nemajú zobrazovať -->
+  <title>Desať Prstov – pre učiteľa</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ===== Prihlásenie ===== -->
+  <section id="prihlasenie" class="karta prihlasenie skryty">
+    <h1>Desať Prstov</h1>
+    <p class="sivy">Prihlásenie pre učiteľa</p>
+    <form id="prihlasenieForm">
+      <label>E-mail
+        <input type="email" id="email" autocomplete="username" required>
+      </label>
+      <label>Heslo
+        <input type="password" id="heslo" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Prihlásiť sa</button>
+      <p id="prihlasenieChyba" class="chyba"></p>
+    </form>
+  </section>
+
+  <!-- ===== Druhý krok prihlásenia: kód z mobilu (riadi zabezpecenie-admin.js, fáza 22) ===== -->
+  <section id="overenie" class="karta prihlasenie skryty">
+    <h1>🔐 Overenie</h1>
+    <p class="sivy">Otvor v mobile aplikáciu na overovanie (napr. Google alebo Microsoft Authenticator)
+      a zadaj 6-miestny kód pre Desať Prstov.</p>
+    <form id="overenieForm">
+      <label>Kód z mobilu
+        <input id="kodOverenia" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+      </label>
+      <button type="submit">Overiť</button>
+      <p id="overenieChyba" class="chyba"></p>
+    </form>
+    <button id="overenieZrusit" class="druhotne">Zrušiť a odhlásiť</button>
+  </section>
+
+  <!-- ===== Hlavná časť (po prihlásení) ===== -->
+  <div id="aplikacia" class="skryty">
+    <header class="hlavicka">
+      <h1>Desať Prstov <span class="sivy">– pre učiteľa</span></h1>
+      <div>
+        <span id="kto" class="sivy"></span>
+        <button id="odhlasit" class="druhotne">Odhlásiť</button>
+      </div>
+    </header>
+
+    <p id="hlaska" class="hlaska skryty"></p>
+
+    <!-- ===== Hlavné časti stránky ===== -->
+    <nav class="hlavne-zalozky">
+      <div class="prepinac">
+        <button data-sekcia="triedy" class="aktivny">Triedy<span id="cakajuceSpolu" class="odznak-cakajuce skryty" title="Podozrivé výsledky čakajú na tvoje potvrdenie"></span></button>
+        <button data-sekcia="texty">Náhodné texty</button>
+        <button data-sekcia="knihy">Knihy</button>
+        <button data-sekcia="rebricky">🏆 Rebríčky</button>
+      </div>
+      <div class="prepinac">
+        <button data-sekcia="nastavenia">⚙️ Nastavenia</button>
+      </div>
+    </nav>
+
+    <!-- ===== Časť Triedy ===== -->
+    <main id="sekcia-triedy" class="rozlozenie">
+      <!-- Ľavý stĺpec: zoznam tried -->
+      <div class="lavy-stlpec">
+        <section class="karta">
+          <h2>Triedy</h2>
+          <ul id="zoznamTried" class="zoznam-tried"></ul>
+          <p id="ziadneTriedy" class="sivy skryty">Zatiaľ nemáš žiadnu triedu.</p>
+          <form id="novaTriedaForm" class="riadok">
+            <select id="novyRocnik" required>
+              <option value="" disabled selected>Ročník</option>
+            <option value="1">1.</option>
+            <option value="2">2.</option>
+            <option value="3">3.</option>
+            <option value="4">4.</option>
+            <option value="5">5.</option>
+            <option value="6">6.</option>
+            <option value="7">7.</option>
+            <option value="8">8.</option>
+            <option value="9">9.</option>
+            </select>
+            <input id="novePismeno" placeholder="A" title="Písmeno triedy" maxlength="3" required>
+            <button type="submit">Pridať</button>
+          </form>
+          <button id="importZiakov" class="druhotne import-tlacidlo">📥 Import žiakov z EduPage</button>
+        </section>
+      </div>
+
+      <!-- Pravý stĺpec: vybraná trieda -->
+      <section class="karta">
+        <p id="vyberTriedu" class="sivy">Vyber triedu vľavo alebo vytvor novú.</p>
+
+        <div id="detailTriedy" class="skryty">
+          <div class="nadpis-triedy">
+            <h2 id="nazovTriedy"></h2>
+            <div>
+              <button id="tlacitKarticky">Vytlačiť kartičky</button>
+              <button id="premenovatTriedu" class="druhotne">Zmeniť ročník/písmeno</button>
+              <button id="zmazatTriedu" class="nebezpecne">Zmazať triedu</button>
+            </div>
+          </div>
+
+          <!-- Záložky triedy: Výsledky / Žiaci a kódy -->
+          <div class="prepinac zalozky">
+            <button data-zalozka="vysledky" class="aktivny">Výsledky<span id="cakajuceTriedy" class="odznak-cakajuce skryty" title="Podozrivé výsledky čakajú na tvoje potvrdenie"></span></button>
+            <button data-zalozka="spravaZiakov">Žiaci a kódy</button>
+          </div>
+          <span id="nazivo" class="nazivo skryty" title="Nové výsledky žiakov sa zobrazia samy, bez obnovenia stránky">🟢 naživo</span>
+
+          <!-- ===== Záložka Výsledky (riadi vysledky-admin.js) ===== -->
+          <div id="zalozka-vysledky">
+            <p class="sivy">Priemery sú z posledných 10 textov. Kliknutím na nadpis stĺpca zoradíš, kliknutím na žiaka zobrazíš jeho detail.</p>
+            <table class="prehlad-triedy">
+              <thead>
+                <tr>
+                  <th data-stlpec="meno">Meno</th>
+                  <th data-stlpec="pocet">Textov</th>
+                  <th data-stlpec="priemer">Slov/min</th>
+                  <th data-stlpec="presnost">Presnosť</th>
+                  <th data-stlpec="lekcie" title="Koľko lekcií na tento rok má žiak splnených; ⚠ = niekde sa zasekol">Lekcie</th>
+                  <th data-stlpec="knihy" title="Koľko % kníh má žiak dopísaných; ⚠ = niekde sa zasekol">Knihy</th>
+                  <th data-stlpec="rekord">Rekord</th>
+                  <th data-stlpec="uroven" title="Úroveň žiaka (priemer najlepších textov a testov, nastavíš v ⚙️ Nastaveniach)">Úroveň</th>
+                  <th data-stlpec="naposledy">Naposledy</th>
+                </tr>
+              </thead>
+              <tbody id="prehladTriedy"></tbody>
+            </table>
+
+            <!-- Analýza: celá trieda alebo vybraný žiak -->
+            <div class="analyza">
+              <div class="nadpis-triedy">
+                <h3 id="nadpisAnalyzy"></h3>
+                <button id="celaTrieda" class="druhotne skryty">← Celá trieda</button>
+              </div>
+
+              <!-- Graf (len pre žiaka), nakreslí ho graf.js -->
+              <div id="grafKontajner" class="skryty">
+                <div class="prepinac">
+                  <button data-zobrazenie="rychlost" class="aktivny">Rýchlosť</button>
+                  <button data-zobrazenie="presnost">Presnosť</button>
+                </div>
+                <div class="graf"><canvas id="graf"></canvas></div>
+              </div>
+
+              <!-- Súhrn podľa druhu písania (len pre žiaka) -->
+              <div id="suhrnDruhovKontajner" class="skryty">
+                <h4>Podľa druhu písania</h4>
+                <table class="suhrn-druhov">
+                  <thead>
+                    <tr><th>Druh</th><th>Pokusov</th><th>Slov/min</th><th>Presnosť</th><th>Úspešných</th></tr>
+                  </thead>
+                  <tbody id="suhrnDruhov"></tbody>
+                </table>
+              </div>
+
+              <!-- Postup v lekciách (žiak aj celá trieda, riadi lekcie-admin.js) -->
+              <div id="postupVLekciachKontajner" class="skryty">
+                <h4>Lekcie</h4>
+                <p id="popisPostupuLekcii" class="sivy"></p>
+                <div id="postupVLekciach" class="posuvne"></div>
+              </div>
+
+              <!-- Postup v knihách (žiak aj celá trieda) -->
+              <div id="postupVKnihachKontajner" class="skryty">
+                <h4>Postup v knihách</h4>
+                <p id="popisPostupuKnih" class="sivy"></p>
+                <div id="postupVKnihach"></div>
+              </div>
+
+              <!-- Mapa chýb, vykreslí ju chyby.js -->
+              <div id="chybyKontajner" class="skryty">
+                <h4>Problémové klávesy</h4>
+                <p id="popisMapy" class="sivy"></p>
+                <div id="mapaChyb" class="klavesnica mala"></div>
+                <p id="problemoveZnaky" class="problemove"></p>
+              </div>
+              <p id="ziadneData" class="sivy skryty">Zatiaľ žiadne výsledky.</p>
+
+              <!-- Zoznam výsledkov žiaka s mazaním -->
+              <div id="vysledkyZiakaKontajner" class="skryty">
+                <div class="nadpis-triedy">
+                  <h4>Všetky výsledky</h4>
+                  <button id="zmazatVsetkyVysledky" class="nebezpecne male">Zmazať všetky výsledky žiaka</button>
+                </div>
+                <p class="sivy legenda-kontroly">
+                  <span class="odznak-stav podozrivy">⚠️ podozrivý</span> nezapočíta sa do rebríčkov, kým ho nepotvrdíš ·
+                  <span class="odznak-stav odmietnuty">odmietnutý</span> nemožné čísla, žiak ho nevidí a nikam sa neráta
+                </p>
+                <table>
+                  <thead>
+                    <tr><th>Kedy</th><th>Druh</th><th>Text</th><th>Slov/min</th><th>Presnosť</th><th>Chyby</th><th>Čas</th><th></th></tr>
+                  </thead>
+                  <tbody id="vysledkyZiakaRiadky"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Záložka Žiaci a kódy ===== -->
+          <div id="zalozka-spravaZiakov" class="skryty">
+            <table>
+              <thead>
+                <tr><th>Meno</th><th>Kód</th><th>Stav</th><th></th></tr>
+              </thead>
+              <tbody id="zoznamZiakov"></tbody>
+            </table>
+
+            <h3>Pridať žiakov</h3>
+            <p class="sivy">Každého žiaka napíš na nový riadok: krstné meno a začiatočné písmeno priezviska (napr. Janko M.). Kódy sa vytvoria samy.</p>
+            <form id="noviZiaciForm">
+              <textarea id="noviZiaci" rows="5" placeholder="Janko M.&#10;Zuzka K.&#10;Peter H."></textarea>
+              <button type="submit">Pridať žiakov</button>
+            </form>
+          </div>
+
+          <p id="ziadniZiaci" class="sivy skryty">V triede zatiaľ nie sú žiaci. Pridáš ich v záložke Žiaci a kódy.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Časť Náhodné texty (riadi texty-admin.js) ===== -->
+    <main id="sekcia-texty" class="jeden-stlpec skryty">
+      <section class="karta">
+        <div class="nadpis-triedy">
+          <h2>Náhodné texty <span id="pocetTextov" class="sivy"></span></h2>
+          <button id="novyTextTlacidlo">+ Nový text</button>
+        </div>
+        <p class="sivy">Z týchto textov a z 10 vstavaných dostávajú žiaci v časti <b>Náhodné texty</b> náhodné úryvky. Každý text vidia všetky tvoje triedy ročníkov, pre ktoré je určený.</p>
+
+        <!-- Formulár: nový text alebo úprava existujúceho (na začiatku skrytý) -->
+        <div id="formularTextu" class="formular skryty">
+          <h3 id="nadpisFormularaTextu">Nový text</h3>
+          <div class="zdroj-polia">
+            <input id="autorTextu" placeholder="Autor (napr. Pavol Dobšinský)" maxlength="100">
+            <input id="zdrojTextu" placeholder="Zdroj: kniha, vydanie alebo webová adresa" maxlength="300">
+          </div>
+          <textarea id="novyText" rows="8" placeholder="Sem vlož alebo napíš text (20 až 20 000 znakov)…"></textarea>
+          <!-- Pre ktoré ročníky je text -->
+          <div class="vyber-rocnikov">
+            <span id="popisVyberuRocnikov" class="sivy">Pre ročníky:</span>
+            <div class="rocniky-zaskrtnutie">
+              <label><input type="checkbox" name="rocnikText" value="1"> 1.</label>
+              <label><input type="checkbox" name="rocnikText" value="2"> 2.</label>
+              <label><input type="checkbox" name="rocnikText" value="3"> 3.</label>
+              <label><input type="checkbox" name="rocnikText" value="4"> 4.</label>
+              <label><input type="checkbox" name="rocnikText" value="5"> 5.</label>
+              <label><input type="checkbox" name="rocnikText" value="6"> 6.</label>
+              <label><input type="checkbox" name="rocnikText" value="7"> 7.</label>
+              <label><input type="checkbox" name="rocnikText" value="8"> 8.</label>
+              <label><input type="checkbox" name="rocnikText" value="9"> 9.</label>
+            </div>
+            <div class="rychle-rocniky">
+              <button type="button" class="druhotne male" data-rocniky="1,2,3,4">1.–4.</button>
+              <button type="button" class="druhotne male" data-rocniky="5,6,7,8,9">5.–9.</button>
+              <button type="button" class="druhotne male" data-rocniky="1,2,3,4,5,6,7,8,9">všetky</button>
+              <button type="button" class="druhotne male" data-rocniky="">žiadny</button>
+            </div>
+          </div>
+          <button id="pridatText">Pridať text</button>
+          <button id="zrusitUpravuTextu" class="druhotne">Zrušiť</button>
+          <span id="chybaRocnika" class="upozornenie">Zaškrtni aspoň jeden ročník.</span>
+        </div>
+
+        <!-- Filter podľa ročníkov: Všetky | 1. | 2. | … -->
+        <div id="filterRocnikov" class="prepinac filter-rocnikov"></div>
+        <p id="popisFiltra" class="sivy"></p>
+        <ul id="zoznamTextov" class="zoznam-textov"></ul>
+        <p id="ziadneTexty" class="sivy skryty"></p>
+      </section>
+    </main>
+
+    <!-- ===== Časť Rebríčky (riadi rebricky-admin.js) ===== -->
+    <main id="sekcia-rebricky" class="jeden-stlpec skryty">
+      <section class="karta">
+        <div class="nadpis-triedy">
+          <h2>Rebríčky</h2>
+          <button id="tlacitRebricek">🖨 Vytlačiť</button>
+        </div>
+        <!-- Čo: lekcie alebo test rýchlosti; ako: aktuálny rebríček alebo sieň slávy -->
+        <div class="volby-rebricka">
+          <div class="prepinac" id="druhRebricka">
+            <button data-druh="lekcie" class="aktivny">⌨️ Lekcie</button>
+            <button data-druh="test">⏱️ Test rýchlosti</button>
+          </div>
+          <div class="prepinac" id="rezimRebricka">
+            <button data-rezim="rok" class="aktivny">Aktuálny rebríček</button>
+            <button data-rezim="slava">🏆 Sieň slávy</button>
+            <button data-rezim="nastenka">🖼️ Nástenka</button>
+          </div>
+        </div>
+        <p id="popisRebricka" class="sivy"></p>
+        <div class="volby-rebricka">
+          <label id="lekciaRebrickaObal">Lekcia <select id="lekciaRebricka"></select></label>
+          <label id="testRebrickaObal">Test <select id="testRebricka"></select></label>
+          <label id="rozsahRebrickaObal">Kto <select id="rozsahRebricka"></select></label>
+          <label>Zobraziť
+            <select id="pocetRebricka">
+              <option value="0">všetkých</option>
+              <option value="10">prvých 10</option>
+              <option value="3">prvých 3</option>
+            </select>
+          </label>
+        </div>
+        <!-- Stĺpce tabuľky sa menia podľa toho, čo je vybrané (rebricky-admin.js) -->
+        <table id="tabulkaRebricka" class="rebricek-ucitel">
+          <thead id="hlavickaRebricka"></thead>
+          <tbody id="rebricekRiadky"></tbody>
+        </table>
+        <p id="ziadnyRebricek" class="sivy skryty"></p>
+
+        <!-- Nástenka siene slávy: náhľad a tlač (riadi nastenka-admin.js) -->
+        <div id="nastenkaObal" class="skryty">
+          <div class="volby-rebricka">
+            <label>Formát
+              <select id="formatNastenky">
+                <option value="A4">A4 na šírku (3 listy: škola, 1. stupeň, 2. stupeň)</option>
+                <option value="A3">A3 na výšku (2 listy: stupne, škola s titulom)</option>
+                <option value="A2">A2 na šírku (všetko na 1 plagáte)</option>
+              </select>
+            </label>
+            <button id="tlacitNastenku">🖨 Vytlačiť nástenku</button>
+            <button id="tlacitPrelepky" class="druhotne">✂️ Vytlačiť prelepky (0)</button>
+          </div>
+          <p id="stavNastenky" class="sivy"></p>
+          <div id="nahladNastenky" class="nahlad-nastenky"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Časť Nastavenia (riadi dlzky-admin.js) ===== -->
+    <main id="sekcia-nastavenia" class="rozlozenie rozlozenie-nastaveni skryty">
+      <!-- Ľavé menu nastavení (riadi admin.js) -->
+      <nav class="karta menu-nastaveni">
+        <h2>⚙️ Nastavenia</h2>
+        <ul class="zoznam-tried">
+          <li data-nastavenie="rocniky"><span>📏 Ročníky</span><span class="sivy">dĺžky, presnosť, lekcie</span></li>
+          <li data-nastavenie="test"><span>⏱️ Test rýchlosti</span><span class="sivy">text a obdobie</span></li>
+          <li data-nastavenie="urovne"><span>🐾 Úrovne a zvieratká</span><span class="sivy">hranice a vety</span></li>
+          <li data-nastavenie="zaloha"><span>💾 Záloha</span><span id="menuZalohaPopis" class="sivy">všetky dáta do súboru</span></li>
+          <li data-nastavenie="zabezpecenie"><span>🔐 Zabezpečenie</span><span id="menuZabezpeceniePopis" class="sivy">overenie kódom z mobilu</span></li>
+        </ul>
+      </nav>
+
+      <div class="obsah-nastaveni">
+      <section id="nastavenie-rocniky" class="karta">
+        <h2>Nastavenia ročníkov</h2>
+        <p class="sivy">Platia pre všetky tvoje triedy daného ročníka. Žiaci ich dostanú pri ďalšom prihlásení alebo obnovení stránky.</p>
+        <label class="sivy rok-priemerov">Priemery žiakov za školský rok <select id="rokPriemerov"></select></label>
+        <div id="dlzkyRocnikov" class="dlzky-mriezka"></div>
+        <button id="ulozitDlzky">Uložiť nastavenia</button>
+      </section>
+
+      <!-- Test rýchlosti (riadi testy-admin.js) -->
+      <section id="nastavenie-test" class="karta skryty">
+        <div class="nadpis-triedy">
+          <h2>Test rýchlosti</h2>
+          <button id="novyTestTlacidlo">+ Nový test</button>
+        </div>
+        <p class="sivy">Všetci žiaci školy píšu ten istý text 1 minútu, koľkokrát chcú; ráta sa najlepší pokus s presnosťou aspoň 80 %. Žiaci ho vidia v čase od–do. Ak by sa obdobia testov prekrývali, beží novší.</p>
+        <ul id="zoznamTestov" class="zoznam-textov"></ul>
+        <p id="ziadneTesty" class="sivy skryty">Zatiaľ nemáš žiadny test.</p>
+
+        <div id="formularTestu" class="formular skryty">
+          <h3 id="nadpisFormularaTestu">Nový test</h3>
+          <div class="volby-testu">
+            <label>Názov <input id="nazovTestu" maxlength="60" placeholder="2026/27"></label>
+            <label>Od <input id="odTestu" type="date"></label>
+            <label>Do <input id="doTestu" type="date"></label>
+          </div>
+          <textarea id="textTestu" rows="8" placeholder="Text testu: aspoň 150 slov, aby ho ani najrýchlejší žiaci nedopísali skôr ako za minútu…"></textarea>
+          <p id="pocetSlovTestu" class="sivy"></p>
+          <button id="ulozitTest">Uložiť test</button>
+          <button id="zrusitTest" class="druhotne">Zrušiť</button>
+        </div>
+      </section>
+
+      <!-- Úrovne a zvieratká (riadi urovne-admin.js, výpočet je v urovne.js) -->
+      <section id="nastavenie-urovne" class="karta skryty">
+        <h2>Úrovne a zvieratká</h2>
+        <p class="sivy">Úroveň žiaka je priemer jeho najlepších náhodných textov, kníh a testov s dostatočnou presnosťou
+          (lekcie sa nerátajú, podozrivé ⚠️ až po potvrdení). Chýbajúce výsledky sa rátajú ako 0. Platí pre všetky tvoje triedy.
+          Hranice je najlepšie nastaviť na začiatku roka: keď ich zvýšiš, niektorým žiakom úroveň klesne.</p>
+        <p id="chybaTabulkyUrovni" class="sivy skryty">Najprv spusti v Supabase súbor <b>faza17.sql</b>, potom sa tu dajú úrovne meniť.</p>
+        <div class="volby-testu">
+          <label>Presnosť aspoň <input id="presnostUrovni" type="number" min="0" max="100" step="1"> %</label>
+          <label>Priemer z <input id="pocetUrovni" type="number" min="1" max="20" step="1"> najlepších výsledkov</label>
+        </div>
+        <div class="posuvne">
+          <table class="tabulka-urovni">
+            <thead>
+              <tr><th></th><th>Názov</th><th>Od slov/min</th><th>Povzbudivá veta (Domov, gratulácia)</th><th>Vtipné vety po teste (jedna na riadok)</th></tr>
+            </thead>
+            <tbody id="tabulkaUrovni"></tbody>
+          </table>
+        </div>
+        <button id="ulozitUrovne">Uložiť úrovne</button>
+        <button id="predvoleneUrovne" class="druhotne">Vrátiť predvolené</button>
+      </section>
+
+      <!-- Záloha (riadi zaloha-admin.js) -->
+      <section id="nastavenie-zaloha" class="karta skryty">
+        <h2>Záloha</h2>
+        <p class="sivy">Stiahne všetky tvoje triedy, žiakov, výsledky, texty, knihy, testy, rekordy a nastavenia
+          do jedného súboru v tvojom počítači (formát JSON). Bezplatný Supabase sám zálohy nerobí,
+          preto ju odporúčam stiahnuť <b>raz za mesiac</b> a vždy pred veľkými zmenami (napr. nový školský rok).</p>
+        <p class="sivy">⚠️ Súbor obsahuje aj <b>kódy žiakov</b>. Ulož ho na bezpečné miesto a nikomu ho neposielaj.</p>
+        <button id="stiahnutZalohu">💾 Stiahnuť zálohu</button>
+        <p id="stavZalohy" class="sivy"></p>
+        <p id="poslednaZaloha" class="sivy"></p>
+      </section>
+
+      <!-- Zabezpečenie: dvojstupňové overenie (riadi zabezpecenie-admin.js, fáza 22) -->
+      <section id="nastavenie-zabezpecenie" class="karta skryty">
+        <h2>Zabezpečenie</h2>
+        <p class="sivy">Dvojstupňové overenie: pri prihlásení okrem hesla zadáš aj 6-miestny kód z aplikácie
+          v mobile (Google Authenticator, Microsoft Authenticator a podobne). Aj keby niekto zistil tvoje heslo,
+          bez tvojho mobilu sa k údajom žiakov nedostane.</p>
+        <p id="stav2fa" class="stav-2fa"></p>
+
+        <!-- Zapnutie: QR kód a potvrdenie prvým kódom -->
+        <div id="zapnutie2fa" class="skryty">
+          <ol class="kroky-2fa">
+            <li>V mobile otvor aplikáciu Authenticator a pridaj nový účet <b>naskenovaním QR kódu</b>.</li>
+            <li>Ak skenovanie nejde, zadaj ručne tento kľúč: <code id="kluc2fa"></code></li>
+            <li>Opíš 6-miestny kód, ktorý ti aplikácia ukáže:</li>
+          </ol>
+          <img id="qr2fa" class="qr-2fa" alt="QR kód pre aplikáciu Authenticator">
+          <div class="riadok-2fa">
+            <input id="prvyKod2fa" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456">
+            <button id="potvrdit2fa">Potvrdiť a zapnúť</button>
+            <button id="zrusit2fa" class="druhotne">Zrušiť</button>
+          </div>
+        </div>
+
+        <button id="zapnut2fa">🔐 Zapnúť dvojstupňové overenie</button>
+        <button id="vypnut2fa" class="druhotne skryty">Vypnúť dvojstupňové overenie</button>
+        <p class="sivy">Ak by si stratil mobil: v Supabase → SQL Editor spusti príkaz
+          <code>delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'tvoj@e-mail.sk');</code>
+          (s tvojím e-mailom) – overenie sa vypne a prihlásiš sa len heslom.
+          Do Supabase sa dostaneš len cez svoj účet Supabase, preto aj ten maj chránený silným heslom.</p>
+      </section>
+      </div>
+    </main>
+
+    <!-- ===== Časť Knihy (riadi knihy-admin.js) ===== -->
+    <main id="sekcia-knihy" class="jeden-stlpec skryty">
+      <section class="karta">
+        <h2>Knihy</h2>
+        <!-- Zoznam kníh -->
+        <div id="zoznamKnihPohlad">
+          <p class="sivy">Knihy žiaci píšu v časti <b>Príbehy</b>, kapitolu po kapitole. Do náhodných textov sa nedostanú, musia si ich „vypísať“. Každá kniha je pre všetky tvoje triedy. Potrebnú presnosť pre ročníky nastavíš v časti <b>⚙️ Nastavenia</b>.</p>
+          <ul id="zoznamKnih" class="zoznam-textov"></ul>
+          <p id="ziadneKnihy" class="sivy skryty">Zatiaľ žiadne knihy.</p>
+
+          <h3>Nová kniha</h3>
+          <input id="nazovKnihy" class="cela-sirka" placeholder="Názov knihy (napr. Soľ nad zlato)" maxlength="100">
+          <div class="zdroj-polia">
+            <input id="autorKnihy" placeholder="Autor (napr. Pavol Dobšinský)" maxlength="100">
+            <input id="zdrojKnihy" placeholder="Zdroj: kniha, vydanie alebo webová adresa" maxlength="300">
+          </div>
+          <button id="pridatKnihu">Vytvoriť knihu</button>
+        </div>
+
+        <!-- Otvorená kniha s kapitolami -->
+        <div id="detailKnihyPohlad" class="skryty">
+          <div class="nadpis-triedy">
+            <button id="spatNaKnihy" class="druhotne">← Všetky knihy</button>
+            <div>
+              <button id="upravitKnihu" class="druhotne">Upraviť názov a zdroj</button>
+              <button id="zmazatKnihu" class="nebezpecne">Zmazať knihu</button>
+            </div>
+          </div>
+          <h3 id="nazovVybranejKnihy"></h3>
+          <p id="popisVybranejKnihy" class="sivy"></p>
+
+          <ol id="zoznamKapitol" class="zoznam-textov zoznam-kapitol"></ol>
+          <p id="ziadneKapitoly" class="sivy skryty">Kniha zatiaľ nemá kapitoly. Pridaj prvú nižšie.</p>
+
+          <h3 id="nadpisFormuKapitoly">Pridať kapitolu</h3>
+          <input id="nazovKapitoly" class="cela-sirka" placeholder="Názov kapitoly (napr. Kráľ a tri dcéry), nepovinné" maxlength="100">
+          <textarea id="textKapitoly" rows="10" placeholder="Text kapitoly (20 až 20 000 znakov)…"></textarea>
+          <label class="volba-konceptu">
+            <input type="checkbox" id="konceptKapitoly">
+            Ešte nie je hotová – žiaci ju zatiaľ nevidia (koncept)
+          </label>
+          <button id="pridatKapitolu">Pridať kapitolu</button>
+          <button id="zrusitUpravuKapitoly" class="druhotne skryty">Zrušiť úpravu</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Okno: import žiakov z EduPage (riadi import-admin.js) ===== -->
+  <div id="oknoImportu" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="nadpisImportu">
+    <div class="okno-avatara karta">
+      <div class="nadpis-triedy">
+        <h2 id="nadpisImportu">📥 Import žiakov</h2>
+        <button id="zavrietImport" class="druhotne male">Zavrieť</button>
+      </div>
+      <p class="sivy">Nahraj <b>PDF zoznamu skupiny z EduPage</b>, alebo do poľa vlož skopírovaný zoznam
+        (z PDF: Ctrl+A, Ctrl+C; z Excelu stĺpce Priezvisko a Meno). Zoznam sa spracuje len v tvojom prehliadači –
+        uloží sa iba <b>krstné meno a prvé písmeno priezviska</b>, napr. „Jana K.“.</p>
+      <div class="riadok import-vstup">
+        <input id="importSubor" type="file" accept=".pdf,.txt,.csv">
+      </div>
+      <textarea id="importText" rows="6" placeholder="…alebo sem vlož skopírovaný zoznam"></textarea>
+      <button id="spracovatImport">Spracovať zoznam</button>
+      <p id="importStav" class="sivy"></p>
+
+      <div id="importNahlad" class="skryty">
+        <h3>Náhľad</h3>
+        <div class="riadok import-trieda">
+          <label>Ročník
+            <select id="importRocnik">
+              <option value="">–</option>
+              <option value="1">1.</option><option value="2">2.</option><option value="3">3.</option>
+              <option value="4">4.</option><option value="5">5.</option><option value="6">6.</option>
+              <option value="7">7.</option><option value="8">8.</option><option value="9">9.</option>
+            </select>
+          </label>
+          <label>Písmeno <input id="importPismeno" maxlength="3" size="3"></label>
+        </div>
+        <p id="importCiel" class="sivy"></p>
+        <p class="sivy">Mená môžeš opraviť, odškrtnutí žiaci sa nepridajú. Pri dvoch rovnakých menách sa pridá ďalšie písmeno priezviska.
+          Zoznam ďalšej skupiny tej istej triedy sa jednoducho pridá k žiakom, ktorí už v triede sú.</p>
+        <table class="tabulka-importu">
+          <thead><tr><th></th><th>Meno v aplikácii</th><th></th></tr></thead>
+          <tbody id="importRiadky"></tbody>
+        </table>
+        <button id="potvrditImport">Importovať</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Okno: avatar žiaka (riadi avatar-admin.js) ===== -->
+  <div id="oknoAvatara" class="prekryv skryty" role="dialog" aria-modal="true" aria-labelledby="nadpisOknaAvatara">
+    <div class="okno-avatara karta">
+      <div class="nadpis-triedy">
+        <h2 id="nadpisOknaAvatara">Avatar</h2>
+        <button id="zavrietOknoAvatara" class="druhotne male">Zavrieť</button>
+      </div>
+      <p class="sivy">Vybrať môžeš voľné avatary a tie, ktoré má žiak odomknuté. Zamknuté 🔒 si musí žiak zaslúžiť sám.</p>
+      <button id="zrusitAvatar" class="nebezpecne male">Zrušiť avatar (krúžok s písmenom)</button>
+      <div id="mriezkaAvatarovUcitel"></div>
+    </div>
+  </div>
+
+  <!-- ===== Kartičky a rebríček na tlač (na obrazovke sú skryté) ===== -->
+  <div id="karticky" class="karticky"></div>
+  <div id="tlacRebricka" class="tlac-rebricka"></div>
+
+  <!-- Poradie je dôležité: knižnice → nastavenia → spoločný kód s aplikáciou → náš kód -->
+  <script src="supabase.js"></script>
+  <script src="chart.umd.min.js"></script>
+  <script src="supabase-nastavenia.js"></script>
+  <script src="klavesnica.js"></script>  <!-- rozloženie klávesnice (pre mapu chýb) -->
+  <script src="vysledky.js"></script>    <!-- zhrnutie, formátovanie dátumu -->
+  <script src="graf.js"></script>        <!-- graf rýchlosti a presnosti -->
+  <script src="chyby.js"></script>       <!-- mapa chýb -->
+  <script src="admin.js"></script>
+  <script src="lekcie-obsah.js"></script>   <!-- lekcie: počet cvičení a hviezdy (rovnaké ako u žiakov) -->
+  <script src="urovne.js"></script>         <!-- úrovne a zvieratká: výpočet (rovnaký ako u žiakov) -->
+  <script src="avatary.js"></script>        <!-- avatary: katalóg a kreslené postavičky (rovnaké ako u žiakov) -->
+  <script src="vysledky-admin.js"></script>
+  <script src="lekcie-admin.js"></script>   <!-- lekcie v prehľade triedy -->
+  <script src="rebricky-admin.js"></script> <!-- rebríčky lekcií a testu, sieň slávy, tlač -->
+  <script src="testy-admin.js"></script>    <!-- test rýchlosti v Nastaveniach -->
+  <script src="nastenka-admin.js"></script> <!-- nástenka siene slávy: tlač a prelepky -->
+  <script src="urovne-admin.js"></script>   <!-- úrovne a zvieratká v Nastaveniach -->
+  <script src="avatar-admin.js"></script>   <!-- zmena a zrušenie avatara žiaka -->
+  <script src="zaloha-admin.js"></script>   <!-- záloha všetkých dát do súboru JSON -->
+  <script src="import-admin.js"></script>
+  <script src="zabezpecenie-admin.js"></script> <!-- dvojstupňové overenie učiteľa (fáza 22) -->   <!-- import žiakov zo zoznamu z EduPage (pdf.js sa načíta až pri PDF) -->
+  <script src="texty-admin.js"></script>
+  <script src="dlzky-admin.js"></script>
+  <script src="knihy-admin.js"></script>
+</body>
+</html>

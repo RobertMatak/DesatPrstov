@@ -1,0 +1,38 @@
+# ===== Udržiavanie databázy Supabase pri živote =====
+# Bezplatný projekt Supabase sa po týždni bez aktivity uspí (žiaci by sa nevedeli prihlásiť).
+# Tento automatický skript beží na GitHube každé 3 dni a pošle databáze jednu malú požiadavku
+# (overenie neexistujúceho kódu žiaka), takže projekt ostane bdelý aj cez prázdniny.
+# Adresu a verejný kľúč berie zo súboru supabase-nastavenia.js – nič tajné tu nie je.
+# Ručne sa dá spustiť na GitHube: Actions → Udržať Supabase pri živote → Run workflow.
+
+name: Udržať Supabase pri živote
+
+on:
+  schedule:
+    - cron: "17 5 */3 * *"   # každé 3 dni o 5:17 UTC (6:17 alebo 7:17 u nás)
+  workflow_dispatch:          # tlačidlo Run workflow
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pošli databáze jednu požiadavku
+        run: |
+          URL=$(grep -oP 'SUPABASE_URL\s*=\s*"\K[^"]+' supabase-nastavenia.js)
+          KLUC=$(grep -oP 'SUPABASE_KLUC\s*=\s*"\K[^"]+' supabase-nastavenia.js)
+          if [ -z "$URL" ] || [ -z "$KLUC" ]; then
+            echo "V supabase-nastavenia.js som nenašiel adresu alebo kľúč."; exit 1
+          fi
+          ODPOVED=$(curl -sS -w "\n%{http_code}" -X POST "$URL/rest/v1/rpc/moje_vysledky" \
+            -H "apikey: $KLUC" -H "Content-Type: application/json" \
+            -d '{"p_kod":"UDRZANIE"}')
+          KOD=$(echo "$ODPOVED" | tail -n1)
+          echo "Odpoveď databázy: HTTP $KOD"
+          if [ "$KOD" != "200" ]; then
+            echo "$ODPOVED"
+            echo "Databáza neodpovedala správne. Ak je projekt uspaný, obnov ho v Supabase (Resume project)."
+            exit 1
+          fi
+          echo "Databáza je bdelá ✓"

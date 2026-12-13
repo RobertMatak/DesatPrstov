@@ -1,0 +1,16 @@
+# Desať Prstov – súbory, ktoré NIKDY nesmú ísť na verejný GitHub (fáza 22)
+
+# Zálohy databázy (obsahujú mená a kódy žiakov)
+desat-prstov-zaloha-*.json
+*zaloha*.json
+
+# Zoznamy žiakov z EduPage a iné PDF (pdf.min.js a pdf.worker.min.js sú .js, tie ostávajú)
+*.pdf
+
+# Stiahnuté ZIP balíky s novými verziami
+*.zip
+
+# Systémové súbory
+.DS_Store
+Thumbs.db
+desktop.ini
