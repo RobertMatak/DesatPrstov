@@ -1419,3 +1419,15 @@ button.male { font-size: 14px; padding: 6px 12px; }
   .lekcia-stlpce .rebricek-tabulky { grid-template-columns: 1fr; }
   .lekcia-stlpce #klavesnicaLekcie { margin-top: 0; }
 }
+
+/* ===== Fáza 24: avatary – podmienky, za čo, koľko chýba ===== */
+.za-avatara.ziskany { color: #2a8a3e; font-weight: 600; }
+.chyba-avatara { font-size: 12px; color: #b06a00; font-weight: bold; margin-top: 2px; }
+.uroven-avatara {
+  background: #fffbea;
+  border-left: 4px solid #f2b01e;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+}
+.uroven-avatara:empty { display: none; }

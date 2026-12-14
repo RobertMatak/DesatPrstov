@@ -35,6 +35,15 @@ const hviezda = (x, y, r, farba) => {
   return `<polygon points="${b.join(" ")}" fill="${farba}"/>`;
 };
 
+// Vlasy (fáza 24): dlhé po stranách tváre (kreslia sa pred tvárou) a krátke navrchu
+const dlheVlasy = (farba, y = 56) =>
+  `<path d="M28 ${y - 8} Q14 ${y + 18} 26 ${y + 34} Q32 ${y + 24} 37 ${y + 2}Z" fill="${farba}"/>` +
+  `<path d="M72 ${y - 8} Q86 ${y + 18} 74 ${y + 34} Q68 ${y + 24} 63 ${y + 2}Z" fill="${farba}"/>`;
+const kratkeVlasy = (farba, y = 54) =>
+  `<path d="M29 ${y - 2} Q28 ${y - 24} 50 ${y - 24} Q72 ${y - 24} 71 ${y - 2} Q64 ${y - 16} 50 ${y - 16} Q36 ${y - 16} 29 ${y - 2}Z" fill="${farba}"/>`;
+const ofina = (farba, y = 54) =>
+  `<path d="M30 ${y - 8} Q36 ${y - 22} 50 ${y - 20} Q64 ${y - 22} 70 ${y - 8} Q58 ${y - 14} 50 ${y - 12} Q42 ${y - 14} 30 ${y - 8}Z" fill="${farba}"/>`;
+
 // Každá postavička: pozadie + obsah
 const KRESBY = {
   // ===== Za lekcie na 5 ★ (meno podľa nového písmena lekcie) =====
@@ -336,6 +345,209 @@ const KRESBY = {
     <circle cx="55" cy="37" r="2.2" fill="#2b2b2b"/><circle cx="67" cy="37" r="2.2" fill="#2b2b2b"/>
     <path d="M55 46 Q61 50 67 46" stroke="#33691e" stroke-width="2" fill="none" stroke-linecap="round"/>
     <path d="M58 22 Q56 14 50 14 M64 22 Q66 14 72 14" stroke="#33691e" stroke-width="1.8" fill="none"/>`],
+
+  // ===== Fáza 24: druhá postavička do páru (chlapec / dievča) =====
+  astronaut: ["#14324a", `
+    ${hviezda(14, 20, 3.5, "#fff59d")}${hviezda(22, 70, 2.5, "#fff59d")}
+    <circle cx="84" cy="78" r="9" fill="#ff8a65"/><ellipse cx="84" cy="78" rx="15" ry="4" fill="none" stroke="#ffcc80" stroke-width="2" transform="rotate(-20 84 78)"/>
+    ${ramena("#eceff1")}
+    <rect x="42" y="82" width="16" height="10" rx="2" fill="#90a4ae"/><rect x="45" y="85" width="10" height="4" rx="1" fill="#29b6f6"/>
+    <circle cx="50" cy="50" r="28" fill="#eceff1"/>
+    <circle cx="50" cy="52" r="20" fill="#8ec5ff"/>
+    ${tvar({ y: 53 })}
+    <path d="M31 48 Q32 33 50 33 Q68 33 69 48 Q62 41 56 43 Q50 38 44 43 Q38 41 31 48Z" fill="#5d4037"/>
+    <path d="M33 48 Q36 36 46 33" stroke="#ffffff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+    <line x1="28" y1="28" x2="20" y2="14" stroke="#90a4ae" stroke-width="2.5"/><circle cx="20" cy="13" r="3.5" fill="#29b6f6"/>`],
+
+  hasicka: ["#ffe0cc", `
+    ${ramena("#37474f")}
+    <path d="M30 82 L70 82 L66 92 L34 92Z" fill="#fdd835"/>
+    ${dlheVlasy("#a1572b", 56)}
+    ${tvar({ y: 56 })}
+    <path d="M26 46 Q50 20 74 46 L80 48 L20 48Z" fill="#d32f2f"/>
+    <rect x="18" y="45" width="64" height="6" rx="3" fill="#b71c1c"/>
+    <path d="M50 24 L50 46" stroke="#b71c1c" stroke-width="3"/>
+    <circle cx="50" cy="38" r="6" fill="#fdd835"/><text x="50" y="41" font-size="8" text-anchor="middle" font-family="Arial" font-weight="bold" fill="#b71c1c">1</text>`],
+
+  rytierka: ["#efe3f5", `
+    ${ramena("#78909c")}
+    <path d="M38 80 L50 92 L62 80" fill="#8e24aa"/><path d="M47 84 L53 84" stroke="#fdd835" stroke-width="2"/>
+    ${dlheVlasy("#f9a825", 56)}
+    ${tvar({ y: 56 })}
+    <path d="M27 54 Q26 28 50 28 Q74 28 73 54 L68 54 Q66 40 50 40 Q34 40 32 54Z" fill="#b0bec5" stroke="#90a4ae" stroke-width="2"/>
+    <circle cx="36" cy="44" r="1.3" fill="#78909c"/><circle cx="64" cy="44" r="1.3" fill="#78909c"/>
+    <path d="M50 28 Q46 12 56 8 Q58 18 66 14 Q62 24 54 28Z" fill="#ec407a"/>`],
+
+  piratka: ["#d9f1ff", `
+    ${ramena("#212121")}
+    <path d="M30 86 L70 86" stroke="#fafafa" stroke-width="4"/><path d="M32 94 L68 94" stroke="#fafafa" stroke-width="4"/>
+    ${dlheVlasy("#4e342e", 52)}
+    ${tvar({ y: 54, oci: false })}
+    <circle cx="58" cy="52" r="2.6" fill="#2b2b2b"/>
+    <ellipse cx="42" cy="52" rx="6" ry="5" fill="#212121"/><path d="M30 44 L70 58" stroke="#212121" stroke-width="1.8"/>
+    <path d="M28 44 Q50 22 72 44Z" fill="#1565c0"/>
+    <circle cx="40" cy="38" r="2" fill="#fff"/><circle cx="52" cy="34" r="2" fill="#fff"/><circle cx="62" cy="39" r="2" fill="#fff"/>
+    <path d="M72 44 L82 40 L80 50Z" fill="#1565c0"/>
+    <circle cx="71" cy="62" r="3" fill="none" stroke="#fdd835" stroke-width="2"/>`],
+
+  skriatok: ["#e3f6dc", `
+    <ellipse cx="22" cy="66" rx="14" ry="20" fill="#c5e1a5" opacity=".9" transform="rotate(-20 22 66)"/>
+    <ellipse cx="78" cy="66" rx="14" ry="20" fill="#c5e1a5" opacity=".9" transform="rotate(20 78 66)"/>
+    ${ramena("#66bb6a")}
+    <path d="M40 78 L50 88 L60 78" fill="#a1887f"/>
+    <polygon points="30,52 16,42 31,61" fill="${PLET}"/><polygon points="70,52 84,42 69,61" fill="${PLET}"/>
+    ${kratkeVlasy("#8d6e63", 54)}
+    ${tvar({ y: 54 })}
+    <path d="M28 44 Q34 20 56 12 Q50 26 72 44 Q50 36 28 44Z" fill="#43a047"/>
+    <path d="M55 14 Q46 28 40 42" stroke="#2e7d32" stroke-width="1.5" fill="none"/>
+    <ellipse cx="84" cy="22" rx="5" ry="6" fill="#a1887f"/><path d="M78 18 Q84 12 90 18Z" fill="#6d4c41"/>`],
+
+  tanecnik: ["#e8e3ff", `
+    <text x="14" y="30" font-size="16" font-family="Arial" fill="#7e57c2">♪</text>
+    <text x="78" y="24" font-size="14" font-family="Arial" fill="#ec407a">♫</text>
+    <text x="84" y="64" font-size="12" font-family="Arial" fill="#26a69a">♪</text>
+    ${ramena("#5e35b1")}
+    <path d="M38 76 L50 88 L62 76 L50 80Z" fill="#fff"/>
+    ${kratkeVlasy("#3e2723", 54)}
+    ${tvar({ y: 54 })}
+    <path d="M30 42 Q50 30 70 42" stroke="#ec407a" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+
+  carodejnik: ["#e3eaff", `
+    ${ramena("#1a237e")}
+    ${hviezda(38, 88, 3, "#fdd835")}${hviezda(62, 92, 2.5, "#fdd835")}
+    ${kratkeVlasy("#6d4c41", 56)}
+    ${tvar({ y: 56 })}
+    <path d="M14 44 Q50 34 86 44 Q50 50 14 44Z" fill="#1a237e"/>
+    <path d="M30 42 Q46 26 44 4 Q58 16 70 42Z" fill="#283593"/>
+    ${hviezda(50, 30, 3.5, "#fdd835")}${hviezda(56, 18, 2.5, "#fdd835")}
+    <line x1="74" y1="96" x2="86" y2="66" stroke="#8d6e63" stroke-width="3.5" stroke-linecap="round"/>
+    ${hviezda(88, 62, 5, "#fdd835")}<circle cx="80" cy="56" r="1.4" fill="#fff59d"/><circle cx="92" cy="72" r="1.2" fill="#fff59d"/>`],
+
+  kuzelnicka: ["#fce4ec", `
+    ${ramena("#ad1457")}
+    <path d="M40 78 L50 86 L60 78 L50 82Z" fill="#fdd835"/>
+    ${dlheVlasy("#ffb300", 58)}
+    ${tvar({ y: 58 })}
+    <rect x="24" y="40" width="52" height="5" rx="2" fill="#4a148c"/>
+    <rect x="33" y="16" width="34" height="26" rx="2" fill="#4a148c"/><rect x="33" y="34" width="34" height="5" fill="#fdd835"/>
+    <ellipse cx="44" cy="12" rx="4" ry="9" fill="#fff" stroke="#e0e0e0"/><ellipse cx="54" cy="12" rx="4" ry="9" fill="#fff" stroke="#e0e0e0"/>
+    <line x1="74" y1="96" x2="88" y2="66" stroke="#212121" stroke-width="4"/><line x1="86" y1="70" x2="88" y2="66" stroke="#fff" stroke-width="4"/>
+    ${hviezda(90, 60, 4, "#fdd835")}`],
+
+  detektivka: ["#f3eadc", `
+    ${ramena("#6d4c41")}
+    <path d="M38 78 L50 92 L62 78" fill="#a1887f"/>
+    ${dlheVlasy("#c62828", 54)}
+    ${tvar({ y: 56 })}
+    <path d="M26 48 Q30 26 50 26 Q70 26 74 48Z" fill="#558b2f"/>
+    <path d="M26 48 Q50 40 74 48" stroke="#33691e" stroke-width="3" fill="none"/>
+    <circle cx="66" cy="66" r="11" fill="#e3f2fd" fill-opacity=".6" stroke="#5d4037" stroke-width="3"/>
+    <circle cx="66" cy="66" r="4" fill="#2b2b2b"/>
+    <line x1="74" y1="74" x2="86" y2="90" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/>
+    <text x="18" y="30" font-size="18" font-family="Arial" font-weight="bold" fill="#8d6e63">?</text>
+    <text x="80" y="24" font-size="14" font-family="Arial" font-weight="bold" fill="#8d6e63">!</text>`],
+
+  skejtacka: ["#fde8f1", `
+    ${ramena("#7e57c2")}
+    <g transform="rotate(-18 20 74)">
+      <rect x="15" y="50" width="10" height="46" rx="5" fill="#26c6da" stroke="#0097a7" stroke-width="1.5"/>
+      <circle cx="13" cy="58" r="3.2" fill="#424242"/><circle cx="27" cy="58" r="3.2" fill="#424242"/>
+      <circle cx="13" cy="88" r="3.2" fill="#424242"/><circle cx="27" cy="88" r="3.2" fill="#424242"/>
+    </g>
+    <path d="M68 40 Q86 42 84 66 Q78 56 70 52Z" fill="#8d6e63"/>
+    ${tvar({ y: 54 })}
+    <path d="M29 48 Q30 28 50 28 Q70 28 71 48Z" fill="#ec407a"/>
+    <path d="M71 46 L86 50 Q84 44 70 42Z" fill="#c2185b"/>
+    <circle cx="50" cy="29" r="2.5" fill="#c2185b"/>`],
+
+  bezec: ["#e6f7ef", `
+    ${ramena("#1e88e5")}
+    <rect x="38" y="80" width="24" height="16" rx="2" fill="#fff"/><text x="50" y="93" font-size="12" text-anchor="middle" font-family="Arial" font-weight="bold" fill="#1565c0">7</text>
+    ${kratkeVlasy("#4e342e", 54)}
+    ${tvar({ y: 54 })}
+    <rect x="28" y="38" width="44" height="6" rx="3" fill="#ffca28"/>
+    <path d="M18 60 L8 60 M20 68 L6 68 M18 76 L10 76" stroke="#90a4ae" stroke-width="2" stroke-linecap="round"/>`],
+
+  letec: ["#dcefff", `
+    <ellipse cx="80" cy="26" rx="12" ry="5" fill="#fff"/><ellipse cx="18" cy="70" rx="10" ry="4" fill="#fff"/>
+    ${ramena("#1a237e")}
+    <path d="M40 76 L50 86 L60 76 L50 80Z" fill="#fff"/><path d="M48 80 L52 80 L51 92 L49 92Z" fill="#1a237e"/>
+    <path d="M30 88 L40 86 L44 88 L40 90Z M70 88 L60 86 L56 88 L60 90Z" fill="#fdd835"/>
+    ${kratkeVlasy("#3e2723", 56)}
+    ${tvar({ y: 56 })}
+    <path d="M27 42 Q50 24 73 42 L73 46 L27 46Z" fill="#1a237e"/>
+    <path d="M32 46 L68 46 Q64 52 50 52 Q36 52 32 46Z" fill="#111"/>
+    <circle cx="50" cy="38" r="3.5" fill="#fdd835"/>`],
+
+  pretekarka: ["#f1f1f1", `
+    <path d="M0 0 H10 V10 H0Z M20 0 H30 V10 H20Z M10 10 H20 V20 H10Z M0 20 H10 V30 H0Z M70 0 H80 V10 H70Z M90 0 H100 V10 H90Z M80 10 H90 V20 H80Z M90 20 H100 V30 H90Z" fill="#bdbdbd"/>
+    <path d="M24 60 Q14 80 24 96 L34 74Z" fill="#ffb300"/><path d="M76 60 Q86 80 76 96 L66 74Z" fill="#ffb300"/>
+    ${ramena("#8e24aa")}
+    <text x="50" y="96" font-size="13" text-anchor="middle" font-family="Arial" font-weight="bold" fill="#fff">1</text>
+    <path d="M24 56 Q22 24 50 24 Q78 24 76 56 Q76 76 50 78 Q24 76 24 56Z" fill="#8e24aa"/>
+    <path d="M47 24 L53 24 L53 78 L47 78Z" fill="#fff"/>
+    <path d="M30 46 Q50 38 72 46 L72 60 Q50 66 30 60Z" fill="#263238"/>
+    <path d="M36 48 Q48 44 60 47" stroke="#f48fb1" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`],
+
+  superhrdinka: ["#e9f6ff", `
+    <path d="M14 104 L20 70 Q50 60 80 70 L86 104Z" fill="#ec407a"/>
+    ${ramena("#8e24aa")}
+    <path d="M38 82 L62 82 L58 96 L50 100 L42 96Z" fill="#fdd835"/>
+    ${hviezda(50, 90, 6, "#8e24aa")}
+    ${dlheVlasy("#263238", 52)}
+    ${tvar({ y: 52, oci: false })}
+    <path d="M30 48 Q40 42 50 47 Q60 42 70 48 L68 56 Q60 52 50 55 Q40 52 32 56Z" fill="#ec407a"/>
+    <circle cx="42" cy="50" r="2.4" fill="#fff"/><circle cx="58" cy="50" r="2.4" fill="#fff"/>
+    <path d="M30 44 Q30 28 50 28 Q70 28 70 44 Q60 34 50 38 Q40 34 30 44Z" fill="#263238"/>`],
+
+  sampionka: ["#fff8e1", `
+    <rect x="10" y="16" width="5" height="5" fill="#e53935" transform="rotate(20 12 18)"/><rect x="82" y="22" width="5" height="5" fill="#1e88e5" transform="rotate(-25 84 24)"/>
+    <rect x="18" y="40" width="4" height="4" fill="#43a047"/><rect x="80" y="50" width="4" height="4" fill="#ab47bc"/>
+    ${ramena("#d81b60")}
+    ${dlheVlasy("#4e342e", 44)}
+    ${tvar({ y: 44 })}
+    <path d="M29 40 Q30 22 50 22 Q70 22 71 40 Q62 30 50 31 Q38 30 29 40Z" fill="#4e342e"/>
+    <circle cx="66" cy="27" r="4" fill="#ec407a"/>
+    <path d="M36 70 L64 70 Q64 90 50 90 Q36 90 36 70Z" fill="#fdd835" stroke="#f9a825" stroke-width="1.5"/>
+    <path d="M36 74 Q26 74 28 82 Q30 86 38 84" stroke="#fdd835" stroke-width="3" fill="none"/>
+    <path d="M64 74 Q74 74 72 82 Q70 86 62 84" stroke="#fdd835" stroke-width="3" fill="none"/>
+    <rect x="46" y="90" width="8" height="6" fill="#f9a825"/><rect x="40" y="95" width="20" height="5" rx="1" fill="#6d4c41"/>
+    ${hviezda(50, 79, 5, "#fff59d")}`],
+
+  cisar: ["#fff3e0", `
+    <path d="M14 104 Q16 76 50 74 Q84 76 86 104Z" fill="#4a148c"/>
+    <path d="M30 78 Q50 72 70 78 L70 84 Q50 78 30 84Z" fill="#fdd835"/>
+    <circle cx="50" cy="90" r="4" fill="#fdd835"/><circle cx="50" cy="90" r="1.8" fill="#e53935"/>
+    ${kratkeVlasy("#5d4037", 54)}
+    ${tvar({ y: 54 })}
+    <g fill="#9ccc65" stroke="#689f38" stroke-width=".8">
+      <ellipse cx="31" cy="46" rx="3" ry="6" transform="rotate(-30 31 46)"/><ellipse cx="33" cy="38" rx="3" ry="6" transform="rotate(-50 33 38)"/>
+      <ellipse cx="38" cy="32" rx="3" ry="6" transform="rotate(-70 38 32)"/><ellipse cx="45" cy="29" rx="3" ry="5.5" transform="rotate(-85 45 29)"/>
+      <ellipse cx="69" cy="46" rx="3" ry="6" transform="rotate(30 69 46)"/><ellipse cx="67" cy="38" rx="3" ry="6" transform="rotate(50 67 38)"/>
+      <ellipse cx="62" cy="32" rx="3" ry="6" transform="rotate(70 62 32)"/><ellipse cx="55" cy="29" rx="3" ry="5.5" transform="rotate(85 55 29)"/>
+    </g>
+    <circle cx="50" cy="29" r="2.2" fill="#fdd835"/>`],
+
+  cisarovna: ["#e0f2f1", `
+    <path d="M14 104 Q16 76 50 74 Q84 76 86 104Z" fill="#00897b"/>
+    <path d="M38 76 L50 88 L62 76" fill="#fdd835"/>
+    <path d="M26 56 Q22 30 50 28 Q78 30 74 56 Q78 78 70 86 L66 56 L34 56 L30 86 Q22 78 26 56Z" fill="#3e2723"/>
+    <circle cx="50" cy="24" r="9" fill="#3e2723"/>
+    ${tvar({ y: 54 })}
+    ${ofina("#3e2723", 54)}
+    <path d="M36 37 Q50 27 64 37 L61 40 Q50 32 39 40Z" fill="#fdd835" stroke="#f9a825" stroke-width="1"/>
+    <circle cx="50" cy="31" r="2.4" fill="#26c6da"/><circle cx="42" cy="35" r="1.4" fill="#ec407a"/><circle cx="58" cy="35" r="1.4" fill="#ec407a"/>`],
+
+  hviezdarka: ["#16204a", `
+    ${hviezda(14, 16, 3.5, "#fff59d")}${hviezda(30, 8, 2.5, "#fff59d")}${hviezda(86, 14, 4, "#fff59d")}${hviezda(78, 40, 2.5, "#fff59d")}${hviezda(12, 50, 2.5, "#fff59d")}
+    ${ramena("#5e35b1")}
+    ${hviezda(36, 90, 3, "#fdd835")}${hviezda(62, 94, 3, "#fdd835")}
+    ${dlheVlasy("#ff8a65", 56)}
+    ${tvar({ y: 56 })}
+    <path d="M28 48 Q50 36 72 48 Q64 26 50 12 Q38 26 28 48Z" fill="#5e35b1"/>
+    ${hviezda(48, 34, 4, "#fdd835")}${hviezda(58, 24, 2.5, "#fdd835")}
+    <path d="M68 76 L90 60" stroke="#b0bec5" stroke-width="7" stroke-linecap="round"/><path d="M88 61 L94 57" stroke="#78909c" stroke-width="9" stroke-linecap="round"/>`],
+
 };
 
 // Kreslená postavička ako SVG (s kruhovým orezom); id kvôli jedinečnému orezu na stránke
@@ -354,44 +566,56 @@ const POSTAVICKY_LEKCII = [
   { lekcia: 1, kluc: "jednorozec", nazov: "Jednorožec", pismeno: "J" },
   { lekcia: 2, kluc: "drak", nazov: "Drak", pismeno: "D" },
   { lekcia: 3, kluc: "snehuliak", nazov: "Snehuliak", pismeno: "S" },
-  { lekcia: 4, kluc: "astronautka", nazov: "Astronautka", pismeno: "A" },
-  { lekcia: 5, kluc: "hasic", nazov: "Hasič", pismeno: "H" },
+  { lekcia: 4, kluc: "astronautka", nazov: "Astronautka", pismeno: "A", par: { kluc: "astronaut", nazov: "Astronaut" } },
+  { lekcia: 5, kluc: "hasic", nazov: "Hasič", pismeno: "H", par: { kluc: "hasicka", nazov: "Hasička" } },
   { lekcia: 6, kluc: "elf", nazov: "Elf", pismeno: "E" },
-  { lekcia: 7, kluc: "rytier", nazov: "Rytier", pismeno: "R" },
+  { lekcia: 7, kluc: "rytier", nazov: "Rytier", pismeno: "R", par: { kluc: "rytierka", nazov: "Rytierka" } },
   { lekcia: 8, kluc: "trpaslik", nazov: "Trpaslík", pismeno: "T" },
-  { lekcia: 9, kluc: "pirat", nazov: "Pirát", pismeno: "P" },
-  { lekcia: 10, kluc: "vila", nazov: "Víla", pismeno: "V" },
+  { lekcia: 9, kluc: "pirat", nazov: "Pirát", pismeno: "P", par: { kluc: "piratka", nazov: "Pirátka" } },
+  { lekcia: 10, kluc: "vila", nazov: "Víla", pismeno: "V", par: { kluc: "skriatok", nazov: "Lesný škriatok" } },
   { lekcia: 11, kluc: "ninja", nazov: "Ninja", pismeno: "N" },
-  { lekcia: 12, kluc: "balerina", nazov: "Balerína", pismeno: "B" },
+  { lekcia: 12, kluc: "balerina", nazov: "Balerína", pismeno: "B", par: { kluc: "tanecnik", nazov: "Tanečník" } },
   { lekcia: 13, kluc: "obor", nazov: "Obor", pismeno: "Shift – veľké písmená" },
-  { lekcia: 14, kluc: "carodejnica", nazov: "Čarodejnica", pismeno: "Č" },
+  { lekcia: 14, kluc: "carodejnica", nazov: "Čarodejnica", pismeno: "Č", par: { kluc: "carodejnik", nazov: "Čarodejník" } },
   { lekcia: 15, kluc: "dlhan", nazov: "Dlhán", pismeno: "dĺžne" },
-  { lekcia: 16, kluc: "kuzelnik", nazov: "Kúzelník", pismeno: "Ú" },
-  { lekcia: 17, kluc: "detektiv", nazov: "Detektív", pismeno: "? ! :" },
+  { lekcia: 16, kluc: "kuzelnik", nazov: "Kúzelník", pismeno: "Ú", par: { kluc: "kuzelnicka", nazov: "Kúzelníčka" } },
+  { lekcia: 17, kluc: "detektiv", nazov: "Detektív", pismeno: "? ! :", par: { kluc: "detektivka", nazov: "Detektívka" } },
   { lekcia: 18, kluc: "robot", nazov: "Robot", pismeno: "čísla" },
 ];
 
 // Postavičky a emoji odznaky za úspechy
+// Fáza 24: postavičky sú v pároch (chlapec aj dievča) – za tú istú vec sa odomknú obe.
+// zviera = avatar za úroveň (podmienku a „chýba ti“ vypočítame z nastavenia úrovní)
 const AVATARY_ZA_USPECHY = [
-  { kluc: "skejtak", nazov: "Skejťák", za: "úroveň 🐰 Zajko" },
-  { kluc: "bezkyna", nazov: "Bežkyňa", za: "úroveň 🦊 Líška" },
-  { kluc: "pilot", nazov: "Pilotka", za: "úroveň 🐎 Kôň" },
-  { kluc: "pretekar", nazov: "Pretekár", za: "úroveň 🐆 Gepard" },
-  { kluc: "superhrdina", nazov: "Superhrdina", za: "úroveň 🦅 Sokol" },
+  { kluc: "skejtak", nazov: "Skejťák", zviera: "zajko" },
+  { kluc: "skejtacka", nazov: "Skejťáčka", zviera: "zajko" },
+  { kluc: "bezec", nazov: "Bežec", zviera: "liska" },
+  { kluc: "bezkyna", nazov: "Bežkyňa", zviera: "liska" },
+  { kluc: "letec", nazov: "Pilot", zviera: "kon" },
+  { kluc: "pilot", nazov: "Pilotka", zviera: "kon" },
+  { kluc: "pretekar", nazov: "Pretekár", zviera: "gepard" },
+  { kluc: "pretekarka", nazov: "Pretekárka", zviera: "gepard" },
+  { kluc: "superhrdina", nazov: "Superhrdina", zviera: "sokol" },
+  { kluc: "superhrdinka", nazov: "Superhrdinka", zviera: "sokol" },
   { kluc: "sampion", nazov: "Šampión", za: "1. miesto v triede (lekcia alebo test)" },
+  { kluc: "sampionka", nazov: "Šampiónka", za: "1. miesto v triede (lekcia alebo test)" },
   { kluc: "kral", nazov: "Kráľ", za: "rekord školy v lekcii" },
-  { kluc: "kralovna", nazov: "Kráľovná", za: "rekord školy v teste rýchlosti" },
+  { kluc: "kralovna", nazov: "Kráľovná", za: "rekord školy v lekcii" },
+  { kluc: "cisar", nazov: "Cisár", za: "rekord školy v teste rýchlosti" },
+  { kluc: "cisarovna", nazov: "Cisárovná", za: "rekord školy v teste rýchlosti" },
   { kluc: "hviezdar", nazov: "Hviezdár", za: "všetky lekcie tohto roka splnené" },
+  { kluc: "hviezdarka", nazov: "Hviezdárka", za: "všetky lekcie tohto roka splnené" },
   { kluc: "knihomol", nazov: "Knihomoľ", za: "celá kniha dopísaná" },
 ];
 const EMOJI_ZA_USPECHY = [
-  { id: "o:zlato", emoji: "🥇", za: "1. miesto v triede (lekcia alebo test)" },
-  { id: "o:koruna", emoji: "👑", za: "rekord školy (lekcia alebo test)" },
-  { id: "o:hviezda", emoji: "⭐", za: "všetky lekcie tohto roka splnené" },
+  { id: "o:zlato", emoji: "🥇", nazov: "Zlatá medaila", za: "1. miesto v triede (lekcia alebo test)" },
+  { id: "o:koruna", emoji: "👑", nazov: "Koruna", za: "rekord školy (lekcia alebo test)" },
+  { id: "o:hviezda", emoji: "⭐", nazov: "Hviezda", za: "všetky lekcie tohto roka splnené" },
 ];
 
 // ===== Katalóg všetkých avatarov (výber u žiaka aj u učiteľa) =====
-// Každá položka: { id, nazov, za (null = voľný), emoji alebo kresba }
+// Každá položka: { id, nazov, za (null = voľný), emoji alebo kresba,
+//                  od (len pri avataroch za úroveň: potrebná rýchlosť v slovách/min) }
 // nast = nastavenie úrovní (urovne.js), kvôli názvom zvieratiek
 function katalogAvatarov(nast) {
   const uroven = (zviera) => nast.urovne.find((u) => u.zviera === zviera);
@@ -402,24 +626,28 @@ function katalogAvatarov(nast) {
     },
     {
       nadpis: "Zvieratká úrovní", popis: "Úroveň odomkne svoje zvieratko aj všetky nižšie.",
-      polozky: nast.urovne.map((u) => ({ id: "z:" + u.zviera, nazov: u.nazov, za: `úroveň ${u.nazov}`, emoji: u.emoji })),
+      polozky: nast.urovne.map((u) => ({
+        id: "z:" + u.zviera, nazov: u.nazov, emoji: u.emoji, od: u.od,
+        za: u.od > 0 ? `${u.od} slov/min` : "hneď na začiatku",
+      })),
     },
     {
       nadpis: "Odznaky", popis: "Za výnimočné úspechy.",
-      polozky: EMOJI_ZA_USPECHY.map((o) => ({ id: o.id, nazov: "", za: o.za, emoji: o.emoji })),
+      polozky: EMOJI_ZA_USPECHY.map((o) => ({ id: o.id, nazov: o.nazov, za: o.za, emoji: o.emoji })),
     },
     {
       nadpis: "Postavičky za úspechy", popis: "Za vyššie úrovne, prvé miesta, rekordy a dopísané knihy.",
       polozky: AVATARY_ZA_USPECHY.map((p) => {
-        // Pri úrovniach ukážeme aktuálny názov úrovne z nastavenia učiteľa
-        const zviera = { skejtak: "zajko", bezkyna: "liska", pilot: "kon", pretekar: "gepard", superhrdina: "sokol" }[p.kluc];
-        const za = zviera ? `úroveň ${uroven(zviera).emoji} ${uroven(zviera).nazov}` : p.za;
-        return { id: "p:" + p.kluc, nazov: p.nazov, za, kresba: p.kluc };
+        // Pri úrovniach ukážeme aktuálny názov úrovne a rýchlosť z nastavenia učiteľa
+        const u = p.zviera ? uroven(p.zviera) : null;
+        const za = u ? `úroveň ${u.emoji} ${u.nazov} – ${u.od} slov/min` : p.za;
+        return { id: "p:" + p.kluc, nazov: p.nazov, za, kresba: p.kluc, od: u ? u.od : undefined };
       }),
     },
     {
-      nadpis: "Postavičky za lekcie", popis: "Za lekciu na 5 ★ – všetky jej cvičenia na 100 %. Meno postavičky začína písmenom z lekcie.",
-      polozky: POSTAVICKY_LEKCII.map((p) => ({ id: "p:" + p.kluc, nazov: p.nazov, za: `lekcia ${p.lekcia} na 5 ★`, kresba: p.kluc })),
+      nadpis: "Postavičky za lekcie", popis: "Za lekciu na 5 ★ – všetky jej cvičenia na 100 %. Pri niektorých lekciách získaš dvojicu a vyberieš si.",
+      polozky: POSTAVICKY_LEKCII.flatMap((p) => [p, ...(p.par ? [{ ...p.par, lekcia: p.lekcia }] : [])])
+        .map((p) => ({ id: "p:" + p.kluc, nazov: p.nazov, za: `lekcia ${p.lekcia} na 5 ★`, kresba: p.kluc })),
     },
   ];
 }

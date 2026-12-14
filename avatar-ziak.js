@@ -6,6 +6,7 @@
 
 let mojAvatar = null;          // napr. "e:🐶", "z:liska", "p:drak" alebo null (krúžok s písmenom)
 let odomknuteAvatary = null;   // zoznam id zo servera (null = ešte nenačítané)
+let podrobnostiAvatarov = {};  // fáza 24: { id: { datum, detail } } – kedy a za čo presne
 const KLUC_ZNAME_AVATARY = "desatPrstov.zname_avatary"; // { ziak, zoznam } – čo už žiak videl (kvôli oknu)
 
 const menoPrihlaseneho = () => podlaId("menoZiaka").textContent.trim(); // kniznica.js
@@ -48,6 +49,7 @@ async function nacitajAvatary(ukazNove) {
   const { data, error } = await db.rpc("moje_avatary", { p_kod: kodZiaka });
   if (error || !data) return;
   odomknuteAvatary = data.odomknute;
+  podrobnostiAvatarov = data.podrobnosti || {}; // faza24.sql (staršia databáza ich nemá)
   mojAvatar = data.avatar;
   aktualizujAvatarMenu();
 
@@ -103,6 +105,16 @@ function vykresliVyberAvatara() {
     ? "Načítavam…"
     : `Máš ${mam} z ${spolu} avatarov. Zamknuté 🔒 získaš za úspechy – pri každom je napísané za čo.`;
 
+  // Fáza 24: ako sa ráta úroveň a koľko chýba do ďalšej
+  stavUrovne = urovenZiaka(nacitajVysledky(), nastavenieUrovni); // urovne.js, vysledky.js
+  const n = nastavenieUrovni;
+  podlaId("urovenAvatara").textContent =
+    `Úroveň = priemer tvojich ${n.pocet} najlepších výsledkov (náhodné texty, knihy a testy) s presnosťou aspoň ${n.presnost} %. ` +
+    `Teraz máš ${desatinne(Math.round(stavUrovne.rychlost * 10) / 10)} slov/min` +
+    (stavUrovne.dalsia
+      ? `, do úrovne ${stavUrovne.dalsia.emoji} ${stavUrovne.dalsia.nazov} ti chýba ${desatinne(stavUrovne.chyba)}.`
+      : " – máš najvyššiu úroveň! 🎉");
+
   // Bez avatara (krúžok s písmenom)
   const bez = vytvorKartuAvatara({ id: null, nazov: "Bez avatara", za: null }, true);
   obal.appendChild(bez);
@@ -120,6 +132,11 @@ function vykresliVyberAvatara() {
   }
 }
 
+let stavUrovne = null; // urovenZiaka(): rýchlosť žiaka a koľko chýba (fáza 24)
+
+// „3. 12.“ z dátumu
+const kratkyDatum = (iso) => new Date(iso).toLocaleDateString("sk-SK", { day: "numeric", month: "numeric" });
+
 function vytvorKartuAvatara(p, odomknuty) {
   const karta = document.createElement("button");
   karta.className = "karta-avatara" + (odomknuty ? "" : " zamknuty") + (p.id === mojAvatar ? " vybrany" : "");
@@ -136,6 +153,20 @@ function vytvorKartuAvatara(p, odomknuty) {
     const za = document.createElement("div");
     za.className = "za-avatara";
     za.textContent = "🔒 " + p.za;
+    karta.appendChild(za);
+    // Pri avatare za úroveň: koľko ešte chýba
+    if (p.od !== undefined && stavUrovne && p.od > stavUrovne.rychlost) {
+      const chyba = document.createElement("div");
+      chyba.className = "chyba-avatara";
+      chyba.textContent = `chýba ti ${desatinne(Math.round((p.od - stavUrovne.rychlost) * 10) / 10)}`;
+      karta.appendChild(chyba);
+    }
+  } else if (odomknuty && p.za && p.id) {
+    // Fáza 24: aj pri odomknutom je vidieť, za čo ho žiak získal (a kedy)
+    const po = podrobnostiAvatarov[p.id] || {};
+    const za = document.createElement("div");
+    za.className = "za-avatara ziskany";
+    za.textContent = "✓ " + p.za + (po.detail ? ` – ${po.detail}` : "") + (po.datum ? `, ${kratkyDatum(po.datum)}` : "");
     karta.appendChild(za);
   }
   if (odomknuty) karta.addEventListener("click", () => vyberAvatar(p.id));

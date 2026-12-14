@@ -46,12 +46,32 @@ function vykresliUpozorneniaPrihlaseni() {
   const zoznam = document.createElement("ul");
   for (const d of tejtoTriedy) {
     const li = document.createElement("li");
-    li.textContent = `Zariadenie ${kratkeZariadenie(d.zariadenie)}: ${textZiakov(d.ziaci)} – naposledy ${formatujDatum(d.posledne)}`;
+    li.textContent = `Zariadenie ${kratkeZariadenie(d.zariadenie)}: ${textZiakov(d.ziaci)} – naposledy ${formatujDatum(d.posledne)} `;
+    // Fáza 24: napr. po skúšaní na vlastnom počítači
+    li.appendChild(tlacidlo("Zmazať záznamy zariadenia", "nebezpecne", () => zmazPrihlasenia( // admin.js
+      `Zmazať všetky prihlásenia zo zariadenia ${kratkeZariadenie(d.zariadenie)} (${textZiakov(d.ziaci)})?\n` +
+      "Hodí sa to, keď si sa za žiakov prihlasoval sám, napríklad pri skúšaní.",
+      (dotaz) => dotaz.eq("zariadenie", d.zariadenie))));
     zoznam.appendChild(li);
   }
   box.append(nadpis, vysvetlenie, zoznam);
 }
 
+
+// ----- Mazanie prihlásení (fáza 24) -----
+async function zmazPrihlasenia(otazka, filter) {
+  if (!confirm(otazka)) return;
+  const { error } = await filter(db.from("prihlasenia").delete());
+  if (error) return ukazHlasku(popisChyby(error), true);
+  ukazHlasku("Prihlásenia sú zmazané.");
+  await nacitajUpozorneniaPrihlaseni(); // prekreslí aj tabuľku žiaka
+}
+
+$("zmazatPrihlasenia").addEventListener("click", () => {
+  if (!vybranyZiak) return;
+  const ziak = vybranyZiak;
+  zmazPrihlasenia(`Zmazať všetky prihlásenia žiaka ${ziak.meno}?`, (dotaz) => dotaz.eq("ziak_id", ziak.id));
+});
 
 // ----- Tabuľka prihlásení pri žiakovi -----
 let poradiePrihlaseni = 0; // ak učiteľ rýchlo preklikáva žiakov, vykreslíme len posledného
@@ -77,6 +97,7 @@ async function vykresliPrihlaseniaZiaka(ziak) {
   }
   kontajner.classList.remove("skryty");
   $("ziadnePrihlasenia").classList.toggle("skryty", data.length > 0);
+  $("zmazatPrihlasenia").classList.toggle("skryty", data.length === 0);
 
   const telo = $("prihlaseniaRiadky");
   telo.innerHTML = "";
