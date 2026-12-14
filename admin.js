@@ -89,6 +89,7 @@ async function zobrazPodlaPrihlasenia() {
 
   if (prihlaseny) {
     nacitajStav2fa(); // zabezpecenie-admin.js
+    nacitajSkolskeSiete(); // prihlasenia-admin.js
     $("kto").textContent = data.session.user.email;
     prepniSekciu(spomen("sekcia") || "triedy");     // časť stránky pred obnovením (F5)
     prepniZalozku(spomen("zalozka") || "vysledky"); // záložka triedy pred obnovením
@@ -307,7 +308,7 @@ for (const t of document.querySelectorAll(".hlavne-zalozky button")) {
 }
 
 // ===== Nastavenia: menu vľavo, vpravo vždy jedna časť =====
-const NASTAVENIA = ["rocniky", "test", "urovne", "zaloha", "zabezpecenie"];
+const NASTAVENIA = ["rocniky", "test", "urovne", "zaloha", "siet", "zabezpecenie"];
 
 function prepniNastavenie(nazov) {
   if (!NASTAVENIA.includes(nazov)) nazov = "rocniky";

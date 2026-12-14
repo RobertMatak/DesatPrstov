@@ -110,7 +110,14 @@ function ukazLekcie() {
     const stav = stavLekcie(l.cislo);
     const dlazdica = document.createElement("button");
     dlazdica.className = "dlazdica-lekcie " + stav;
-    if (jeLekciaHotova(l.cislo)) dlazdica.classList.add("hotova");
+    if (jeLekciaHotova(l.cislo)) {
+      dlazdica.classList.add("hotova");
+      const fajka = document.createElement("span"); // fáza 23: viditeľná fajka
+      fajka.className = "fajka-lekcie";
+      fajka.textContent = "✓";
+      fajka.title = "Lekcia je splnená";
+      dlazdica.appendChild(fajka);
+    }
 
     const cislo = document.createElement("div");
     cislo.className = "cislo";
@@ -170,6 +177,12 @@ function ukazLekciu(cislo) {
     const nazov = document.createElement("div");
     nazov.className = "kapitola-nazov";
     nazov.textContent = `${c}. ${cv.nazov}`;
+    if (h > 0) { // fáza 23: splnené cvičenie má fajku
+      const fajka = document.createElement("span");
+      fajka.className = "fajka-cvicenia";
+      fajka.textContent = "✓ splnené";
+      nazov.append(" ", fajka);
+    }
     const stav = document.createElement("div");
     stav.className = "kapitola-stav";
     if (!odomknute) {

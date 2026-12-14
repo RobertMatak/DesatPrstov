@@ -116,6 +116,8 @@
 
           <!-- ===== Záložka Výsledky (riadi vysledky-admin.js) ===== -->
           <div id="zalozka-vysledky">
+            <!-- Fáza 23: jedno zariadenie mimo školy, viacerí žiaci (prihlasenia-admin.js) -->
+            <div id="upozorneniePrihlaseni" class="upozornenie-prihlaseni skryty"></div>
             <p class="sivy">Priemery sú z posledných 10 textov. Kliknutím na nadpis stĺpca zoradíš, kliknutím na žiaka zobrazíš jeho detail.</p>
             <table class="prehlad-triedy">
               <thead>
@@ -183,6 +185,18 @@
                 <p id="problemoveZnaky" class="problemove"></p>
               </div>
               <p id="ziadneData" class="sivy skryty">Zatiaľ žiadne výsledky.</p>
+
+              <!-- Fáza 23: záznam prihlásení žiaka (prihlasenia-admin.js) -->
+              <div id="prihlaseniaKontajner" class="skryty">
+                <h4>Prihlásenia</h4>
+                <p class="sivy">Kedy a odkiaľ žiak otvoril aplikáciu. 🏫 škola / 🏠 mimo školy podľa
+                  školských sietí (⚙️ Nastavenia → 🏫 Školská sieť). Záznamy sa mažú na začiatku školského roka.</p>
+                <table class="tabulka-prihlaseni">
+                  <thead><tr><th>Kedy</th><th>Miesto</th><th>Prehliadač</th><th>Zariadenie</th></tr></thead>
+                  <tbody id="prihlaseniaRiadky"></tbody>
+                </table>
+                <p id="ziadnePrihlasenia" class="sivy skryty">Zatiaľ žiadne prihlásenia.</p>
+              </div>
 
               <!-- Zoznam výsledkov žiaka s mazaním -->
               <div id="vysledkyZiakaKontajner" class="skryty">
@@ -345,6 +359,7 @@
           <li data-nastavenie="test"><span>⏱️ Test rýchlosti</span><span class="sivy">text a obdobie</span></li>
           <li data-nastavenie="urovne"><span>🐾 Úrovne a zvieratká</span><span class="sivy">hranice a vety</span></li>
           <li data-nastavenie="zaloha"><span>💾 Záloha</span><span id="menuZalohaPopis" class="sivy">všetky dáta do súboru</span></li>
+          <li data-nastavenie="siet"><span>🏫 Školská sieť</span><span id="menuSietPopis" class="sivy">škola / mimo školy</span></li>
           <li data-nastavenie="zabezpecenie"><span>🔐 Zabezpečenie</span><span id="menuZabezpeceniePopis" class="sivy">overenie kódom z mobilu</span></li>
         </ul>
       </nav>
@@ -415,6 +430,24 @@
         <button id="stiahnutZalohu">💾 Stiahnuť zálohu</button>
         <p id="stavZalohy" class="sivy"></p>
         <p id="poslednaZaloha" class="sivy"></p>
+      </section>
+
+      <!-- Školská sieť: podľa nej sa rozlíši prihlásenie v škole a mimo školy (prihlasenia-admin.js, fáza 23) -->
+      <section id="nastavenie-siet" class="karta skryty">
+        <h2>Školská sieť</h2>
+        <p class="sivy">Podľa internetového pripojenia sa pri prihlásení žiaka rozlíši, či bol <b>v škole</b> alebo
+          <b>mimo školy</b>. Na počítači v škole klikni na tlačidlo nižšie – a to v každej budove či sieti zvlášť
+          (napr. učebňa, Wi-Fi), ak má škola viac pripojení. IP adresy žiakov sa nikde neukladajú.</p>
+        <p id="aktualnaSiet" class="aktualna-siet"></p>
+        <div class="riadok-siete">
+          <input id="nazovSiete" maxlength="60" placeholder="Názov, napr. Budova A – učebňa">
+          <button id="pridatSiet">🏫 Toto je školská sieť</button>
+        </div>
+        <table class="tabulka-sieti">
+          <thead><tr><th>Názov</th><th>Adresa</th><th>Pridaná</th><th></th></tr></thead>
+          <tbody id="zoznamSieti"></tbody>
+        </table>
+        <p id="ziadneSiete" class="sivy">Zatiaľ nemáš uloženú žiadnu školskú sieť – všetky prihlásenia budú „mimo školy“.</p>
       </section>
 
       <!-- Zabezpečenie: dvojstupňové overenie (riadi zabezpecenie-admin.js, fáza 22) -->
@@ -578,7 +611,8 @@
   <script src="avatar-admin.js"></script>   <!-- zmena a zrušenie avatara žiaka -->
   <script src="zaloha-admin.js"></script>   <!-- záloha všetkých dát do súboru JSON -->
   <script src="import-admin.js"></script>
-  <script src="zabezpecenie-admin.js"></script> <!-- dvojstupňové overenie učiteľa (fáza 22) -->   <!-- import žiakov zo zoznamu z EduPage (pdf.js sa načíta až pri PDF) -->
+  <script src="zabezpecenie-admin.js"></script>
+  <script src="prihlasenia-admin.js"></script> <!-- záznam prihlásení, školská sieť (fáza 23) --> <!-- dvojstupňové overenie učiteľa (fáza 22) -->   <!-- import žiakov zo zoznamu z EduPage (pdf.js sa načíta až pri PDF) -->
   <script src="texty-admin.js"></script>
   <script src="dlzky-admin.js"></script>
   <script src="knihy-admin.js"></script>

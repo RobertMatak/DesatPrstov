@@ -97,6 +97,25 @@
           <span class="stat-presnost">Presnosť: <strong id="zivaPresnost">100</strong> %<span id="cielPresnosti"></span></span>
           <span>Chyby: <strong id="zivaChyby">0</strong></span>
           <span>Čas: <strong id="zivyCas">0:00</strong></span>
+          <!-- Fáza 23: bublina s nápovedou, čo robiť (pomoc-pisania.js) -->
+          <button id="pomocTlacidlo" class="pomoc-tlacidlo" title="Čo mám robiť?" aria-label="Čo mám robiť?">💬❔</button>
+        </div>
+
+        <!-- Fáza 23: upozornenie na zapnutý Caps Lock (pomoc-pisania.js) -->
+        <div id="capsLock" class="caps-lock skryty" role="alert">⚠️ Máš zapnutý <b>Caps Lock</b> – stlač ho, aby si ho vypol.</div>
+
+        <div class="pomoc-pisania">
+          <div id="pomocBublina" class="pomoc-bublina skryty" role="dialog" aria-label="Ako sa píše">
+            <button id="pomocZavriet" class="pomoc-zavriet" aria-label="Zavrieť">×</button>
+            <strong>Ako sa píše?</strong>
+            <ol>
+              <li>Napíš písmeno, ktoré svieti <span class="ukazka-zlta">na žlto</span>.</li>
+              <li>Na klávesnici dole uvidíš, ktorý kláves stlačiť a ktorým prstom (podľa farby).</li>
+              <li>Keď ho napíšeš správne, žltá sa posunie na ďalšie písmeno. Ak sa pomýliš,
+                písmeno zablikne načerveno – skús to znova.</li>
+            </ol>
+            <p>Prsty drž na základnom rade: ľavý ukazovák na <b>F</b>, pravý na <b>J</b> – majú hrbolček.</p>
+          </div>
         </div>
 
         <!-- Sem JavaScript vloží text na prepisovanie, každé písmeno zvlášť -->
@@ -177,8 +196,12 @@
         <h1 id="nadpisLekcie"></h1>
         <div id="hviezdyLekcie" class="hviezdy-lekcie"></div>
         <p id="tipLekcie" class="tip-lekcie"></p>
+        <!-- Fáza 23: na širokej obrazovke cvičenia vľavo a rebríček vpravo -->
+        <div class="lekcia-stlpce">
+        <div class="lekcia-lavy">
         <div id="klavesnicaLekcie" class="klavesnica mala"></div>
         <ol id="zoznamCviceni" class="zoznam-kapitol"></ol>
+        </div>
 
         <!-- Rebríček lekcie: miesto v triede a v škole (riadi lekcie.js) -->
         <section id="rebricekLekcie" class="rebricek-lekcie skryty">
@@ -193,6 +216,7 @@
             <div id="rebricekSkola"></div>
           </div>
         </section>
+        </div>
       </section>
 
       <!-- ===== Obrazovka: test rýchlosti (riadi test.js) ===== -->
@@ -327,6 +351,7 @@
   <script src="avatar-ziak.js"></script>      <!-- avatar žiaka: menu, Domov, výber, nové avatary -->
   <script src="top5.js"></script>             <!-- TOP 5 v triede: stupeň víťazov -->
   <script src="domov.js"></script>            <!-- domov s dlaždicami -->
+  <script src="pomoc-pisania.js"></script>    <!-- fáza 23: bublina s nápovedou, Caps Lock -->
   <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
 </body>
 </html>

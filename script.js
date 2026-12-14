@@ -35,6 +35,7 @@ function zacniCvicenie() {
   vykresliText();
   aktualizujStaty();
   ukazDalsiKlaves();
+  ukazPomocNaZaciatku(); // pomoc-pisania.js: nováčikom sa bublina otvorí sama
   vstup.focus();
 }
 
@@ -106,6 +107,7 @@ function spracujZnak(znak) {
   zapisUhoz(ZNAKY[pozicia], dobre); // chyby.js
 
   if (dobre) {
+    skryPomoc(); // pomoc-pisania.js: po prvom správnom písmene bublina zmizne
     span.classList.add("spravne");
     if (chybaNaPozicii) span.classList.add("opravene"); // tu bola chyba
   } else {

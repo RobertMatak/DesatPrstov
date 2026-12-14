@@ -1302,3 +1302,120 @@ button.male { font-size: 14px; padding: 6px 12px; }
 @media (prefers-reduced-motion: reduce) {
   .miesto-stupna .blok, .miesto-stupna > :not(.blok) { animation: none; }
 }
+
+/* =====================================================================
+   Fáza 23: pomoc pri písaní, Caps Lock, fajky, stĺpce lekcie, tlačidlá späť
+   ===================================================================== */
+.staty { align-items: center; }
+.pomoc-tlacidlo {
+  margin: 0 0 0 auto;
+  padding: 4px 10px;
+  font-size: 18px;
+  background: white;
+  color: #222;
+  border: 2px solid #e0d9c6;
+  border-radius: 20px;
+  line-height: 1.2;
+}
+.pomoc-tlacidlo:hover { border-color: #f2b01e; }
+.pomoc-pisania { position: relative; height: 0; }
+.pomoc-bublina {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  z-index: 20;
+  width: min(440px, 92%);
+  box-sizing: border-box;
+  background: #fffbea;
+  border: 2px solid #f2b01e;
+  border-radius: 14px;
+  padding: 14px 18px 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.pomoc-bublina::before { /* šípka hore k tlačidlu 💬❔ */
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 26px;
+  border: 9px solid transparent;
+  border-top: 0;
+  border-bottom-color: #f2b01e;
+}
+.pomoc-bublina ol { margin: 8px 0; padding-left: 22px; }
+.pomoc-bublina li { margin-bottom: 4px; }
+.pomoc-bublina p { margin: 6px 0 4px; color: #555; font-size: 15px; }
+.pomoc-zavriet {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  margin: 0;
+  padding: 0 8px;
+  background: none;
+  color: #777;
+  font-size: 22px;
+  line-height: 1;
+}
+.ukazka-zlta { background: #ffd54a; padding: 0 4px; border-radius: 4px; font-weight: bold; }
+
+.caps-lock {
+  margin: 0 0 10px;
+  padding: 10px 16px;
+  background: #d9443b;
+  color: white;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  animation: caps-blik 1.2s ease-in-out infinite alternate;
+}
+@keyframes caps-blik { from { opacity: 1; } to { opacity: 0.75; } }
+.klaves.caps-zapnuty { background: #d9443b !important; color: white !important; }
+
+/* Fajky pri splnených lekciách a cvičeniach */
+.dlazdica-lekcie { position: relative; }
+.fajka-lekcie {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2a8a3e;
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+  line-height: 28px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.fajka-cvicenia {
+  font-size: 13px;
+  color: white;
+  background: #2a8a3e;
+  padding: 1px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+/* Tlačidlá späť ostávajú pri posúvaní stále navrchu */
+#spatNaLekcie, #spatNaKnihy, #spatZAvatara {
+  position: sticky;
+  top: 10px;
+  z-index: 15;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Široká obrazovka: v lekcii cvičenia vľavo, rebríček vpravo */
+@media (min-width: 1450px) {
+  main:has(#obrazovka-lekcia:not(.skryty)) { max-width: 1260px; }
+  .lekcia-stlpce {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .lekcia-stlpce .rebricek-lekcie { margin-top: 0; }
+  .lekcia-stlpce .rebricek-tabulky { grid-template-columns: 1fr; }
+  .lekcia-stlpce #klavesnicaLekcie { margin-top: 0; }
+}

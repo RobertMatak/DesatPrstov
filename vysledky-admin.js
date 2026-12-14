@@ -105,6 +105,7 @@ async function nacitajVysledkyTriedy() {
   vykresliPrehlad();
   vykresliAnalyzu();
   aktualizujCakajuceTriedy();
+  nacitajUpozorneniaPrihlaseni(); // prihlasenia-admin.js
 }
 
 
@@ -387,6 +388,7 @@ function vykresliAnalyzu() {
   $("ziadneData").classList.toggle("skryty", !ziadneData);
 
   if (jeZiak) vykresliVysledkyZiaka(vsetkyVysledkyTriedy.filter((r) => r.ziak_id === vybranyZiak.id));
+  vykresliPrihlaseniaZiaka(jeZiak ? vybranyZiak : null); // prihlasenia-admin.js
 }
 
 // Súhrn pre žiaka: náhodné texty, knihy a lekcie zvlášť

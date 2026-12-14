@@ -22,6 +22,47 @@ async function znackaKodu(kod) {
   }
 }
 
+// ----- Fáza 23: záznam prihlásenia (škola / mimo školy, prehliadač, zariadenie) -----
+// Zariadenie dostane raz náhodné označenie (nie je v ňom nič o žiakovi ani počítači),
+// aby učiteľ videl, či sa žiak prihlásil z toho istého alebo iného zariadenia.
+const KLUC_ZARIADENIE = "desatPrstov.zariadenie";
+
+function oznacenieZariadenia() {
+  try {
+    let id = localStorage.getItem(KLUC_ZARIADENIE);
+    if (!/^[a-z0-9]{8}$/.test(id || "")) {
+      const ZNAKY_ID = "abcdefghijkmnpqrstuvwxyz23456789";
+      id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => ZNAKY_ID[b % 32]).join("");
+      localStorage.setItem(KLUC_ZARIADENIE, id);
+    }
+    return id;
+  } catch (chyba) {
+    return null;
+  }
+}
+
+function popisPrehliadaca() {
+  const ua = navigator.userAgent;
+  const prehliadac = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera"
+    : /Firefox|FxiOS/.test(ua) ? "Firefox" : /Chrome|CriOS/.test(ua) ? "Chrome"
+    : /Safari/.test(ua) ? "Safari" : "iný prehliadač";
+  const system = /iPhone/.test(ua) ? "iPhone"
+    : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad"
+    : /Android/.test(ua) ? "Android" : /CrOS/.test(ua) ? "Chromebook"
+    : /Windows/.test(ua) ? "Windows" : /Mac OS X|Macintosh/.test(ua) ? "Mac"
+    : /Linux/.test(ua) ? "Linux" : "iný systém";
+  return `${prehliadac}, ${system}`;
+}
+
+// Nečakáme na odpoveď – keď sa zápis nepodarí (napr. bez internetu), nič sa nedeje
+function zaznamenajPrihlasenie(kod) {
+  try {
+    db.rpc("zaznamenaj_prihlasenie", {
+      p_kod: kod, p_prehliadac: popisPrehliadaca(), p_zariadenie: oznacenieZariadenia(),
+    }).then(() => {}, () => {});
+  } catch (chyba) {}
+}
+
 // Staršie verzie ukladali do trvalej pamäti aj samotný kód – nahradíme ho odtlačkom
 function prepisStareZaznamy(kod) {
   for (const kluc of [KLUC_OSLAVENA, KLUC_ZNAME_AVATARY, KLUC_POSLEDNA_KNIHA]) {
@@ -59,6 +100,7 @@ async function prihlas(kod) {
   if (ziak === null) return "Tento kód nepoznám. Skontroluj ho na kartičke.";
 
   kodZiaka = kod;
+  zaznamenajPrihlasenie(kod); // fáza 23
   znackaZiaka = await znackaKodu(kod);
   prepisStareZaznamy(kod);
   try {
