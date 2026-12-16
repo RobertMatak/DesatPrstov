@@ -12,6 +12,7 @@ function popisAktivity() {
   if (aktualnyTest) return "test rýchlosti";                                    // test.js
   if (aktualneCvicenie) return `lekcia ${aktualneCvicenie.lekcia} / ${aktualneCvicenie.cvicenie}`; // lekcie.js
   if (aktualnaKapitola) return "kniha" + (aktualnaKniha ? ": " + aktualnaKniha.nazov : ""); // kniznica.js
+  if (aktualnePrecvicovanie) return "precvičovanie"; // precvicovanie.js
   return "náhodný text";
 }
 

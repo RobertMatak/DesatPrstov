@@ -27,6 +27,7 @@ const TABULKY_ZALOHY = [
   ["odomknute_avatary", ["ziak_id", "avatar"]],
   ["prihlasenia", ["id"]],     // fáza 23
   ["skolske_siete", ["id"]],   // fáza 23
+  ["nastavenia_ucitela", ["ucitel_id"]], // fáza 26
 ];
 
 // Celá tabuľka po 1000 riadkoch (nacitajVsetko je z vysledky-admin.js)

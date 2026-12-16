@@ -90,6 +90,7 @@ function spracujZnak(znak) {
   const span = textEl.children[pozicia];
   const dobre = znak === ZNAKY[pozicia];
 
+  if (!dobre) zvukChyby(); // zvuky.js: „ťuk“, ak má žiak zvuky zapnuté (fáza 26)
   if (!dobre && !aktualnyTest) {
     if (!chybaNaPozicii) {
       chybaNaPozicii = true;
@@ -172,6 +173,7 @@ function koniec() {
     if (predtym !== null && staty.rychlost > predtym.rekord) {
       rekordEl.classList.remove("skryty");
     }
+    if (aktualnyTest) maxTestuPred = maxTestuVRoku(nacitajVysledky()); // test.js: maximum pred týmto pokusom (fáza 26)
     const klavesy = ulozStatistikuKlavesov(); // chyby.js: štatistika z tohto textu
     ulozVysledok({                              // vysledky.js: do pamäte a na server
       datum: new Date().toISOString(),
@@ -179,12 +181,15 @@ function koniec() {
         ? `Test rýchlosti ${aktualnyTest.nazov}`
         : aktualneCvicenie                      // lekcie.js
         ? `Lekcia ${aktualneCvicenie.lekcia}, cvičenie ${aktualneCvicenie.cvicenie}`
+        : aktualnePrecvicovanie                 // precvicovanie.js
+        ? `Precvičovanie: ${aktualnePrecvicovanie.znaky.join(", ")}`
         : aktualnyText.split(" ").slice(0, 3).join(" ") + "…",
       rychlost: staty.rychlost,                 // slov za minútu
       presnost: staty.presnost,
       chyby: pocetChyb,
       sekundy: Math.round(staty.sekundy),
-      druh: aktualnyTest ? "test" : aktualneCvicenie ? "lekcia" : aktualnaKapitola ? "kniha" : "nahodne", // test.js, lekcie.js, kniznica.js
+      druh: aktualnyTest ? "test" : aktualneCvicenie ? "lekcia" : aktualnaKapitola ? "kniha"
+        : aktualnePrecvicovanie ? "precvicovanie" : "nahodne", // test.js, lekcie.js, kniznica.js, precvicovanie.js
       test_id: aktualnyTest ? aktualnyTest.id : null,
       kapitola_id: aktualnaKapitola ? aktualnaKapitola.id : null,
       lekcia: aktualneCvicenie ? aktualneCvicenie.lekcia : null,

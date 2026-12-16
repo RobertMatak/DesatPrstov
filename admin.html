@@ -361,6 +361,7 @@
           <li data-nastavenie="rocniky"><span>📏 Ročníky</span><span class="sivy">dĺžky, presnosť, lekcie</span></li>
           <li data-nastavenie="test"><span>⏱️ Test rýchlosti</span><span class="sivy">text a obdobie</span></li>
           <li data-nastavenie="urovne"><span>🐾 Úrovne a zvieratká</span><span class="sivy">hranice a vety</span></li>
+          <li data-nastavenie="zvuky"><span>🔔 Zvuky</span><span id="menuZvukyPopis" class="sivy">ťuk pri chybe, gong</span></li>
           <li data-nastavenie="zaloha"><span>💾 Záloha</span><span id="menuZalohaPopis" class="sivy">všetky dáta do súboru</span></li>
           <li data-nastavenie="siet"><span>🏫 Školská sieť</span><span id="menuSietPopis" class="sivy">škola / mimo školy</span></li>
           <li data-nastavenie="zabezpecenie"><span>🔐 Zabezpečenie</span><span id="menuZabezpeceniePopis" class="sivy">overenie kódom z mobilu</span></li>
@@ -454,6 +455,16 @@
       </section>
 
       <!-- Zabezpečenie: dvojstupňové overenie (riadi zabezpecenie-admin.js, fáza 22) -->
+      <section id="nastavenie-zvuky" class="karta skryty">
+        <h2>Zvuky žiakov</h2>
+        <p class="sivy">Žiak si na stránke <b>Môj avatar</b> môže zapnúť zvuky: tichý „ťuk“ pri každom zlom písmene
+          a gong na konci testu rýchlosti. Predvolene sú vypnuté. Ak v triede nemáte slúchadlá,
+          môžeš ich tu vypnúť všetkým svojim žiakom naraz.</p>
+        <p id="chybaTabulkyZvukov" class="chyba skryty">Najprv spusti v Supabase súbor faza26.sql.</p>
+        <label class="prepinac-riadok"><input type="checkbox" id="povolitZvuky" checked> Povoliť žiakom zvuky</label>
+        <p id="stavZvukov" class="sivy"></p>
+      </section>
+
       <section id="nastavenie-zabezpecenie" class="karta skryty">
         <h2>Zabezpečenie</h2>
         <p class="sivy">Dvojstupňové overenie: pri prihlásení okrem hesla zadáš aj 6-miestny kód z aplikácie
@@ -616,7 +627,8 @@
   <script src="import-admin.js"></script>
   <script src="zabezpecenie-admin.js"></script>
   <script src="prihlasenia-admin.js"></script>
-  <script src="aktivita-admin.js"></script> <!-- 🟢 kto práve píše (fáza 25) --> <!-- záznam prihlásení, školská sieť (fáza 23) --> <!-- dvojstupňové overenie učiteľa (fáza 22) -->   <!-- import žiakov zo zoznamu z EduPage (pdf.js sa načíta až pri PDF) -->
+  <script src="aktivita-admin.js"></script>
+  <script src="zvuky-admin.js"></script> <!-- zvuky žiakov: povoliť / vypnúť všetkým (fáza 26) --> <!-- 🟢 kto práve píše (fáza 25) --> <!-- záznam prihlásení, školská sieť (fáza 23) --> <!-- dvojstupňové overenie učiteľa (fáza 22) -->   <!-- import žiakov zo zoznamu z EduPage (pdf.js sa načíta až pri PDF) -->
   <script src="texty-admin.js"></script>
   <script src="dlzky-admin.js"></script>
   <script src="knihy-admin.js"></script>

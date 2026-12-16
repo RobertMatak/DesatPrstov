@@ -411,11 +411,12 @@ function vykresliSuhrnDruhov(vysledky) {
     { nazov: "Knihy", druh: "kniha" },
     { nazov: "Lekcie", druh: "lekcia" },
     { nazov: "Test rýchlosti", druh: "test" },
+    { nazov: "Precvičovanie", druh: "precvicovanie" },
   ];
   for (const d of druhy) {
     const v = vysledky.filter((r) => (r.druh || "nahodne") === d.druh);
     const z = zhrnutie(v); // vysledky.js
-    const hranica = d.druh === "test" ? 80 : potrebna; // test: pokus sa ráta pri presnosti aspoň 80 % (faza12.sql)
+    const hranica = d.druh === "test" ? 80 : d.druh === "precvicovanie" ? 95 : potrebna; // precvičovanie: 95 % ako pri Mechanikovi; test: pokus sa ráta pri presnosti aspoň 80 % (faza12.sql)
     const uspesne = d.druh !== "nahodne"
       ? `${v.filter((r) => r.presnost >= hranica).length} z ${v.length} (aspoň ${hranica} %)`
       : "–";
@@ -513,7 +514,8 @@ function vykresliVysledkyZiaka(vysledky) {
     if (noveVysledky.has(v.id)) tr.classList.add("blik"); // práve prišiel (naživo)
     const druh = v.druh === "kniha" ? "📚 " + popisKapitoly(v.kapitola_id)
       : v.druh === "lekcia" ? `⌨️ Lekcia ${v.lekcia}, cv. ${v.cvicenie}`
-      : v.druh === "test" ? "⏱️ Test rýchlosti" : "náhodný";
+      : v.druh === "test" ? "⏱️ Test rýchlosti"
+      : v.druh === "precvicovanie" ? "🎯 Precvičovanie" : "náhodný";
     // Pri lekcii je namiesto začiatku textu názov cvičenia (napr. „Spolu so staršími“)
     const cvicenie = v.druh === "lekcia" && v.lekcia >= 1 && v.lekcia <= POCET_LEKCII
       ? cviceniaLekcie(v.lekcia)[v.cvicenie - 1] : null; // lekcie-obsah.js

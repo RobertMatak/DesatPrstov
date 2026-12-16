@@ -548,6 +548,68 @@ const KRESBY = {
     ${hviezda(48, 34, 4, "#fdd835")}${hviezda(58, 24, 2.5, "#fdd835")}
     <path d="M68 76 L90 60" stroke="#b0bec5" stroke-width="7" stroke-linecap="round"/><path d="M88 61 L94 57" stroke="#78909c" stroke-width="9" stroke-linecap="round"/>`],
 
+
+  // ===== Fáza 26: vytrvalosť a precvičovanie =====
+  medaila_bronz: ["#f6ebe0", `
+    <path d="M28 0 L46 42 L38 46 L16 0Z" fill="#1e88e5"/><path d="M72 0 L54 42 L62 46 L84 0Z" fill="#e53935"/>
+    <path d="M28 0 L33 0 L48 38 L44 40Z" fill="#fff" opacity=".5"/>
+    <circle cx="50" cy="64" r="27" fill="#cd7f32" stroke="#8d5524" stroke-width="4"/>
+    <circle cx="50" cy="64" r="19" fill="#e3a468" stroke="#8d5524" stroke-width="1.5" stroke-dasharray="2 3"/>
+    ${hviezda(50, 65, 13, "#8d5524")}${hviezda(50, 64, 11, "#cd7f32")}
+    <path d="M32 50 Q38 42 48 40" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`],
+  medaila_striebro: ["#eef1f5", `
+    <path d="M28 0 L46 42 L38 46 L16 0Z" fill="#1e88e5"/><path d="M72 0 L54 42 L62 46 L84 0Z" fill="#e53935"/>
+    <path d="M28 0 L33 0 L48 38 L44 40Z" fill="#fff" opacity=".5"/>
+    <circle cx="50" cy="64" r="27" fill="#c3c8d0" stroke="#7d858f" stroke-width="4"/>
+    <circle cx="50" cy="64" r="19" fill="#e6e9ee" stroke="#7d858f" stroke-width="1.5" stroke-dasharray="2 3"/>
+    ${hviezda(50, 65, 13, "#7d858f")}${hviezda(50, 64, 11, "#c3c8d0")}
+    <path d="M32 50 Q38 42 48 40" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`],
+  medaila_zlato: ["#fff8e1", `
+    <path d="M28 0 L46 42 L38 46 L16 0Z" fill="#1e88e5"/><path d="M72 0 L54 42 L62 46 L84 0Z" fill="#e53935"/>
+    <path d="M28 0 L33 0 L48 38 L44 40Z" fill="#fff" opacity=".5"/>
+    <circle cx="50" cy="64" r="27" fill="#f9c623" stroke="#b88600" stroke-width="4"/>
+    <circle cx="50" cy="64" r="19" fill="#ffe38a" stroke="#b88600" stroke-width="1.5" stroke-dasharray="2 3"/>
+    ${hviezda(50, 65, 13, "#b88600")}${hviezda(50, 64, 11, "#f9c623")}
+    <path d="M32 50 Q38 42 48 40" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`],
+
+  jednotka: ["#fff3cd", `
+    <rect x="16" y="10" width="68" height="82" rx="4" fill="#fffdf5" stroke="#e0c070" stroke-width="2"/>
+    <rect x="22" y="16" width="56" height="70" rx="2" fill="none" stroke="#f2dca0" stroke-width="1.5"/>
+    <path d="M30 24 H70 M34 30 H66" stroke="#d7c49a" stroke-width="2" stroke-linecap="round"/>
+    <text x="50" y="80" font-size="56" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" fill="#f9c623" stroke="#b88600" stroke-width="2">1</text>
+    <path d="M70 80 L66 98 L72 94 L76 99 L77 82Z" fill="#e53935"/>
+    <circle cx="74" cy="78" r="9" fill="#e53935" stroke="#b71c1c" stroke-width="1.5"/>
+    ${hviezda(74, 78, 5, "#fdd835")}`],
+
+  mechanik: ["#e3f2fd", `
+    ${ramena("#1565c0")}
+    <path d="M38 76 L38 100 M62 76 L62 100" stroke="#0d47a1" stroke-width="5"/>
+    <rect x="44" y="86" width="12" height="8" rx="1" fill="#0d47a1"/>
+    ${kratkeVlasy("#5d4037", 56)}
+    ${tvar({ y: 56 })}
+    <ellipse cx="60" cy="64" rx="4" ry="2.5" fill="#455a64" opacity=".35"/>
+    <path d="M27 46 Q30 26 50 26 Q70 26 73 46Z" fill="#e53935"/>
+    <path d="M70 44 L86 46 Q84 40 70 40Z" fill="#b71c1c"/>
+    <g transform="rotate(-30 84 76)">
+      <rect x="81" y="66" width="6" height="30" rx="2" fill="#90a4ae"/>
+      <path d="M77 58 Q84 50 91 58 L88 62 L86 57 L82 57 L80 62Z" fill="#90a4ae"/>
+    </g>`],
+
+  mechanicka: ["#fff3e0", `
+    ${ramena("#ef6c00")}
+    <path d="M38 76 L38 100 M62 76 L62 100" stroke="#e65100" stroke-width="5"/>
+    <rect x="44" y="86" width="12" height="8" rx="1" fill="#e65100"/>
+    ${dlheVlasy("#3e2723", 56)}
+    ${tvar({ y: 56 })}
+    <ellipse cx="41" cy="64" rx="4" ry="2.5" fill="#455a64" opacity=".35"/>
+    <path d="M27 46 Q30 28 50 28 Q70 28 73 46 Q50 38 27 46Z" fill="#e53935"/>
+    <circle cx="40" cy="38" r="2" fill="#fff"/><circle cx="52" cy="34" r="2" fill="#fff"/><circle cx="63" cy="39" r="2" fill="#fff"/>
+    <path d="M71 40 Q82 34 84 42 Q78 44 72 46Z" fill="#e53935"/>
+    <g transform="rotate(30 18 78)">
+      <rect x="15" y="60" width="6" height="16" rx="2" fill="#fdd835"/>
+      <rect x="17" y="76" width="2.5" height="20" fill="#90a4ae"/>
+    </g>`],
+
 };
 
 // Kreslená postavička ako SVG (s kruhovým orezom); id kvôli jedinečnému orezu na stránke
@@ -613,6 +675,18 @@ const EMOJI_ZA_USPECHY = [
   { id: "o:hviezda", emoji: "⭐", nazov: "Hviezda", za: "všetky lekcie tohto roka splnené" },
 ];
 
+// Fáza 26: za vytrvalosť (to isté cvičenie lekcie zopakované N-krát) a za precvičovanie
+const AVATARY_ZA_VYTRVALOST = [
+  { id: "o:zemiak", emoji: "🥔", nazov: "Zemiaková medaila", za: "to isté cvičenie 5-krát" },
+  { id: "p:medaila_bronz", kresba: "medaila_bronz", nazov: "Bronzová medaila", za: "to isté cvičenie 10-krát" },
+  { id: "p:medaila_striebro", kresba: "medaila_striebro", nazov: "Strieborná medaila", za: "to isté cvičenie 25-krát" },
+  { id: "p:medaila_zlato", kresba: "medaila_zlato", nazov: "Zlatá medaila za vytrvalosť", za: "to isté cvičenie 50-krát" },
+  { id: "p:jednotka", kresba: "jednotka", nazov: "Zlatá jednotka", za: "to isté cvičenie 100-krát – vďaka tvojej vytrvalosti máš 1 z informatiky" },
+  { id: "o:terc", emoji: "🎯", nazov: "Terč", za: "prvé precvičovanie problémových kláves" },
+  { id: "p:mechanik", kresba: "mechanik", nazov: "Mechanik", za: "10 precvičovaní problémových kláves s presnosťou aspoň 95 %" },
+  { id: "p:mechanicka", kresba: "mechanicka", nazov: "Mechanička", za: "10 precvičovaní problémových kláves s presnosťou aspoň 95 %" },
+];
+
 // ===== Katalóg všetkých avatarov (výber u žiaka aj u učiteľa) =====
 // Každá položka: { id, nazov, za (null = voľný), emoji alebo kresba,
 //                  od (len pri avataroch za úroveň: potrebná rýchlosť v slovách/min) }
@@ -636,6 +710,10 @@ function katalogAvatarov(nast) {
       polozky: EMOJI_ZA_USPECHY.map((o) => ({ id: o.id, nazov: o.nazov, za: o.za, emoji: o.emoji })),
     },
     {
+      nadpis: "Za vytrvalosť a precvičovanie", popis: "Za opakovanie toho istého cvičenia a za precvičovanie problémových kláves (Moje výsledky).",
+      polozky: AVATARY_ZA_VYTRVALOST.map((a) => ({ ...a })),
+    },
+    {
       nadpis: "Postavičky za úspechy", popis: "Za vyššie úrovne, prvé miesta, rekordy a dopísané knihy.",
       polozky: AVATARY_ZA_USPECHY.map((p) => {
         // Pri úrovniach ukážeme aktuálny názov úrovne a rýchlosť z nastavenia učiteľa
@@ -652,7 +730,7 @@ function katalogAvatarov(nast) {
   ];
 }
 
-const ODZNAKY = { zlato: "🥇", koruna: "👑", hviezda: "⭐" };
+const ODZNAKY = { zlato: "🥇", koruna: "👑", hviezda: "⭐", zemiak: "🥔", terc: "🎯" };
 const FARBY_PISMEN = ["#5c6bc0", "#26a69a", "#ef6c00", "#ab47bc", "#43a047", "#e53935", "#00838f", "#8d6e63"];
 
 // Kruh s avatarom: emoji, kreslená postavička, alebo prvé písmeno mena (bez avatara)

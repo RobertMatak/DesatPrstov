@@ -226,7 +226,6 @@
         <p id="popisTestu" class="navod"></p>
         <div class="ovladanie-testu">
           <button id="zacatTest" class="skryty">Začať test</button>
-          <button id="zvukTestu" class="druhotne" title="Zvuk na konci testu (gong po uplynutí minúty)">🔕 Zvuk na konci: vypnutý</button>
           <button id="top5Testu" class="druhotne" title="Najlepší v triede zo všetkých testov tohto roka">🏆 TOP 5 v triede</button>
         </div>
         <section class="rebricek-lekcie">
@@ -242,7 +241,11 @@
       <!-- ===== Obrazovka: výber avatara (riadi avatar-ziak.js) ===== -->
       <section id="obrazovka-avatar" class="skryty">
         <button id="spatZAvatara" class="druhotne">← Domov</button>
-        <h1>Môj avatar</h1>
+        <div class="nadpis-avatara">
+          <h1>Môj avatar</h1>
+          <!-- Fáza 26: zvuky žiaka (zvuky.js) -->
+          <button id="zvukyPrepinac" class="zvuky-prepinac">🔕 Zvuky vypnuté</button>
+        </div>
         <p id="popisAvatara" class="navod"></p>
         <p id="urovenAvatara" class="uroven-avatara"></p> <!-- fáza 24: ako sa ráta úroveň, koľko chýba -->
         <div id="vyberAvatara"></div>
@@ -291,6 +294,9 @@
             <p class="navod">Čím červenejší kláves, tým častejšie sa na ňom mýliš. Prejdi myšou nad kláves pre podrobnosti.</p>
             <div id="mapaChyb" class="klavesnica mala"></div>
             <p id="problemoveZnaky" class="problemove"></p>
+            <!-- Fáza 26: precvičovanie problémových kláves (precvicovanie.js) -->
+            <button id="zacatPrecvicovanie">🎯 Precvičovanie problémových kláves</button>
+            <p id="infoPrecvicovania" class="navod"></p>
           </div>
 
           <table id="tabulka" class="skryty">
@@ -353,8 +359,10 @@
   <script src="avatar-ziak.js"></script>      <!-- avatar žiaka: menu, Domov, výber, nové avatary -->
   <script src="top5.js"></script>             <!-- TOP 5 v triede: stupeň víťazov -->
   <script src="domov.js"></script>            <!-- domov s dlaždicami -->
-  <script src="pomoc-pisania.js"></script>
-  <script src="aktivita.js"></script>         <!-- fáza 25: učiteľ vidí, kto práve píše -->    <!-- fáza 23: bublina s nápovedou, Caps Lock -->
+  <script src="pomoc-pisania.js"></script>    <!-- fáza 23: bublina s nápovedou, Caps Lock -->
+  <script src="aktivita.js"></script>         <!-- fáza 25: učiteľ vidí, kto práve píše -->
+  <script src="zvuky.js"></script>            <!-- fáza 26: ťuk pri chybe, gong, prepínač -->
+  <script src="precvicovanie.js"></script>    <!-- fáza 26: problémové klávesy -->
   <script src="ziak.js"></script>             <!-- prihlásenie žiaka, spúšťa aplikáciu -->
 </body>
 </html>

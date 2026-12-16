@@ -155,7 +155,9 @@ function ukazObrazovku(nazov) {
   }
   // Ktorá položka menu svieti: písanie kapitoly a kniha patria k Príbehom,
   // písanie cvičenia a lekcia k Lekciám (aktualneCvicenie je v lekcie.js)
+  if (nazov !== "pisanie") aktualnePrecvicovanie = null; // precvicovanie.js: odišiel z precvičovania
   const menu = nazov === "avatar" ? "domov"
+    : nazov === "pisanie" && aktualnePrecvicovanie ? "vysledky"
     : nazov === "vysledky" || nazov === "rekordy" || nazov === "domov" ? nazov
     : nazov === "test" || (nazov === "pisanie" && aktualnyTest) ? "test" // test.js
     : nazov === "lekcie" || nazov === "lekcia" || (nazov === "pisanie" && aktualneCvicenie) ? "lekcie"
@@ -177,6 +179,7 @@ function ukazObrazovku(nazov) {
 // Otvorí časť aplikácie podľa položky menu (volá aj domov.js z dlaždíc)
 function otvorCast(cast) {
   if (cast === "nahodne") {
+    aktualnePrecvicovanie = null; // precvicovanie.js
     aktualnaKapitola = null;
     aktualneCvicenie = null; // lekcie.js
     aktualnyTest = null;     // test.js
@@ -300,7 +303,8 @@ function ukazKnihu(kniha) {
 
 // Tlačidlo späť nad textom: z cvičenia na lekciu, z kapitoly na knihu
 podlaId("spatNaKapitoly").addEventListener("click", () => {
-  if (aktualnyTest) ukazTest();                              // test.js
+  if (aktualnePrecvicovanie) ukazObrazovku("vysledky");      // precvicovanie.js
+  else if (aktualnyTest) ukazTest();                         // test.js
   else if (aktualneCvicenie) ukazLekciu(aktualneCvicenie.lekcia); // lekcie.js
   else ukazKnihu(aktualnaKniha);
 });

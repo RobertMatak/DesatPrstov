@@ -97,6 +97,7 @@ async function zobrazPodlaPrihlasenia() {
     await nacitajDlzky();  // dlzky-admin.js
     await nacitajTesty();  // testy-admin.js
     await nacitajUrovne(); // urovne-admin.js (pred triedami: stĺpec Úroveň v prehľade)
+    nacitajZvuky();        // zvuky-admin.js (fáza 26)
     spustiNazivo();        // vysledky-admin.js: nové výsledky sa zobrazia samy
     await nacitajTexty();  // texty-admin.js
     await nacitajKnihy();  // knihy-admin.js
@@ -308,7 +309,7 @@ for (const t of document.querySelectorAll(".hlavne-zalozky button")) {
 }
 
 // ===== Nastavenia: menu vľavo, vpravo vždy jedna časť =====
-const NASTAVENIA = ["rocniky", "test", "urovne", "zaloha", "siet", "zabezpecenie"];
+const NASTAVENIA = ["rocniky", "test", "urovne", "zvuky", "zaloha", "siet", "zabezpecenie"];
 
 function prepniNastavenie(nazov) {
   if (!NASTAVENIA.includes(nazov)) nazov = "rocniky";

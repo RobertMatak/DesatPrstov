@@ -77,6 +77,7 @@ async function nacitajUdajeZiaka(ajPostup) {
     if (data.presnost) potrebnaPresnost = data.presnost;
     if ("urovne" in data) nastavenieUrovni = zlucUrovne(data.urovne); // uroven-ziak.js, urovne.js
     if ("avatar" in data) mojAvatar = data.avatar;                    // avatar-ziak.js
+    nastavZvuky(data);                                                // zvuky.js (fáza 26)
     nastavKnihy(data.knihy || [], ajPostup ? data.postup : null); // kniznica.js
     if (data.lekcie_do !== undefined) {
       nastavLekcie(data.lekcie_od, data.lekcie_do, ajPostup ? data.postup_lekcii : null); // lekcie.js
@@ -105,6 +106,7 @@ function dalsiText() {
   if (aktualnyTest) return dalsiTextTestu();      // test.js
   if (aktualneCvicenie) return dalsiTextLekcie(); // lekcie.js
   zvyrazniNoveKlavesy(null); // mimo lekcie žiadne zvýraznené klávesy
+  if (aktualnePrecvicovanie) return dalsiTextPrecvicovania(); // precvicovanie.js (fáza 26)
   if (aktualnaKapitola) return dalsiUryvokKapitoly(); // kniznica.js
 
   // Náhodné texty: náhodný začiatok vety v náhodnom texte

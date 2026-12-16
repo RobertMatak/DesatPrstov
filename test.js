@@ -12,12 +12,8 @@ let udajeTestu = null;         // posledná odpoveď servera (test, rebríček, 
 let casovacTestu = null;       // časovač, ktorý po minúte ukončí písanie
 let casVyprsal = false;        // true = test ukončil časovač (nie dopísanie celého textu)
 
-// Zvuk na konci testu: predvolene vypnutý (v triede píše veľa detí naraz),
-// žiak si ho zapne tlačidlom a prehliadač si to zapamätá.
-const KLUC_ZVUK_TESTU = "desatPrstov.zvukTestu";
-let zvukTestu = false;
-try { zvukTestu = localStorage.getItem(KLUC_ZVUK_TESTU) === "1"; } catch (chyba) {}
-let audioKontext = null;
+// Zvuk na konci testu: od fázy 26 podľa nastavenia žiaka v „Môj avatar“ (zvuky.js)
+let maxTestuPred = null; // fáza 26: najlepší započítaný test tohto roka pred práve dopísaným
 
 // "2026-06-30" → "30. 6. 2026"
 const formatujDen = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("sk-SK");
@@ -30,7 +26,6 @@ async function ukazTest() {
   ukazObrazovku("test");   // kniznica.js
   podlaId("popisTestu").textContent = "Načítavam test…";
   podlaId("zacatTest").classList.add("skryty");
-  podlaId("zvukTestu").classList.add("skryty");
   for (const id of ["rebricekTestuTrieda", "rebricekTestuSkola", "rekordTestu"]) podlaId(id).innerHTML = "";
 
   const { data, error } = await db.rpc("test_pre_ziaka", { p_kod: kodZiaka }); // kodZiaka je v ziak.js
@@ -48,8 +43,6 @@ function vykresliTest() {
   const popis = podlaId("popisTestu");
   podlaId("rekordTestu").innerHTML = "";
   vykresliRekordTestu(d.rekord);
-  nastavTlacidloZvuku();
-  podlaId("zvukTestu").classList.toggle("skryty", !d.test);
 
   if (!d.test) {
     podlaId("nadpisTestu").textContent = "Test rýchlosti";
@@ -186,6 +179,29 @@ function posunTextTestu() {
 }
 
 // ----- Po skončení minúty (volá kniznica.js → poDopisaniUryvku) -----
+// Fáza 26: najlepší započítaný test (rýchlosť) v tomto školskom roku (od 1. septembra)
+function maxTestuVRoku(vysledky) {
+  const teraz = new Date();
+  const zaciatokRoka = new Date(teraz.getFullYear() - (teraz.getMonth() < 8 ? 1 : 0), 8, 1);
+  const rychlosti = vysledky
+    .filter((v) => v.druh === "test" && (v.stav || "ok") === "ok" && v.presnost >= MIN_PRESNOST_TESTU &&
+                   new Date(v.datum) >= zaciatokRoka)
+    .map((v) => v.rychlost);
+  return rychlosti.length ? Math.max(...rychlosti) : null;
+}
+
+const tvarSlov = (n) => (n === 1 ? "slovo" : n >= 2 && n <= 4 ? "slová" : "slov");
+
+// Veta o porovnaní s maximom (maxTestuPred nastaví script.js tesne pred uložením)
+function vetaMaxima(rychlost) {
+  const r = Number(rychlost);
+  if (maxTestuPred === null) return "Je to tvoj prvý započítaný test v tomto školskom roku.";
+  if (r > maxTestuPred) return `🎉 Nový rekord tohto roka – o ${r - maxTestuPred} ${tvarSlov(r - maxTestuPred)} za minútu viac ako doteraz!`;
+  if (r === maxTestuPred) return `Vyrovnal si svoje maximum tohto roka (${maxTestuPred} slov/min).`;
+  const d = maxTestuPred - r;
+  return `Tvoje maximum v tomto roku je ${maxTestuPred} slov/min – ${d >= 2 && d <= 4 ? "chýbajú" : "chýba"} ti ešte ${d} ${tvarSlov(d)}.`;
+}
+
 function poDopisaniTestu(presnost) {
   clearTimeout(casovacTestu);
   ukazDalsiKlaves(); // script.js: po konci už nesvieti kláves ani nápoveda
@@ -204,7 +220,7 @@ function poDopisaniTestu(presnost) {
       "Skús to znova, trochu pomalšie a presnejšie!";
   } else {
     cisloPresnosti.classList.add("presnost-ok");
-    sprava.textContent = `Napísal si ${rychlost} slov za minútu. Pokus sa započíta do rebríčka, ` +
+    sprava.textContent = `Napísal si ${rychlost} slov za minútu. ${vetaMaxima(rychlost)} Pokus sa započíta do rebríčka, ` +
       "ráta sa tvoj najlepší. Svoje miesto uvidíš tlačidlom Pozrieť poradie.";
   }
   // Po teste dávajú zmysel len dve tlačidlá: znova, alebo poradie
@@ -227,57 +243,10 @@ function ukazKoniecTestu(rychlost, presnost, zapocitany, prazdny) {
     text: prazdny
       ? "Nenapísal si ani jedno slovo, tento pokus sa neuloží. Skús to znova!"
       : `Napísal si ${rychlost} slov za minútu s presnosťou ${presnost} %.` +
-        (zapocitany ? "" : ` Pokus sa nezapočíta, potrebuješ presnosť aspoň ${MIN_PRESNOST_TESTU} %.`),
+        (zapocitany ? " " + vetaMaxima(rychlost) : ` Pokus sa nezapočíta, potrebuješ presnosť aspoň ${MIN_PRESNOST_TESTU} %.`),
   });
 }
 
 podlaId("pozrietPoradie").addEventListener("click", () => ukazTest());
 
-// ===== Zvuk na konci testu (gong, vytvorený v prehliadači, bez súboru) =====
-function nastavTlacidloZvuku() {
-  podlaId("zvukTestu").textContent = zvukTestu ? "🔔 Zvuk na konci: zapnutý" : "🔕 Zvuk na konci: vypnutý";
-}
 
-// Prehliadač dovolí zvuk len po kliknutí alebo stlačení klávesu, preto ho
-// pripravíme pri štarte testu a pri prvom písmene.
-function pripravZvuk() {
-  if (!zvukTestu) return;
-  try {
-    audioKontext = audioKontext || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioKontext.state === "suspended") audioKontext.resume();
-  } catch (chyba) {}
-}
-
-// Dva tóny „ding-dong“, ktoré pomaly doznejú
-function zahrajGong() {
-  if (!zvukTestu || !audioKontext) return;
-  try {
-    const t = audioKontext.currentTime;
-    const ton = (frekvencia, zaciatok, hlasitost) => {
-      const osc = audioKontext.createOscillator();
-      const zosilnenie = audioKontext.createGain();
-      osc.type = "sine";
-      osc.frequency.value = frekvencia;
-      zosilnenie.gain.setValueAtTime(0.0001, t + zaciatok);
-      zosilnenie.gain.exponentialRampToValueAtTime(hlasitost, t + zaciatok + 0.02);
-      zosilnenie.gain.exponentialRampToValueAtTime(0.0001, t + zaciatok + 1.6);
-      osc.connect(zosilnenie).connect(audioKontext.destination);
-      osc.start(t + zaciatok);
-      osc.stop(t + zaciatok + 1.7);
-    };
-    ton(784, 0, 0.3);      // G5
-    ton(1568, 0, 0.08);    // vyšší alikvotný tón, aby to znelo ako zvonček
-    ton(523, 0.4, 0.3);    // C5
-    ton(1046, 0.4, 0.08);
-  } catch (chyba) {}
-}
-
-podlaId("zvukTestu").addEventListener("click", () => {
-  zvukTestu = !zvukTestu;
-  try { localStorage.setItem(KLUC_ZVUK_TESTU, zvukTestu ? "1" : "0"); } catch (chyba) {}
-  nastavTlacidloZvuku();
-  if (zvukTestu) {
-    pripravZvuk();
-    zahrajGong(); // ukážka, ako to znie
-  }
-});
