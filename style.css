@@ -1431,3 +1431,28 @@ button.male { font-size: 14px; padding: 6px 12px; }
   margin: 0 0 12px;
 }
 .uroven-avatara:empty { display: none; }
+
+/* ===== Fáza 25: lekcie tohto roka v ľavom menu, rovnaké miesto v rebríčku ===== */
+.menu-lekcie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 6px 6px 34px;
+}
+.menu-lekcie:empty { display: none; }
+.menu-lekcie button {
+  margin: 0;
+  min-width: 34px;
+  padding: 3px 6px;
+  font-size: 13px;
+  font-weight: bold;
+  background: #e6f5df;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+  border-radius: 6px;
+}
+.menu-lekcie button:hover { background: #d4eec8; }
+.menu-lekcie button.hotova { background: #2a8a3e; color: white; border-color: #2a8a3e; }
+.menu-lekcie button.aktualna { outline: 3px solid #222; outline-offset: 1px; }
+.rebricek tr.rovnako td { background: #f3faf1; }
+@media (max-width: 800px) { .menu-lekcie { padding: 0; } }

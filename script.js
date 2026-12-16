@@ -36,6 +36,7 @@ function zacniCvicenie() {
   aktualizujStaty();
   ukazDalsiKlaves();
   ukazPomocNaZaciatku(); // pomoc-pisania.js: nováčikom sa bublina otvorí sama
+  skoncilPisat(); // aktivita.js: nový text – predošlý (nedopísaný) už nepíše
   vstup.focus();
 }
 
@@ -83,6 +84,7 @@ function spracujZnak(znak) {
   if (zaciatok === null) {
     zaciatok = Date.now();
     if (aktualnyTest) spustiOdpocetTestu(); // test.js: po minúte sa písanie zastaví
+    zacalPisat(); // aktivita.js: učiteľ uvidí 🟢 (fáza 25)
   }
 
   const span = textEl.children[pozicia];
@@ -145,6 +147,7 @@ function vratSpat() {
 // Text je dopísaný
 function koniec() {
   hotovo = true;
+  skoncilPisat(); // aktivita.js
   koniecCas = Date.now();
   if (aktualnyTest) koniecCas = Math.min(koniecCas, zaciatok + DLZKA_TESTU * 1000); // test.js: presne 1 minúta
   aktualizujStaty();

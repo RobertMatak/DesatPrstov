@@ -4,7 +4,7 @@
 //    kliknutím. Po prvom správne napísanom písmene zmizne.
 // 2) Upozornenie na zapnutý Caps Lock – kým ho žiak nevypne.
 
-const POCET_PRE_NOVACIKA = 3; // do koľkých dokončených cvičení sa bublina otvára sama
+const POCET_PRE_NOVACIKA = 1; // bublina sa sama otvorí len pri úplne prvom cvičení (fáza 25)
 
 const pomocBublina = document.getElementById("pomocBublina");
 

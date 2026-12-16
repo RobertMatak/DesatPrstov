@@ -120,8 +120,10 @@ function vykresliTop5() {
     oddel.className = "oddelovac";
     oddel.textContent = "• • •";
     riadky.appendChild(oddel);
-    const chyba = por.piaty !== null ? Math.round((por.piaty - por.ja.hodnota) * 10) / 10 : null;
-    const text = "TY" + (chyba !== null && chyba > 0 ? ` · do 5. miesta ti chýba ${format(chyba).replace(".", ",")}` : "");
+    const chyba = por.piaty !== null ? por.piaty - por.ja.hodnota : null;
+    // Fáza 25: rating presne (aj 0,001), ostatné ako doteraz
+    const chybaText = chyba === null ? "" : poradieTop5 === "rating" ? formatujRozdiel(chyba) : format(Math.round(chyba * 10) / 10).replace(".", ",");
+    const text = "TY" + (chyba !== null && chyba > 0 ? ` · do 5. miesta ti chýba ${chybaText}` : "");
     riadok(por.ja.miesto, text, mojAvatar, format(por.ja.hodnota), true); // avatar-ziak.js
   } else if (!por.ja) {
     const pozn = document.createElement("p");

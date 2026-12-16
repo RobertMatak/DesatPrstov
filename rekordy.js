@@ -61,7 +61,10 @@ function vytvorTabulku(trieda, hlavicka, riadky) {
   return tabulka;
 }
 
-const miestoText = (miesto, pocet) => (miesto ? `${miesto}. z ${pocet}` + (miesto === 1 ? " 🥇" : "") : "–");
+// Fáza 25: ak má rovnaký výsledok aj niekto iný, je to spoločné miesto
+const miestoText = (miesto, pocet, rovnako = 0) => (miesto
+  ? `${miesto}. z ${pocet}` + (miesto === 1 ? " 🥇" : "") + (rovnako > 0 ? ` (spolu s ${rovnako})` : "")
+  : "–");
 
 // ===== 1. Tento rok =====
 function vykresliTentoRok(d) {
@@ -83,10 +86,10 @@ function vykresliTentoRok(d) {
       bunky: [
         `${l.lekcia}. ${LEKCIE[l.lekcia - 1].nazov}`, // lekcie-obsah.js
         moj,
-        miestoText(l.miesto_trieda, l.pocet_trieda),
-        miestoText(l.miesto_skola, l.pocet_skola),
+        miestoText(l.miesto_trieda, l.pocet_trieda, l.rovnako_trieda),
+        miestoText(l.miesto_skola, l.pocet_skola, l.rovnako_skola),
         rekord.meno ? `${formatujBody(rekord.body)} · ${rekord.meno}${rekord.moj ? " 👑" : ""}` : "nikto",
-        rekord.moj ? "👑 tvoj rekord" : rekord.meno && l.body !== null ? formatujBody(Math.round((rekord.body - l.body) * 10) / 10) : "–",
+        rekord.moj ? "👑 tvoj rekord" : rekord.meno && l.body !== null ? formatujRozdiel(rekord.body - l.body) : "–", // lekcie.js
       ],
       trieda: rekord.moj ? "moj" : "",
       klik: () => ukazTop5("lekcia", l.lekcia), // top5.js
@@ -99,8 +102,8 @@ function vykresliTentoRok(d) {
       bunky: [
         `⏱️ Test rýchlosti ${d.test.nazov}`,
         d.test.rychlost !== null ? `${d.test.rychlost} slov/min` : null,
-        miestoText(d.test.miesto_trieda, d.test.pocet_trieda),
-        miestoText(d.test.miesto_skola, d.test.pocet_skola),
+        miestoText(d.test.miesto_trieda, d.test.pocet_trieda, d.test.rovnako_trieda),
+        miestoText(d.test.miesto_skola, d.test.pocet_skola, d.test.rovnako_skola),
         rekord ? `${rekord.rychlost} slov/min · ${rekord.meno}${rekord.moj ? " 👑" : ""}` : "nikto",
         rekord && rekord.moj ? "👑 tvoj rekord" : rekord && d.test.rychlost !== null ? `${rekord.rychlost - d.test.rychlost} slov/min` : "–",
       ],

@@ -160,9 +160,11 @@ function ukazObrazovku(nazov) {
     : nazov === "test" || (nazov === "pisanie" && aktualnyTest) ? "test" // test.js
     : nazov === "lekcie" || nazov === "lekcia" || (nazov === "pisanie" && aktualneCvicenie) ? "lekcie"
     : nazov === "pisanie" && !aktualnaKapitola ? "nahodne" : "pribehy";
-  for (const b of document.querySelectorAll(".menu-polozky button")) {
+  for (const b of document.querySelectorAll(".menu-polozky > button")) {
     b.classList.toggle("aktivny", b.dataset.menu === menu);
   }
+  vykresliMenuLekcii(); // lekcie.js: zvýrazní aktuálnu lekciu v menu (fáza 25)
+  if (nazov !== "pisanie") skoncilPisat(); // aktivita.js: odišiel od písania – učiteľovi zmizne 🟢
 
   const vstup = podlaId("vstup");
   if (nazov === "pisanie") vstup.focus();
@@ -195,7 +197,7 @@ function otvorCast(cast) {
   }
 }
 
-for (const b of document.querySelectorAll(".menu-polozky button")) {
+for (const b of document.querySelectorAll(".menu-polozky > button")) {
   b.addEventListener("click", () => otvorCast(b.dataset.menu));
 }
 

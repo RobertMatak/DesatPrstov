@@ -106,6 +106,7 @@ async function nacitajVysledkyTriedy() {
   vykresliAnalyzu();
   aktualizujCakajuceTriedy();
   nacitajUpozorneniaPrihlaseni(); // prihlasenia-admin.js
+  nacitajAktivitu();              // aktivita-admin.js
 }
 
 
@@ -122,6 +123,7 @@ function spustiNazivo() {
   if (kanalVysledkov || typeof db.channel !== "function") return;
   kanalVysledkov = db
     .channel("vysledky-ucitela")
+    .on("postgres_changes", { event: "*", schema: "public", table: "aktivita" }, zmenaAktivity) // aktivita-admin.js
     .on("postgres_changes", { event: "*", schema: "public", table: "vysledky" }, (zmena) => {
       if (zmena.eventType === "INSERT" && zmena.new) {
         noveVysledky.add(zmena.new.id);
@@ -277,6 +279,7 @@ function vykresliPrehlad() {
   for (const r of riadky) {
     const tr = document.createElement("tr");
     tr.className = "klikatelny";
+    tr.dataset.ziak = r.ziak.id; // aktivita-admin.js: 🟢 kto práve píše
     if (noviZiaci.has(r.ziak.id)) tr.classList.add("blik"); // práve prišiel výsledok (naživo)
     if (vybranyZiak && vybranyZiak.id === r.ziak.id) tr.classList.add("vybrany");
     if (!r.ziak.aktivny) tr.classList.add("vypnuty");
@@ -300,6 +303,9 @@ function vykresliPrehlad() {
     // Pri mene: ⚠️ podozrivé na potvrdenie, červené číslo = odmietnuté (nemožné) výsledky
     const bunkaMena = tr.firstChild;
     bunkaMena.prepend(prvokAvatara(r.ziak.avatar, r.ziak.meno, 24), " "); // avatary.js
+    const pise = document.createElement("span"); // fáza 25: vyplní aktivita-admin.js
+    pise.className = "pise skryty";
+    bunkaMena.append(" ", pise);
     if (r.cakajucich > 0) {
       const o = document.createElement("span");
       o.className = "odznak-stav podozrivy";
@@ -329,6 +335,7 @@ function vykresliPrehlad() {
     const sipka = th.dataset.stlpec === radenie.stlpec ? (radenie.zostupne ? " ▼" : " ▲") : "";
     th.textContent = th.dataset.popis + sipka;
   }
+  vykresliAktivitu(); // aktivita-admin.js
 }
 
 // Kliknutie na nadpis stĺpca: radenie podľa neho (druhé kliknutie otočí poradie)

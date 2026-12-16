@@ -23,6 +23,28 @@ function nastavLekcie(od, po, postup) {
   lekcieOd = od;
   lekcieDo = po;
   if (postup) postupLekcii = postup;
+  vykresliMenuLekcii();
+}
+
+// ----- Fáza 25: lekcie tohto roka v ľavom menu (rýchle prekliknutie) -----
+function vykresliMenuLekcii() {
+  const obal = podlaId("menuLekcie");
+  if (!obal) return;
+  obal.innerHTML = "";
+  if (!lekcieOd || lekcieDo < lekcieOd) return;
+  const aktualna = aktualneCvicenie ? aktualneCvicenie.lekcia : otvorenaLekcia;
+  const vLekciach = !podlaId("obrazovka-lekcia").classList.contains("skryty")
+    || (!!aktualneCvicenie && !podlaId("obrazovka-pisanie").classList.contains("skryty"));
+  for (let n = lekcieOd; n <= lekcieDo; n++) {
+    const b = document.createElement("button");
+    const hotova = jeLekciaHotova(n);
+    b.textContent = hotova ? `${n} ✓` : String(n);
+    b.title = `Lekcia ${n}: ${LEKCIE[n - 1].nazov}` + (hotova ? " – splnená" : ""); // lekcie-obsah.js
+    if (hotova) b.classList.add("hotova");
+    if (vLekciach && n === aktualna) b.classList.add("aktualna");
+    b.addEventListener("click", () => ukazLekciu(n));
+    obal.appendChild(b);
+  }
 }
 
 // ----- Stav lekcií a hviezdičky -----
@@ -222,6 +244,14 @@ let lekciaRebricka = null; // ktorej lekcie rebríček práve čakáme (ak žiak
 // 31.1 → "31,1"
 const formatujBody = (n) => Number(n).toLocaleString("sk-SK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+// Fáza 25: rozdiel ratingov – zvyčajne na 1 desatinné miesto, ale nikdy nie „0,0“.
+// Rating sa počíta na 3 desatinné miesta, takže pri „rovnakom“ 10,1 a 10,1 ukáže napr. 0,001.
+function formatujRozdiel(d) {
+  const r = Math.abs(Number(d));
+  const des = r >= 0.05 ? 1 : r >= 0.005 ? 2 : 3;
+  return r.toLocaleString("sk-SK", { minimumFractionDigits: des, maximumFractionDigits: des });
+}
+
 async function nacitajRebricek(cislo) {
   const sekcia = podlaId("rebricekLekcie");
   const popis = podlaId("popisRebricka");
@@ -330,17 +360,21 @@ function vykresliRebricek(obal, nadpis, rebricek, ja) {
       rebricek.pred.miesto + ".",
       menoSAvatarom(rebricek.pred.meno, rebricek.pred.avatar), // avatary.js
       formatujBody(rebricek.pred.body),
-      "-" + formatujBody(Math.round((rebricek.pred.body - ja.body) * 10) / 10), // zaokrúhlenie kvôli desatinným číslam v počítači
+      "-" + formatujRozdiel(rebricek.pred.body - ja.body),
     ]));
   }
   telo.appendChild(riadok([rebricek.miesto + ".", menoSAvatarom("TY", mojAvatar, 24, menoPrihlaseneho()), formatujBody(ja.body), "---"], "ty"));
+  // Fáza 25: žiaci s presne rovnakým ratingom sú na rovnakom mieste
+  for (const r of rebricek.rovnako || []) {
+    telo.appendChild(riadok([rebricek.miesto + ".", menoSAvatarom(r.meno, r.avatar), formatujBody(ja.body), "rovnako"], "rovnako"));
+  }
   tabulka.append(hlava, telo);
   obal.appendChild(tabulka);
 
   if (rebricek.miesto === 1) {
     const prvy = document.createElement("p");
     prvy.className = "prvy";
-    prvy.textContent = "🥇 Si na prvom mieste!";
+    prvy.textContent = (rebricek.rovnako || []).length ? "🥇 Si na prvom mieste – spolu s ďalšími!" : "🥇 Si na prvom mieste!";
     obal.appendChild(prvy);
   }
 }
@@ -394,6 +428,7 @@ function poDopisaniCvicenia(presnost) {
   const k = kluc(lekcia, cvicenie);
   const predtym = hviezdyCvicenia(lekcia, cvicenie);
   if (postupLekcii[k] === undefined || presnost > postupLekcii[k]) postupLekcii[k] = presnost;
+  vykresliMenuLekcii(); // fáza 25: ✓ v menu, ak je lekcia práve splnená
 
   const hviezdy = hviezdyZaPresnost(presnost, potrebnaPresnost);
   sprava.innerHTML = "";

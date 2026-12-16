@@ -915,3 +915,14 @@ input.zmenene { background: #fff7d6; border-color: #f2c14e; }
 .riadok-siete button:disabled { opacity: 0.5; cursor: default; }
 .upozornenie-prihlaseni li { margin-bottom: 4px; }
 .upozornenie-prihlaseni li button { margin-left: 6px; }
+
+/* ===== Fáza 25: 🟢 kto práve píše ===== */
+.pise {
+  font-size: 12px;
+  font-weight: bold;
+  color: #1b5e20;
+  background: #e6f5df;
+  border-radius: 10px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
