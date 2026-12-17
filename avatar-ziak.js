@@ -103,7 +103,7 @@ function vykresliVyberAvatara() {
   const mam = katalog.reduce((s, k) => s + k.polozky.filter((p) => jeOdomknuty(p.id)).length, 0);
   podlaId("popisAvatara").textContent = odomknuteAvatary === null
     ? "Načítavam…"
-    : `Máš ${mam} z ${spolu} avatarov. Zamknuté 🔒 získaš za úspechy – pri každom je napísané za čo.`;
+    : `Máš ${mam} z ${spolu} avatarov. Zamknuté 🔒 získaš za úspechy – pri každom je napísané za čo (okrem tajných ❓).`;
 
   // Fáza 24: ako sa ráta úroveň a koľko chýba do ďalšej
   stavUrovne = urovenZiaka(nacitajVysledky(), nastavenieUrovni); // urovne.js, vysledky.js
@@ -138,6 +138,21 @@ let stavUrovne = null; // urovenZiaka(): rýchlosť žiaka a koľko chýba (fáz
 const kratkyDatum = (iso) => new Date(iso).toLocaleDateString("sk-SK", { day: "numeric", month: "numeric" });
 
 function vytvorKartuAvatara(p, odomknuty) {
+  // Fáza 27: tajný avatar, ktorý žiak ešte nemá – len otáznik, bez mena a bez „za čo“
+  if (p.tajny && !odomknuty) {
+    const karta = document.createElement("button");
+    karta.className = "karta-avatara zamknuty tajny";
+    karta.disabled = true;
+    karta.title = "Tajný avatar";
+    const otaznik = document.createElement("div");
+    otaznik.className = "avatar-tajny";
+    otaznik.textContent = "❓";
+    const n = document.createElement("div");
+    n.className = "nazov-avatara";
+    n.textContent = "???";
+    karta.append(otaznik, n);
+    return karta;
+  }
   const karta = document.createElement("button");
   karta.className = "karta-avatara" + (odomknuty ? "" : " zamknuty") + (p.id === mojAvatar ? " vybrany" : "");
   karta.disabled = !odomknuty;

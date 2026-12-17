@@ -76,10 +76,16 @@ const RADY = [
     ["Slash", "-", "_", "pm"],
     ["ShiftRight", "", "", "pm", 2.75, "Shift"],
   ],
+  // Fáza 27: spodný riadok ako na skutočnej klávesnici (spolu 15 ako ostatné riadky)
   [
-    [null, "", "", "", 4.5],
-    ["Space", "", "", "pa", 6, ""],
-    [null, "", "", "", 4.5],
+    ["ControlLeft", "", "", "lm", 1.25, "Ctrl"],
+    ["MetaLeft", "", "", "lm", 1.25, "⊞"],
+    ["AltLeft", "", "", "pa", 1.25, "Alt"],
+    ["Space", "", "", "pa", 6.25, ""],
+    ["AltRight", "", "", "pa", 1.25, "AltGr"],
+    ["MetaRight", "", "", "pm", 1.25, "⊞"],
+    ["ContextMenu", "", "", "pm", 1.25, "☰"],
+    ["ControlRight", "", "", "pm", 1.25, "Ctrl"],
   ],
 ];
 
@@ -142,6 +148,7 @@ function vykresliKlavesnicu(kontajner) {
 
       if (popis !== undefined) {
         klaves.textContent = popis;
+        if (rad === RADY[RADY.length - 1] && popis) klaves.classList.add("funkcny"); // spodný riadok menším písmom
       } else if (shiftZnak === znak.toUpperCase()) {
         klaves.textContent = shiftZnak; // písmená: len veľké písmeno
       } else {

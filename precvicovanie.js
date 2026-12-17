@@ -6,7 +6,9 @@
 
 const POCET_PROBLEMOVYCH = 5;   // koľko najhorších písmen precvičujeme
 const SLOV_PRECVICOVANIA = 14;  // dĺžka jedného textu
-const MIN_POMER_CHYB = 0.05;    // písmeno je problémové, ak sa v ňom mýli aspoň v 5 % prípadov
+const MIN_POMER_CHYB = 0.05;    // znak je problémový, ak sa v ňom mýli aspoň v 5 % prípadov
+const INTERPUNKCIA = [",", ".", "?", "!", ":", ";", "-"]; // fáza 27: dá sa precvičovať aj toto
+const ZNAMIENKA_KONCA_VETY = [".", "?", "!"];
 
 let aktualnePrecvicovanie = null; // { znaky } počas precvičovania, inak null
 
@@ -14,7 +16,8 @@ let aktualnePrecvicovanie = null; // { znaky } počas precvičovania, inak null
 function problemovePismena() {
   const spolu = {};
   for (const [znak, u] of Object.entries(nacitajStatistikuKlavesov())) { // chyby.js
-    if (!/^\p{L}$/u.test(znak)) continue; // medzery, čísla a interpunkciu precvičí bežné písanie
+    // Písmená a od fázy 27 aj interpunkcia; medzery a čísla precvičí bežné písanie
+    if (!/^\p{L}$/u.test(znak) && !INTERPUNKCIA.includes(znak)) continue;
     const z = znak.toLocaleLowerCase("sk");
     spolu[z] = spolu[z] || { spolu: 0, chyby: 0 };
     spolu[z].spolu += u.spolu;
@@ -46,20 +49,38 @@ function slovnik() {
 // Text (nahodny je z lekcie-obsah.js): striedame písmená a ku každému náhodné slovo, v ktorom je (radšej viackrát)
 function textPrecvicovania(znaky) {
   const slova = slovnik();
+  const pismena = znaky.filter((z) => !INTERPUNKCIA.includes(z));
+  const znamienka = znaky.filter((z) => INTERPUNKCIA.includes(z));
   const vysledok = [];
-  for (let i = 0; i < SLOV_PRECVICOVANIA; i++) {
-    const z = znaky[i % znaky.length];
-    const vsetkySoZnakom = slova.filter((w) => w.includes(z));
-    const nepouzite = vsetkySoZnakom.filter((w) => !vysledok.includes(w)); // radšej každé slovo raz
-    const s = nepouzite.length ? nepouzite : vsetkySoZnakom;
-    const viac = s.filter((w) => w.split(z).length > 2 || znaky.filter((x) => w.includes(x)).length > 1);
-    let slovo = viac.length && Math.random() < 0.5 ? nahodny(viac) : s.length ? nahodny(s) : null;
-    if (!slovo) slovo = z + nahodny(["a", "o", "e", "i", "u"]) + z; // písmeno, ktoré v textoch nie je (napr. ĺ)
-    if (slovo === vysledok[vysledok.length - 1]) { i--; continue; }
-    vysledok.push(slovo);
-    if (vysledok.length > SLOV_PRECVICOVANIA * 3) break; // poistka
+  const pouzite = new Set();
+  const nahodneSlovo = (z) => pouzi(vyberSlovo(z));
+  const pouzi = (w) => (pouzite.add(w), w);
+  const vyberSlovo = (z) => {
+    const vsetky = z ? slova.filter((w) => w.includes(z)) : slova.filter((w) => w.length <= 7);
+    const nepouzite = vsetky.filter((w) => !pouzite.has(w)); // radšej každé slovo raz
+    const s = nepouzite.length ? nepouzite : vsetky;
+    const viac = z ? s.filter((w) => w.split(z).length > 2 || pismena.filter((x) => w.includes(x)).length > 1) : [];
+    if (viac.length && Math.random() < 0.5) return nahodny(viac);
+    if (s.length) return nahodny(s);
+    return z + nahodny(["a", "o", "e", "i", "u"]) + z; // písmeno, ktoré v textoch nie je (napr. ĺ)
+  };
+  for (let i = 0; i < SLOV_PRECVICOVANIA * 3 && vysledok.length < SLOV_PRECVICOVANIA; i++) {
+    const z = znaky[vysledok.length % znaky.length];
+    if (INTERPUNKCIA.includes(z)) {
+      // Znamienko: slovo (s problémovým písmenom, ak nejaké je) + znamienko
+      const slovo = nahodneSlovo(pismena.length ? nahodny(pismena) : null);
+      vysledok.push(z === "-" ? slovo + "-" + nahodneSlovo(null) : slovo + z);
+      continue;
+    }
+    vysledok.push(nahodneSlovo(z));
   }
-  return vysledok.slice(0, SLOV_PRECVICOVANIA).join(" ");
+  // Po bodke, otázniku a výkričníku začína ďalšie slovo veľkým písmenom (aj prvé slovo textu)
+  const text = !znamienka.length ? vysledok : vysledok.map((w, i) =>
+    i === 0 || ZNAMIENKA_KONCA_VETY.includes(vysledok[i - 1].slice(-1)) ? w.charAt(0).toLocaleUpperCase("sk") + w.slice(1) : w);
+  let vysl = text.join(" ");
+  if (znamienka.length && [",", ";", ":"].includes(vysl.slice(-1))) vysl = vysl.slice(0, -1); // text nekončí čiarkou
+  if (znamienka.length && !ZNAMIENKA_KONCA_VETY.includes(vysl.slice(-1))) vysl += ".";
+  return vysl;
 }
 
 // Tlačidlo „🎯 Precvičovanie problémových kláves“
@@ -86,7 +107,7 @@ function dalsiTextPrecvicovania() {
   aktualnyText = textPrecvicovania(aktualnePrecvicovanie.znaky); // script.js
   nastavHlavickuPisania(
     "🎯 Precvičovanie",
-    `Slová s písmenami, pri ktorých sa najčastejšie mýliš: ${aktualnePrecvicovanie.znaky.join(", ")}. Píš pomaly a presne.`,
+    `Znaky, pri ktorých sa najčastejšie mýliš: ${aktualnePrecvicovanie.znaky.map((z) => `„${z}“`).join(" ")} – píš pomaly a presne.`,
     true, "← Späť na moje výsledky"
   ); // kniznica.js
   document.getElementById("zdrojTextu").textContent = "";

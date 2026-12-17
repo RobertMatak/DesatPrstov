@@ -182,7 +182,7 @@ function koniec() {
         : aktualneCvicenie                      // lekcie.js
         ? `Lekcia ${aktualneCvicenie.lekcia}, cvičenie ${aktualneCvicenie.cvicenie}`
         : aktualnePrecvicovanie                 // precvicovanie.js
-        ? `Precvičovanie: ${aktualnePrecvicovanie.znaky.join(", ")}`
+        ? `Precvičovanie: ${aktualnePrecvicovanie.znaky.join(" ")}`
         : aktualnyText.split(" ").slice(0, 3).join(" ") + "…",
       rychlost: staty.rychlost,                 // slov za minútu
       presnost: staty.presnost,

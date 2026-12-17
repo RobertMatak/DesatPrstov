@@ -1456,3 +1456,15 @@ button.male { font-size: 14px; padding: 6px 12px; }
 .menu-lekcie button.aktualna { outline: 3px solid #222; outline-offset: 1px; }
 .rebricek tr.rovnako td { background: #f3faf1; }
 @media (max-width: 800px) { .menu-lekcie { padding: 0; } }
+
+/* ===== Fáza 27: tajné avatary – kým ich žiak nemá, vidí len otáznik ===== */
+.avatar-tajny {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; background: #ede7f6; border: 2px dashed #b39ddb;
+}
+.karta-avatara.tajny .nazov-avatara { color: #7e57c2; font-weight: 700; letter-spacing: 2px; }
+
+/* ===== Fáza 27: spodný riadok klávesnice (Ctrl, Win, Alt, AltGr…) ===== */
+.klaves.funkcny { font-size: 13px; color: #444; }
+.klavesnica.mala .klaves.funkcny { font-size: 9px; }

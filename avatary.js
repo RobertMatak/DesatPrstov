@@ -610,6 +610,23 @@ const KRESBY = {
       <rect x="17" y="76" width="2.5" height="20" fill="#90a4ae"/>
     </g>`],
 
+
+  // ===== Fáza 27: tajné avatary =====
+  sixseven: ["#ede7f6", `
+    <path d="M30 86 Q20 82 16 70" stroke="#7e57c2" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M70 86 Q80 86 84 80" stroke="#7e57c2" stroke-width="9" fill="none" stroke-linecap="round"/>
+    ${ramena("#7e57c2")}
+    <ellipse cx="14" cy="66" rx="8" ry="3.5" fill="${PLET}"/>
+    <ellipse cx="86" cy="77" rx="8" ry="3.5" fill="${PLET}"/>
+    <text x="14" y="58" font-size="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" fill="#ff7043">6</text>
+    <text x="86" y="69" font-size="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" fill="#26a69a">7</text>
+    <path d="M4 60 L4 70 M24 60 L24 70" stroke="#b39ddb" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M76 71 L76 81 M96 71 L96 81" stroke="#b39ddb" stroke-width="1.5" stroke-linecap="round"/>
+    ${tvar({ y: 50, usmev: false })}
+    ${kratkeVlasy("#3e2723", 50)}
+    <path d="M37 41 Q42 37 46 40 M54 39 Q58 35 63 38" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M43 59 Q47 61 50 59 Q54 57 58 60" stroke="#2b2b2b" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
+
 };
 
 // Kreslená postavička ako SVG (s kruhovým orezom); id kvôli jedinečnému orezu na stránke
@@ -675,6 +692,11 @@ const EMOJI_ZA_USPECHY = [
   { id: "o:hviezda", emoji: "⭐", nazov: "Hviezda", za: "všetky lekcie tohto roka splnené" },
 ];
 
+// Fáza 27: tajné avatary (v katalógu len ❓, kým ich žiak nezíska)
+const TAJNE_AVATARY = [
+  { id: "p:sixseven", kresba: "sixseven", nazov: "Six Seven", za: "presnosť presne 67 % v teste alebo v lekcii" },
+];
+
 // Fáza 26: za vytrvalosť (to isté cvičenie lekcie zopakované N-krát) a za precvičovanie
 const AVATARY_ZA_VYTRVALOST = [
   { id: "o:zemiak", emoji: "🥔", nazov: "Zemiaková medaila", za: "to isté cvičenie 5-krát" },
@@ -712,6 +734,11 @@ function katalogAvatarov(nast) {
     {
       nadpis: "Za vytrvalosť a precvičovanie", popis: "Za opakovanie toho istého cvičenia a za precvičovanie problémových kláves (Moje výsledky).",
       polozky: AVATARY_ZA_VYTRVALOST.map((a) => ({ ...a })),
+    },
+    {
+      // Fáza 27: kým ich žiak nezíska, vidí len ❓ – bez mena a bez vysvetlenia
+      nadpis: "Secret Avatars", popis: "Tajné avatary. Za čo sú? To musíš zistiť sám. 🤫",
+      polozky: TAJNE_AVATARY.map((a) => ({ ...a, tajny: true })),
     },
     {
       nadpis: "Postavičky za úspechy", popis: "Za vyššie úrovne, prvé miesta, rekordy a dopísané knihy.",
