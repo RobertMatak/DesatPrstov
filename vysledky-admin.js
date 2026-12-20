@@ -384,6 +384,7 @@ function vykresliAnalyzu() {
 
   vykresliSuhrnDruhov(jeZiak ? vysledky : null);
   vykresliPostupVLekciach(); // lekcie-admin.js
+  vykresliTestyDnes();       // testy-dnes-admin.js (fáza 28)
   vykresliPostupVKnihach();
 
   nastavVysledky(vysledky);           // vysledky.js (graf.js si ich berie pri prepnutí)

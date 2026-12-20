@@ -170,6 +170,14 @@
                 <div id="postupVLekciach" class="posuvne"></div>
               </div>
 
+              <!-- Fáza 28: test rýchlosti dnes (celá trieda, riadi testy-dnes-admin.js) -->
+              <div id="testyDnesKontajner" class="skryty">
+                <h4>Test rýchlosti dnes</h4>
+                <p class="sivy">Kto dnes robil test rýchlosti a koľkokrát. Započítaný = presnosť aspoň 80 %.
+                  🎉 = dnes prekonal svoje maximum tohto školského roka.</p>
+                <div id="testyDnes" class="posuvne"></div>
+              </div>
+
               <!-- Postup v knihách (žiak aj celá trieda) -->
               <div id="postupVKnihachKontajner" class="skryty">
                 <h4>Postup v knihách</h4>
@@ -193,9 +201,11 @@
                   <button id="zmazatPrihlasenia" class="nebezpecne male">Zmazať prihlásenia žiaka</button>
                 </div>
                 <p class="sivy">Kedy a odkiaľ žiak otvoril aplikáciu. 🏫 škola / 🏠 mimo školy podľa
-                  školských sietí (⚙️ Nastavenia → 🏫 Školská sieť). Záznamy sa mažú na začiatku školského roka.</p>
+                  školských sietí (⚙️ Nastavenia → 🏫 Školská sieť). Ak bol žiak v skutočnosti v škole,
+                  klikni pri prihlásení na 🏫 Toto je škola – sieť sa uloží a ďalšie prihlásenia z nej budú „škola“.
+                  Záznamy sa mažú na začiatku školského roka.</p>
                 <table class="tabulka-prihlaseni">
-                  <thead><tr><th>Kedy</th><th>Miesto</th><th>Prehliadač</th><th>Zariadenie</th></tr></thead>
+                  <thead><tr><th>Kedy</th><th>Miesto</th><th>Prehliadač</th><th>Zariadenie</th><th></th></tr></thead>
                   <tbody id="prihlaseniaRiadky"></tbody>
                 </table>
                 <p id="ziadnePrihlasenia" class="sivy skryty">Zatiaľ žiadne prihlásenia.</p>
@@ -618,6 +628,7 @@
   <script src="avatary.js"></script>        <!-- avatary: katalóg a kreslené postavičky (rovnaké ako u žiakov) -->
   <script src="vysledky-admin.js"></script>
   <script src="lekcie-admin.js"></script>   <!-- lekcie v prehľade triedy -->
+  <script src="testy-dnes-admin.js"></script> <!-- fáza 28: test rýchlosti dnes -->
   <script src="rebricky-admin.js"></script> <!-- rebríčky lekcií a testu, sieň slávy, tlač -->
   <script src="testy-admin.js"></script>    <!-- test rýchlosti v Nastaveniach -->
   <script src="nastenka-admin.js"></script> <!-- nástenka siene slávy: tlač a prelepky -->

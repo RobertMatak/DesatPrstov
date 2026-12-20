@@ -83,12 +83,15 @@ async function vykresliPrihlaseniaZiaka(ziak) {
     return;
   }
   const moje = ++poradiePrihlaseni;
-  const { data, error } = await db
+  const dotaz = (stlpce) => db
     .from("prihlasenia")
-    .select("cas, posledne, miesto, siet, prehliadac, zariadenie")
+    .select(stlpce)
     .eq("ziak_id", ziak.id)
     .order("cas", { ascending: false })
     .limit(100);
+  const STLPCE = "id, cas, posledne, miesto, siet, prehliadac, zariadenie";
+  let { data, error } = await dotaz(STLPCE + ", znacka");          // fáza 28: značka siete
+  if (error && error.code === "42703") ({ data, error } = await dotaz(STLPCE)); // ešte bez faza28.sql
   if (moje !== poradiePrihlaseni) return;
   if (error) {
     kontajner.classList.add("skryty");
@@ -123,8 +126,41 @@ async function vykresliPrihlaseniaZiaka(ziak) {
       pozn.textContent = "⚠️ z tohto zariadenia aj: " + textZiakov(ini);
       tr.children[3].appendChild(pozn);
     }
+    // Fáza 28: 🏫 Toto je škola – len pri prihlásení mimo školy, ktoré má značku siete
+    const akcie = document.createElement("td");
+    akcie.className = "akcie";
+    if (p.miesto === "mimo" && p.znacka) {
+      akcie.appendChild(tlacidlo("🏫 Toto je škola", "", () => oznacSkolu(p, ziak))); // admin.js
+    }
+    tr.appendChild(akcie);
     telo.appendChild(tr);
   }
+}
+
+
+// ----- Fáza 28: 🏫 Toto je škola (sieť z prihlásenia žiaka) -----
+async function oznacSkolu(p, ziak) {
+  const nazov = prompt(
+    `Prihlásenie žiaka ${ziak.meno} (${formatujDatum(p.cas)}) bolo zo školy?\n\n` +
+    "Sieť, z ktorej sa prihlásil, sa uloží ako školská. Všetky prihlásenia tvojich žiakov z nej " +
+    "(aj tie doterajšie) sa zmenia na „škola“.\n\nAko ju nazveš? (napr. Dončova – učebňa)",
+    "Škola – sieť žiakov");
+  if (nazov === null) return; // zrušené
+  const { data, error } = await db.rpc("oznac_skolsku_siet", { p_prihlasenie: p.id, p_nazov: nazov.trim() });
+  if (error) return ukazHlasku(popisChyby(error), true);
+  if (!data || !data.ok) {
+    const dovody = {
+      bez_znacky: "Toto prihlásenie je staršie, sieť sa pri ňom ešte neukladala. Skús to pri novšom prihlásení.",
+      nenajdene: "Prihlásenie sa nenašlo (možno ho medzitým niekto zmazal).",
+      neprihlaseny: "Najprv sa over cez mobil (dvojstupňové overenie).",
+    };
+    return ukazHlasku(dovody[data && data.dovod] || "Sieť sa nepodarilo uložiť.", true);
+  }
+  const n = data.pocet;
+  ukazHlasku(`Sieť „${data.nazov}“ je uložená ako školská. ` +
+    (n === 1 ? "Zmenené 1 prihlásenie." : n >= 2 && n <= 4 ? `Zmenené ${n} prihlásenia.` : `Zmenených ${n} prihlásení.`));
+  await nacitajUpozorneniaPrihlaseni(); // prekreslí aj tabuľku žiaka
+  nacitajSkolskeSiete();               // počet sietí v Nastaveniach
 }
 
 
@@ -146,7 +182,7 @@ async function nacitajSkolskeSiete() {
   telo.innerHTML = "";
   for (const s of siete.data) {
     const tr = document.createElement("tr");
-    for (const obsah of [s.nazov, s.ip, new Date(s.vytvorene).toLocaleDateString("sk-SK")]) {
+    for (const obsah of [s.nazov, s.ip || "z prihlásenia žiaka", new Date(s.vytvorene).toLocaleDateString("sk-SK")]) {
       const td = document.createElement("td");
       td.textContent = obsah;
       tr.appendChild(td);

@@ -926,3 +926,7 @@ input.zmenene { background: #fff7d6; border-color: #f2c14e; }
   padding: 1px 8px;
   white-space: nowrap;
 }
+
+/* ===== Fáza 28: test rýchlosti dnes ===== */
+.testy-dnes td.nove-maximum { color: #1b7a3a; font-weight: 600; }
+.testy-dnes td.zaseknuty { color: #b3261e; }
